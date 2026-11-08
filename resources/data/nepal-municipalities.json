@@ -1,0 +1,39 @@
+{
+  "Kathmandu": {
+    "municipalities": [
+      {"name": "Kathmandu Metropolitan City", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]},
+      {"name": "Budhanilkantha Municipality", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]},
+      {"name": "Tokha Municipality", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+    ]
+  },
+  "Lalitpur": {
+    "municipalities": [
+      {"name": "Lalitpur Metropolitan City", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]},
+      {"name": "Mahalaxmi Municipality", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]},
+      {"name": "Godawari Municipality", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}
+    ]
+  },
+  "Bhaktapur": {
+    "municipalities": [
+      {"name": "Bhaktapur Municipality", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]},
+      {"name": "Madhyapur Thimi Municipality", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9]},
+      {"name": "Changunarayan Municipality", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+    ]
+  },
+  "Chitwan": {
+    "municipalities": [
+      {"name": "Bharatpur Metropolitan City", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]},
+      {"name": "Ratnanagar Municipality", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]}
+    ]
+  },
+  "Kaski": {
+    "municipalities": [
+      {"name": "Pokhara Metropolitan City", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]}
+    ]
+  },
+  "Morang": {
+    "municipalities": [
+      {"name": "Biratnagar Metropolitan City", "wards": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+    ]
+  }
+}

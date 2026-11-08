@@ -1,0 +1,1010 @@
+openapi: 3.1.0
+info:
+  title: Nepal Shop API
+  version: 1.0.0
+  description: Mobile and integration API for the Nepal Shop storefront (single shop).
+servers:
+  - url: http://127.0.0.1:8000/api/v1
+    description: Local Laravel (php artisan serve)
+  - url: http://10.0.2.2:8000/api/v1
+    description: Android emulator → host machine
+paths:
+  /shop:
+    get:
+      summary: Shop branding
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+              example:
+                data:
+                  name: Nepal Shop
+                  payment_gateways: [esewa, khalti, cod]
+  /auth/register:
+    post:
+      summary: Register customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/login:
+    post:
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/google:
+    post:
+      summary: Google Sign-In (id_token)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id_token]
+              properties:
+                id_token: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/forgot-password:
+    post:
+      summary: Send password reset OTP email
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        '200':
+          description: OTP sent if account exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/verify-otp:
+    post:
+      summary: Verify password reset OTP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyPasswordOtpRequest'
+      responses:
+        '200':
+          description: Reset token issued
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      reset_token: { type: string, format: uuid }
+                      expires_in_minutes: { type: integer }
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/reset-password:
+    post:
+      summary: Reset password with reset_token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
+      responses:
+        '200':
+          description: Password reset
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/me:
+    get:
+      summary: Current authenticated user
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /auth/logout:
+    post:
+      summary: Revoke current token
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fcm_token:
+                  type: string
+                  description: Optional — removes device registration on logout
+      responses:
+        '200':
+          description: Logged out
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /auth/logout-all:
+    post:
+      summary: Revoke all tokens for user
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: All sessions revoked
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /auth/refresh:
+    post:
+      summary: Rotate current token
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: New token issued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /auth/verify-email:
+    post:
+      summary: Verify email with OTP
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyEmailOtpRequest'
+      responses:
+        '200':
+          description: Email verified
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /auth/resend-verification:
+    post:
+      summary: Resend email verification OTP
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Verification code sent
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /profile:
+    patch:
+      summary: Update profile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileUpdateRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    delete:
+      summary: Delete account
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteAccountRequest'
+      responses:
+        '200':
+          description: Account deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Account disabled
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /profile/password:
+    patch:
+      summary: Change password
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfilePasswordUpdateRequest'
+      responses:
+        '200':
+          description: Password updated
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Account disabled
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /categories:
+    get:
+      summary: List categories
+      responses:
+        '200':
+          description: OK
+  /locations:
+    get:
+      summary: Nepal locations (provinces, districts, municipalities)
+      parameters:
+        - name: province
+          in: query
+          schema: { type: string }
+        - name: district
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+  /products/featured:
+    get:
+      summary: Featured products
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 12 }
+      responses:
+        '200':
+          description: OK
+  /products:
+    get:
+      summary: List products (paginated, 15/page)
+      parameters:
+        - name: category_slug
+          in: query
+          schema: { type: string }
+        - name: min_price
+          in: query
+          schema: { type: number }
+        - name: max_price
+          in: query
+          schema: { type: number }
+        - name: tag
+          in: query
+          schema: { type: string }
+        - name: in_stock
+          in: query
+          schema: { type: boolean }
+        - name: featured
+          in: query
+          schema: { type: boolean }
+        - name: on_sale
+          in: query
+          schema: { type: boolean }
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [newest, price_asc, price_desc, popular]
+      responses:
+        '200':
+          description: OK
+  /products/{slug}:
+    get:
+      summary: Product detail
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+        '404':
+          description: Not found
+  /categories/{slug}/products:
+    get:
+      summary: Products in category
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+  /cart:
+    get:
+      summary: Get cart summary
+      description: Requires Bearer token OR X-Device-Id header for guest carts.
+      parameters:
+        - $ref: '#/components/parameters/DeviceId'
+      security:
+        - bearerAuth: []
+        - {}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Cart'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /cart/coupon:
+    post:
+      summary: Apply coupon code
+      parameters:
+        - $ref: '#/components/parameters/DeviceId'
+      security:
+        - bearerAuth: []
+        - {}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code: { type: string }
+      responses:
+        '200':
+          description: OK
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    delete:
+      summary: Remove coupon
+      parameters:
+        - $ref: '#/components/parameters/DeviceId'
+      security:
+        - bearerAuth: []
+        - {}
+      responses:
+        '200':
+          description: OK
+  /cart/merge:
+    post:
+      summary: Merge guest cart into user cart (after login)
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                session_id: { type: string, description: Guest device id or device: prefixed session }
+      responses:
+        '200':
+          description: OK
+  /cart/items:
+    post:
+      summary: Add cart item
+      parameters:
+        - $ref: '#/components/parameters/DeviceId'
+      security:
+        - bearerAuth: []
+        - {}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartItemRequest'
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /cart/items/{id}:
+    patch:
+      summary: Update cart item quantity (0 removes)
+      parameters:
+        - $ref: '#/components/parameters/DeviceId'
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [quantity]
+              properties:
+                quantity: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Item not in user's cart
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    delete:
+      summary: Remove cart item
+      parameters:
+        - $ref: '#/components/parameters/DeviceId'
+      security:
+        - bearerAuth: []
+        - {}
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Item not in user's cart
+  /checkout:
+    post:
+      summary: Place order from cart
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+      responses:
+        '201':
+          description: Order created
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /orders:
+    get:
+      summary: List user's orders
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /orders/{order}:
+    get:
+      summary: Order detail (order_number or uuid)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order
+          in: path
+          required: true
+          schema: { type: string }
+          description: Order number (ORD-2026-000001) or legacy uuid
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Forbidden
+  /devices:
+    post:
+      summary: Register FCM device
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fcm_token, platform]
+              properties:
+                fcm_token: { type: string }
+                platform: { type: string, enum: [android, ios] }
+      responses:
+        '200':
+          description: OK
+        '201':
+          description: Created
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    delete:
+      summary: Unregister FCM device
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fcm_token]
+              properties:
+                fcm_token: { type: string }
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /addresses:
+    get:
+      summary: List addresses
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      summary: Create address
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+      responses:
+        '201':
+          description: Created
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /addresses/{id}:
+    patch:
+      summary: Update address
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+      responses:
+        '200':
+          description: OK
+        '403':
+          description: Forbidden
+    delete:
+      summary: Delete address
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+        '403':
+          description: Forbidden
+  /addresses/{id}/default:
+    patch:
+      summary: Set default address
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+        '403':
+          description: Forbidden
+  /orders/{order}/cancel:
+    post:
+      summary: Cancel order (customer; pending or confirmed only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason_code:
+                  type: string
+                  enum: [changed_mind, ordered_by_mistake, better_price, delivery_too_slow, need_to_change, other]
+                reason_note:
+                  type: string
+                  maxLength: 500
+      responses:
+        '200':
+          description: Cancelled
+        '403':
+          description: Forbidden
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /payments/{order}/verify:
+    post:
+      summary: Verify mobile payment return
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+components:
+  parameters:
+    DeviceId:
+      name: X-Device-Id
+      in: header
+      required: false
+      description: Stable device UUID for guest cart access when no Bearer token is sent.
+      schema: { type: string }
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum
+  responses:
+    Unauthorized:
+      description: Unauthenticated
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            message: Unauthenticated.
+            errors:
+              auth: [Unauthenticated.]
+    ValidationError:
+      description: Validation or business rule error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    RateLimited:
+      description: Too many auth attempts
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message: { type: string }
+  schemas:
+    SuccessEnvelope:
+      type: object
+      properties:
+        data: {}
+        meta:
+          type: object
+    ErrorEnvelope:
+      type: object
+      properties:
+        message: { type: string }
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string, nullable: true }
+        avatar: { type: string, format: uri, nullable: true }
+        email_verified_at: { type: string, format: date-time, nullable: true }
+    RegisterRequest:
+      type: object
+      required: [name, email, phone, password, password_confirmation]
+      properties:
+        name: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string, pattern: '^98[0-9]{8}$' }
+        password: { type: string, format: password, minLength: 8 }
+        password_confirmation: { type: string }
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+    AuthTokenResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            user:
+              $ref: '#/components/schemas/User'
+            token: { type: string }
+            token_type: { type: string, example: Bearer }
+            expires_at: { type: string, format: date-time, nullable: true }
+    ProfileUpdateRequest:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        phone: { type: string, pattern: '^98[0-9]{8}$' }
+        avatar: { type: string, format: uri }
+    ProfilePasswordUpdateRequest:
+      type: object
+      required: [current_password, password, password_confirmation]
+      properties:
+        current_password: { type: string, format: password }
+        password: { type: string, format: password, minLength: 8 }
+        password_confirmation: { type: string, format: password }
+    DeleteAccountRequest:
+      type: object
+      required: [password]
+      properties:
+        password: { type: string, format: password }
+    VerifyPasswordOtpRequest:
+      type: object
+      required: [email, code]
+      properties:
+        email: { type: string, format: email }
+        code: { type: string, pattern: '^[0-9]{6}$' }
+    VerifyEmailOtpRequest:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, pattern: '^[0-9]{6}$' }
+    ResetPasswordRequest:
+      type: object
+      required: [reset_token, password, password_confirmation]
+      properties:
+        reset_token: { type: string, format: uuid }
+        password: { type: string, format: password, minLength: 8 }
+        password_confirmation: { type: string }
+    Cart:
+      type: object
+      properties:
+        id: { type: integer }
+        item_count: { type: integer }
+        subtotal: { type: number }
+        discount_amount: { type: number }
+        discount_type: { type: string, nullable: true }
+        shipping_cost: { type: number }
+        tax_amount: { type: number }
+        total: { type: number }
+        coupon:
+          type: object
+          nullable: true
+          properties:
+            code: { type: string }
+            type: { type: string, enum: [percentage, fixed, free_shipping] }
+            value: { type: number }
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartLine'
+    CartLine:
+      type: object
+      properties:
+        id: { type: integer }
+        product:
+          type: object
+          properties:
+            id: { type: integer }
+            name: { type: string }
+            slug: { type: string }
+        variant:
+          type: object
+          nullable: true
+          properties:
+            id: { type: integer }
+            name: { type: string }
+            sku: { type: string, nullable: true }
+        quantity: { type: integer }
+        unit_price: { type: number }
+        subtotal: { type: number }
+        image_url: { type: string, nullable: true }
+    CartItemRequest:
+      type: object
+      required: [product_id, quantity]
+      properties:
+        product_id: { type: integer }
+        variant_id: { type: integer }
+        quantity: { type: integer, minimum: 1 }
+    Address:
+      type: object
+      properties:
+        id: { type: integer }
+        label: { type: string, nullable: true }
+        name: { type: string }
+        phone: { type: string, pattern: '^98[0-9]{8}$' }
+        province: { type: string }
+        district: { type: string }
+        municipality: { type: string, nullable: true }
+        ward: { type: string, nullable: true }
+        street: { type: string }
+        is_default: { type: boolean }
+    AddressRequest:
+      type: object
+      required: [name, phone, province, district, street]
+      properties:
+        label: { type: string }
+        name: { type: string }
+        phone: { type: string, pattern: '^98[0-9]{8}$' }
+        province: { type: string }
+        district: { type: string }
+        municipality: { type: string }
+        ward: { type: string }
+        street: { type: string }
+        is_default: { type: boolean }
+    CheckoutRequest:
+      type: object
+      properties:
+        shipping_address_id: { type: integer }
+        address_id: { type: integer, description: Alias for shipping_address_id }
+        shipping_address:
+          type: object
+          properties:
+            first_name: { type: string }
+            last_name: { type: string }
+            phone: { type: string }
+            address_line_1: { type: string }
+            city: { type: string }
+            state: { type: string }
+            province: { type: string }
+            district: { type: string }
+            country_code: { type: string, minLength: 2, maxLength: 2 }
+        name: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string, pattern: '^98[0-9]{8}$' }
+        province: { type: string }
+        district: { type: string }
+        municipality: { type: string }
+        ward: { type: string }
+        street: { type: string }
+        payment_method:
+          type: string
+          enum: [esewa, khalti, cod, bank_transfer, manual]
+        payment_gateway:
+          type: string
+          enum: [esewa, khalti, cod, manual]
+        notes: { type: string, maxLength: 500 }
+    Order:
+      type: object
+      properties:
+        uuid: { type: string, format: uuid }
+        order_number: { type: string, example: ORD-2026-000001 }
+        status:
+          type: string
+          enum: [pending, confirmed, processing, shipped, delivered, cancelled, refunded]
+        payment_status:
+          type: string
+          enum: [pending, paid, failed, refunded]
+        payment_method: { type: string }
+        subtotal: { type: number }
+        discount_amount: { type: number }
+        shipping_amount: { type: number }
+        tax_amount: { type: number }
+        total: { type: number }
+        status_history:
+          type: array
+          items:
+            type: object
+            properties:
+              status: { type: string }
+              note: { type: string, nullable: true }
+              changed_by: { type: string, nullable: true }
+              created_at: { type: string, format: date-time }

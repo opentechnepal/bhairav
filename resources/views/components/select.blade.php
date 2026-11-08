@@ -1,0 +1,26 @@
+@props([
+    'label' => null,
+    'name' => null,
+    'id' => null,
+    'error' => null,
+])
+
+@php
+    $inputId = $id ?? $name;
+@endphp
+
+<div>
+    @if($label)
+        <label @if($inputId) for="{{ $inputId }}" @endif class="field-label">{{ $label }}</label>
+    @endif
+    <select
+        @if($inputId) id="{{ $inputId }}" @endif
+        @if($name) name="{{ $name }}" @endif
+        {{ $attributes->merge(['class' => 'field-input'.($error ? ' border-red-300 focus:border-red-500 focus:ring-red-500/20' : '')]) }}
+    >
+        {{ $slot }}
+    </select>
+    @if($error)
+        <p class="mt-1.5 text-sm text-red-600" role="alert">{{ $error }}</p>
+    @endif
+</div>

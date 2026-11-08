@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Filament\Resources\HeroSlides;
+
+use App\Filament\Resources\Concerns\ScopesToCurrentShop;
+use App\Filament\Resources\HeroSlides\Pages\CreateHeroSlide;
+use App\Filament\Resources\HeroSlides\Pages\EditHeroSlide;
+use App\Filament\Resources\HeroSlides\Pages\ListHeroSlides;
+use App\Filament\Resources\HeroSlides\Schemas\HeroSlideForm;
+use App\Filament\Resources\HeroSlides\Tables\HeroSlidesTable;
+use App\Models\ShopHeroSlide;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+
+class HeroSlideResource extends Resource
+{
+    use ScopesToCurrentShop;
+
+    protected static ?string $model = ShopHeroSlide::class;
+
+    protected static ?string $navigationLabel = 'Homepage slides';
+
+    protected static ?string $modelLabel = 'homepage slide';
+
+    protected static ?string $pluralModelLabel = 'homepage slides';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Catalog';
+
+    protected static ?int $navigationSort = 4;
+
+    public static function form(Schema $schema): Schema
+    {
+        return HeroSlideForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return HeroSlidesTable::configure($table);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListHeroSlides::route('/'),
+            'create' => CreateHeroSlide::route('/create'),
+            'edit' => EditHeroSlide::route('/{record}/edit'),
+        ];
+    }
+}

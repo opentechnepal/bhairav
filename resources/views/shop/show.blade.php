@@ -1,0 +1,332 @@
+@extends('store.layout')
+
+@push('structured-data')
+@php
+    $productStructuredData = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Product',
+                'name' => $product->name,
+                'description' => $seo->description,
+                'image' => $product->imageUrl(),
+                'sku' => $product->sku,
+                'offers' => [
+                    '@type' => 'Offer',
+                    'url' => route('products.show', $product->slug),
+                    'priceCurrency' => config('shop.currency', 'NPR'),
+                    'price' => (string) $product->price,
+                    'availability' => $product->inStock()
+                        ? 'https://schema.org/InStock'
+                        : 'https://schema.org/OutOfStock',
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">
+{!! json_encode($productStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) !!}
+</script>
+@endpush
+
+@php
+    use App\Helpers\MoneyHelper;
+
+    $images = $product->images->sortByDesc('is_primary')->sortBy('sort_order')->values();
+    if ($images->isEmpty()) {
+        $images = collect([(object) ['path' => null, 'alt_text' => $product->name]]);
+    }
+@endphp
+
+@section('title', $product->name.' - '.$shop->name)
+
+@section('content')
+<nav class="text-sm store-text-muted mb-6">
+    <a href="{{ route('home') }}" class="hover:text-shop-primary">Home</a>
+    <span class="mx-2">/</span>
+    <a href="{{ route('products.index') }}" class="hover:text-shop-primary">Shop</a>
+    @if($product->category)
+        <span class="mx-2">/</span>
+        <a href="{{ route('products.index', ['category' => $product->category->slug]) }}" class="hover:text-shop-primary">{{ $product->category->name }}</a>
+    @endif
+</nav>
+
+<div class="grid md:grid-cols-2 gap-10">
+    {{-- CSS-only lightbox gallery --}}
+    <div class="product-gallery">
+        @foreach($images as $index => $image)
+            <input type="radio" name="gallery" id="gallery-{{ $index }}" class="gallery-radio hidden" @checked($index === 0)>
+        @endforeach
+
+        <div class="relative aspect-square rounded-xl overflow-hidden mb-3 card">
+            @foreach($images as $index => $image)
+                <label for="gallery-{{ $index }}" class="gallery-slide absolute inset-0 cursor-zoom-in @if($index > 0) opacity-0 @endif">
+                    <img
+                        src="{{ $image->path ? asset('storage/'.$image->path) : asset('images/product-placeholder.svg') }}"
+                        alt="{{ $image->alt_text ?? $product->name }}"
+                        class="w-full h-full object-cover"
+                    >
+                </label>
+            @endforeach
+        </div>
+
+        @if($images->count() > 1)
+            <div class="flex gap-2 overflow-x-auto">
+                @foreach($images as $index => $image)
+                    <label for="gallery-{{ $index }}" class="shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 border-transparent cursor-pointer gallery-thumb store-border-subtle">
+                        <img
+                            src="{{ $image->path ? asset('storage/'.$image->path) : asset('images/product-placeholder.svg') }}"
+                            alt=""
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        >
+                    </label>
+                @endforeach
+            </div>
+        @endif
+    </div>
+
+    <div>
+        <h1 class="text-3xl font-bold store-text">{{ $product->name }}</h1>
+        @if($product->short_description)
+            <p class="mt-2 store-text-muted">{{ $product->short_description }}</p>
+        @endif
+
+        <div class="mt-6" id="variant-info">
+            <p class="text-3xl font-bold text-shop-primary">@npr($product->price)</p>
+            @if($product->compare_price && $product->compare_price > $product->price)
+                <p class="text-lg store-text-muted line-through mt-1">@npr($product->compare_price)</p>
+                @if($product->discountPercentage())
+                    <span class="badge-sale mt-2 inline-block">Save {{ $product->discountPercentage() }}%</span>
+                @endif
+            @endif
+            <p class="mt-3 text-sm {{ $product->inStock() ? 'stock-in' : 'stock-out' }}">
+                {{ $product->inStock() ? 'In stock' : 'Out of stock' }}
+            </p>
+            <p class="mt-2 flex items-center gap-2 text-xs store-text-muted">
+                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+                </svg>
+                Delivered from Banepa: 1–2 days in Kathmandu Valley, 2–5 days across Nepal. Cash on delivery available.
+            </p>
+        </div>
+
+        @if($product->variants->isNotEmpty())
+            @php $defaultVariant = $product->defaultPurchasableVariant(); @endphp
+            <form class="mt-6 space-y-4" id="variant-picker">
+                @if($attributeGroups->isNotEmpty())
+                    @foreach($attributeGroups as $group)
+                        <div>
+                            <p class="text-sm font-semibold store-text mb-2">{{ $group['name'] }}</p>
+                            <div class="flex flex-wrap gap-2">
+                                @foreach($group['values'] as $value)
+                                    <button
+                                        type="button"
+                                        class="px-4 py-2 rounded-lg border store-border-subtle store-text text-sm font-medium hover:border-shop-primary transition variant-attr-btn"
+                                        data-value-id="{{ $value->id }}"
+                                    >
+                                        {{ $value->value }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endforeach
+                @else
+                    <div>
+                        <p class="text-sm font-semibold store-text mb-2">Options</p>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach($product->variants as $variant)
+                                <button
+                                    type="button"
+                                    class="px-4 py-2 rounded-lg border store-border-subtle store-text text-sm font-medium hover:border-shop-primary transition variant-option-btn {{ $defaultVariant?->id === $variant->id ? 'border-shop-primary bg-shop-primary/5' : '' }}"
+                                    data-variant-id="{{ $variant->id }}"
+                                    hx-get="{{ route('products.variant', $product->slug) }}?variant_id={{ $variant->id }}"
+                                    hx-target="#variant-info"
+                                    hx-swap="outerHTML"
+                                    @disabled(!$variant->inStock())
+                                >
+                                    {{ $variant->name }}
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+            </form>
+        @endif
+
+        @if($shop->checkoutEnabled())
+            <form
+                action="{{ route('cart.store') }}"
+                method="POST"
+                class="mt-8"
+                id="product-add-to-cart-form"
+            >
+                @csrf
+                <input type="hidden" name="product_id" value="{{ $product->id }}">
+                <input type="hidden" name="variant_id" id="cart-variant-id" value="{{ ($product->variants->isNotEmpty() ? $product->defaultPurchasableVariant()?->id : null) ?? '' }}">
+                <input type="hidden" name="quantity" value="1">
+                <button
+                    type="submit"
+                    class="btn-primary w-full sm:w-auto px-8 py-3 rounded-lg font-semibold"
+                    @disabled(!$product->inStock())
+                >
+                    {{ $product->inStock() ? 'Add to cart' : 'Out of stock' }}
+                </button>
+                @if($product->hasActiveVariants())
+                    <p id="variant-required-hint" class="mt-2 text-sm stock-out hidden">Please select an option before adding to cart.</p>
+                @endif
+            </form>
+        @endif
+
+        <div class="mt-10 divide-y" style="border-color: var(--shop-border-subtle)">
+            @if($product->description)
+                <details class="group py-4" open>
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+                        <span class="text-base font-semibold" style="font-family: var(--shop-font-display); color: var(--shop-text)">Description</span>
+                        <svg class="h-4 w-4 shrink-0 transition group-open:rotate-180 store-text-muted" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                        </svg>
+                    </summary>
+                    <div class="store-prose mt-3 max-w-none">{!! nl2br(e($product->description)) !!}</div>
+                </details>
+            @endif
+
+            <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+                    <span class="text-base font-semibold" style="font-family: var(--shop-font-display); color: var(--shop-text)">Feeding guide</span>
+                    <svg class="h-4 w-4 shrink-0 transition group-open:rotate-180 store-text-muted" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                    </svg>
+                </summary>
+                <div class="mt-3 text-sm leading-relaxed store-text-muted">
+                    {{-- TODO(client): replace with per-product feeding amounts. --}}
+                    Feed according to your pet's weight, age and activity level. Introduce any new food gradually over
+                    7 days, mixing it with the current diet. Keep fresh water available at all times. Ask our vet team
+                    in Banepa if you are unsure about portions.
+                </div>
+            </details>
+
+            <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+                    <span class="text-base font-semibold" style="font-family: var(--shop-font-display); color: var(--shop-text)">Shipping &amp; delivery</span>
+                    <svg class="h-4 w-4 shrink-0 transition group-open:rotate-180 store-text-muted" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                    </svg>
+                </summary>
+                <div class="mt-3 text-sm leading-relaxed store-text-muted">
+                    We pack and dispatch from Banepa, Kavre. Kathmandu Valley orders usually arrive in 1–2 working
+                    days; elsewhere in Nepal, 2–5 working days. Cash on delivery and online payment via eSewa or
+                    Khalti are both available.
+                </div>
+            </details>
+        </div>
+
+        @if($product->tags->isNotEmpty())
+            <div class="mt-6 flex flex-wrap gap-2">
+                @foreach($product->tags as $tag)
+                    <a href="{{ route('products.index', ['tag' => $tag->slug]) }}" class="text-xs px-3 py-1 rounded-full store-border-subtle border store-text-muted store-hover-surface transition">
+                        {{ $tag->name }}
+                    </a>
+                @endforeach
+            </div>
+        @endif
+    </div>
+</div>
+
+@if(($related ?? collect())->isNotEmpty())
+    <section class="mt-16" data-reveal>
+        <div class="mb-6 flex items-center justify-between">
+            <h2 class="section-title">You may also like</h2>
+            @if($product->category)
+                <a href="{{ route('products.index', ['category' => $product->category->slug]) }}" class="text-sm font-medium text-shop-primary hover:underline">
+                    More {{ $product->category->name }}
+                </a>
+            @endif
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+            @foreach($related as $relatedProduct)
+                <x-product-card :product="$relatedProduct" :reveal-stagger="$loop->index" />
+            @endforeach
+        </div>
+    </section>
+@endif
+
+@push('head')
+<style>
+    .gallery-radio:checked + .gallery-radio ~ .gallery-slide,
+    .gallery-radio:first-of-type:checked ~ .gallery-slide:first-of-type,
+    .gallery-radio:nth-of-type(2):checked ~ .gallery-slide:nth-of-type(2),
+    .gallery-radio:nth-of-type(3):checked ~ .gallery-slide:nth-of-type(3),
+    .gallery-radio:nth-of-type(4):checked ~ .gallery-slide:nth-of-type(4),
+    .gallery-radio:nth-of-type(5):checked ~ .gallery-slide:nth-of-type(5) { opacity: 1; z-index: 1; }
+    .gallery-slide { transition: opacity .2s; z-index: 0; }
+    .gallery-radio:nth-of-type(1):checked ~ div .gallery-thumb:nth-of-type(1),
+    .gallery-radio:nth-of-type(2):checked ~ div .gallery-thumb:nth-of-type(2),
+    .gallery-radio:nth-of-type(3):checked ~ div .gallery-thumb:nth-of-type(3) { border-color: var(--shop-primary); }
+</style>
+@endpush
+
+@push('scripts')
+@php
+    $variantsJson = $product->variants->map(function ($v) {
+        return [
+            'id' => $v->id,
+            'attribute_value_ids' => $v->attributeValues->pluck('id')->values()->all(),
+            'in_stock' => $v->inStock(),
+        ];
+    })->values();
+@endphp
+<script>
+    const variants = @json($variantsJson);
+    const cartVariantInput = document.getElementById('cart-variant-id');
+    const addForm = document.getElementById('product-add-to-cart-form');
+    const variantHint = document.getElementById('variant-required-hint');
+    const hasVariants = variants.length > 0;
+
+    function setCartVariant(id) {
+        if (cartVariantInput) cartVariantInput.value = id ? String(id) : '';
+        variantHint?.classList.add('hidden');
+    }
+
+    document.querySelectorAll('.variant-option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.variant-option-btn').forEach(b => {
+                b.classList.remove('border-shop-primary', 'bg-shop-primary/5');
+            });
+            btn.classList.add('border-shop-primary', 'bg-shop-primary/5');
+            setCartVariant(btn.dataset.variantId);
+        });
+    });
+
+    const selected = new Set();
+    document.querySelectorAll('.variant-attr-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const group = btn.closest('div').previousElementSibling.textContent.trim();
+            document.querySelectorAll('.variant-attr-btn').forEach(b => {
+                if (b.closest('div').previousElementSibling.textContent.trim() === group) {
+                    b.classList.remove('border-shop-primary', 'bg-shop-primary/5');
+                }
+            });
+            btn.classList.add('border-shop-primary', 'bg-shop-primary/5');
+            selected.add(parseInt(btn.dataset.valueId));
+
+            const match = variants.find(v =>
+                v.attribute_value_ids.length === selected.size &&
+                v.attribute_value_ids.every(id => selected.has(id))
+            );
+            if (match) {
+                setCartVariant(match.id);
+                htmx.ajax('GET', '{{ route('products.variant', $product->slug) }}?variant_id=' + match.id, '#variant-info');
+            }
+        });
+    });
+
+    addForm?.addEventListener('submit', (event) => {
+        if (hasVariants && !cartVariantInput?.value) {
+            event.preventDefault();
+            variantHint?.classList.remove('hidden');
+        }
+    });
+</script>
+@endpush
+@endsection

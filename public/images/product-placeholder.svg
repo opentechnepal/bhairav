@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Product image placeholder">
+  <!-- TODO(client): replace this placeholder with real product photography. -->
+  <rect width="600" height="600" fill="#F3EBE3"/>
+  <circle cx="300" cy="270" r="190" fill="#B8862F" fill-opacity="0.10"/>
+  <image href="/images/bhairav-mark.svg" x="190" y="160" width="220" height="220" opacity="0.28"/>
+</svg>
