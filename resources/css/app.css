@@ -66,6 +66,12 @@
             radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--shop-accent) 6%, transparent) 0%, transparent 38%);
     }
 
+    input[type='radio'],
+    input[type='checkbox'] {
+        color: var(--shop-primary);
+        accent-color: var(--shop-primary);
+    }
+
     html.dark body {
         background-image:
             radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--shop-primary) 12%, transparent) 0%, transparent 48%),

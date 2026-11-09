@@ -1,0 +1,1627 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\SendMobilePush\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Filament/Pages/SendMobilePush.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\CouponType\:\:FreeShipping will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Filament/Resources/Coupons/Tables/CouponsTable.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\CouponType\:\:Percentage will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Filament/Resources/Coupons/Tables/CouponsTable.php
+
+		-
+			message: '#^Cannot access property \$recipient_count on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Marketing/Pages/EditMarketingCampaign.php
+
+		-
+			message: '#^Cannot access property \$status on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Marketing/Pages/EditMarketingCampaign.php
+
+		-
+			message: '#^Cannot call method isDraft\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Marketing/Pages/EditMarketingCampaign.php
+
+		-
+			message: '#^Parameter \#1 \$campaign of method App\\Services\\MarketingCampaignService\:\:prepareRecipients\(\) expects App\\Models\\MarketingCampaign, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Filament/Resources/Marketing/Pages/EditMarketingCampaign.php
+
+		-
+			message: '#^Parameter \#1 \$campaign of method App\\Services\\MarketingCampaignService\:\:send\(\) expects App\\Models\\MarketingCampaign, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Marketing/Pages/EditMarketingCampaign.php
+
+		-
+			message: '#^Cannot access property \$unsubscribed_at on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Marketing/Pages/EditMarketingContact.php
+
+		-
+			message: '#^Cannot access property \$status on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Orders/Pages/EditOrder.php
+
+		-
+			message: '#^Parameter \#1 \$order of method App\\Services\\OrderService\:\:updateStatus\(\) expects App\\Models\\Order, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Orders/Pages/EditOrder.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Orders/Pages/ListOrders.php
+
+		-
+			message: '#^Cannot access property \$order_number on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Orders/Pages/ViewOrder.php
+
+		-
+			message: '#^Parameter \#1 \$order of method App\\Services\\OrderInvoiceService\:\:generatePdf\(\) expects App\\Models\\Order, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Orders/Pages/ViewOrder.php
+
+		-
+			message: '#^Parameter \#1 \$order of method App\\Services\\OrderService\:\:addAdminNote\(\) expects App\\Models\\Order, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Orders/Pages/ViewOrder.php
+
+		-
+			message: '#^Parameter \#1 \$order of method App\\Services\\OrderService\:\:updateStatus\(\) expects App\\Models\\Order, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Orders/Pages/ViewOrder.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\OrderPaymentStatus\:\:Pending will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Filament/Resources/Orders/Tables/OrdersTable.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\OrderStatus\:\:Confirmed will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Filament/Resources/Orders/Tables/OrdersTable.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\OrderStatus\:\:Pending will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Filament/Resources/Orders/Tables/OrdersTable.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Products/Schemas/ProductForm.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: mixed, Closure\(App\\Models\\Product\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Products/Tables/ProductsTable.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$domain\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Shops/Pages/EditShop.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$is_active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Shops/Pages/EditShop.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/Shops/Pages/EditShop.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$theme_key\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Shops/Pages/EditShop.php
+
+		-
+			message: '#^Parameter \#1 \$shop of method App\\Services\\ShopBrandingService\:\:optimizeBrandingImages\(\) expects App\\Models\\Shop, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Shops/Pages/EditShop.php
+
+		-
+			message: '#^Parameter \#1 \$user of static method App\\Filament\\Resources\\Users\\Support\\PanelUserSync\:\:sync\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Users/Pages/CreateUser.php
+
+		-
+			message: '#^Cannot access property \$roles on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Users/Pages/EditUser.php
+
+		-
+			message: '#^Cannot call method hasVerifiedEmail\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Users/Pages/EditUser.php
+
+		-
+			message: '#^Parameter \#1 \$target of static method App\\Filament\\Resources\\Users\\Support\\PanelUserSync\:\:assertCanChangeSuperAdminRoles\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Users/Pages/EditUser.php
+
+		-
+			message: '#^Parameter \#1 \$target of static method App\\Filament\\Resources\\Users\\Support\\PanelUserSync\:\:assertCanDelete\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Users/Pages/EditUser.php
+
+		-
+			message: '#^Parameter \#1 \$user of static method App\\Filament\\Resources\\Users\\Support\\PanelUserSync\:\:sync\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Users/Pages/EditUser.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Users\\Schemas\\UserForm\:\:panelRoleOptions\(\) should return list\<string\> but returns array\{super_admin\: ''Super admin'', merchant\: ''Merchant'', marketing\: ''Marketing''\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Filament/Resources/Users/Schemas/UserForm.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Filament/Resources/Users/Support/PanelUserSync.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Filament/Resources/Users/UserResource.php
+
+		-
+			message: '#^Offset ''aov'' on array\{revenue\: float, order_count\: int, aov\: float, gross_profit\: float\|null, margin_percent\: float\|null\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Filament/Widgets/SalesAnalyticsStatsWidget.php
+
+		-
+			message: '#^Offset ''order_count'' on array\{revenue\: float, order_count\: int, aov\: float, gross_profit\: float\|null, margin_percent\: float\|null\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Filament/Widgets/SalesAnalyticsStatsWidget.php
+
+		-
+			message: '#^Offset ''revenue'' on array\{revenue\: float, order_count\: int, aov\: float, gross_profit\: float\|null, margin_percent\: float\|null\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Filament/Widgets/SalesAnalyticsStatsWidget.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>description" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Helpers/SeoHelper.php
+
+		-
+			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, App\\Models\\User\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/V1/CartController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:toSnapshot\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Api/V1/CheckoutController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Auth\\SocialAuthController\:\:redirectToGoogle\(\) should return Illuminate\\Http\\RedirectResponse but returns Symfony\\Component\\HttpFoundation\\RedirectResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Auth/SocialAuthController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$district\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Store/CheckoutController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Store/CheckoutController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$province\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Store/CheckoutController.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: app/Http/Controllers/Store/CheckoutController.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<array\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Controllers/Store/HomeController.php
+
+		-
+			message: '#^Property App\\Models\\MarketingContact\:\:\$source \(string\) does not accept App\\Enums\\MarketingContactSource\:\:Newsletter\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Http/Controllers/Store/NewsletterController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$attributeValues\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Store/ProductController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$attributeValues\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Store/ShopController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Store\\ShopController\:\:resolveVariant\(\) should return App\\Models\\ProductVariant but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Store/ShopController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:first\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\ProductVariant\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Store/ShopController.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Http/Middleware/EnsureCheckoutEnabled.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AddressResource\:\:\$district\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AddressResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AddressResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AddressResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AddressResource\:\:\$is_default\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AddressResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AddressResource\:\:\$label\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AddressResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AddressResource\:\:\$municipality\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AddressResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AddressResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AddressResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AddressResource\:\:\$phone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AddressResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AddressResource\:\:\$province\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AddressResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AddressResource\:\:\$street\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AddressResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AddressResource\:\:\$ward\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AddressResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CartResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CartResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$meta_description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$parent_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$sort_order\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\CategoryResource\:\:imageUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$billing_address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$items\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$notes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$order_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$payment\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$payment_gateway\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$payment_status\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$shipping_amount\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$shipping_district\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$shipping_municipality\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$shipping_province\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$shipping_street\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$shipping_ward\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$statusHistory\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$subtotal\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\OrderResource\:\:\$uuid\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\OrderResource\:\:canBeCancelledByCustomer\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\OrderResource\:\:canPayOnline\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\OrderResource\:\:canViewPaymentInstructions\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\OrderResource\:\:hasFailedPayment\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$category\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$compare_price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$images\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$is_featured\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$short_description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$sku\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$stock_quantity\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$track_stock\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$variants\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\ProductResource\:\:discountPercentage\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\ProductResource\:\:imageUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\ProductResource\:\:inStock\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\ProductResource\:\:primaryImage\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\PublicSettingsResource\:\:\$accent_color\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/PublicSettingsResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\PublicSettingsResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/PublicSettingsResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\PublicSettingsResource\:\:\$primary_color\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/PublicSettingsResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\PublicSettingsResource\:\:logoUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/PublicSettingsResource.php
+
+		-
+			message: '#^Method App\\Http\\Resources\\ShopResource\:\:cachedPayload\(\) invoked with 0 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: app/Http/Resources/ShopResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$avatar\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$email_verified_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$phone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\OrderStatus\:\:Cancelled will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Listeners/NotifyShopStaffOnOrderStatusUpdated.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Listeners/SendOrderPushNotification.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Services\\FcmNotificationService\:\:sendToUser\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Listeners/SendOrderPushNotification.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Listeners/SendStatusPushNotification.php
+
+		-
+			message: '#^Cannot call method customerLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Listeners/SendStatusPushNotification.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Services\\FcmNotificationService\:\:sendToUser\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Listeners/SendStatusPushNotification.php
+
+		-
+			message: '#^Parameter \#2 \$status of method App\\Services\\OrderNotificationService\:\:sendForStatus\(\) expects App\\Enums\\OrderStatus, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Listeners/SendStatusUpdateEmail.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Mail/MarketingCampaignMail.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$primary_color\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Mail/MarketingCampaignMail.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$support_email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Mail/MarketingCampaignMail.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$support_phone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Mail/MarketingCampaignMail.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logoUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Mail/MarketingCampaignMail.php
+
+		-
+			message: '#^Offset 0 on non\-empty\-list\<string\> on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Address.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:sum\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: float\)\|string\|null, Closure\(App\\Models\\CartItem\)\: float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Cart.php
+
+		-
+			message: '#^Cannot call method isFuture\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Coupon.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Coupon.php
+
+		-
+			message: '#^Match arm comparison between string and App\\Enums\\CouponType\:\:Fixed is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Models/Coupon.php
+
+		-
+			message: '#^Match arm comparison between string and App\\Enums\\CouponType\:\:FreeShipping is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Models/Coupon.php
+
+		-
+			message: '#^Match arm comparison between string and App\\Enums\\CouponType\:\:Percentage is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Models/Coupon.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Models/Coupon.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\MarketingCampaignStatus\:\:Draft will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/MarketingCampaign.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{App\\Enums\\OrderStatus\:\:Pending, App\\Enums\\OrderStatus\:\:Confirmed\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 3
+			path: app/Models/Order.php
+
+		-
+			message: '#^Call to function is_array\(\) with string\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''address_line_1'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''city'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''district'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''first_name'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''last_name'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''municipality'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''name'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''phone'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''province'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''state'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''street'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Offset ''ward'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: string, Closure\(App\\Models\\OrderItem\)\: string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 3
+			path: app/Models/Order.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between \*NEVER\* and array\{\} will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\OrderPaymentStatus\:\:Failed will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\OrderPaymentStatus\:\:Paid will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\OrderPaymentStatus\:\:Pending will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Cannot call method isFuture\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/PasswordResetSession.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:activeVariants\(\) should return Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\ProductVariant\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:primaryImage\(\) should return App\\Models\\ProductImage\|null but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Models/Product.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$track_stock\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Cannot call method showsBankFields\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Shop.php
+
+		-
+			message: '#^Method App\\Models\\Shop\:\:manualPaymentMethodsForDisplay\(\) should return Illuminate\\Support\\Collection\<int, App\\Models\\ShopManualPaymentMethod\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Shop.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\ShopManualPaymentMethod\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Shop.php
+
+		-
+			message: '#^Parameter \#1 \$links of static method App\\Support\\ShopSocialLinks\:\:configured\(\) expects array\<string, mixed\>\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Shop.php
+
+		-
+			message: '#^Parameter \#1 \$links of static method App\\Support\\ShopSocialLinks\:\:sameAs\(\) expects array\<string, mixed\>\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Shop.php
+
+		-
+			message: '#^Cannot call method isAfter\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/ShopHeroSlide.php
+
+		-
+			message: '#^Cannot call method isBefore\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/ShopHeroSlide.php
+
+		-
+			message: '#^Method App\\Models\\ShopHeroSlide\:\:activeForShop\(\) should return Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\ShopHeroSlide\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, static\(App\\Models\\ShopHeroSlide\)\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/ShopHeroSlide.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Models/ShopManualPaymentMethod.php
+
+		-
+			message: '#^Cannot call method showsBankFields\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/ShopManualPaymentMethod.php
+
+		-
+			message: '#^Cannot call method showsWalletId\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/ShopManualPaymentMethod.php
+
+		-
+			message: '#^Cannot call method walletIdLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/ShopManualPaymentMethod.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\ManualPaymentMethodType\:\:Bank will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/ShopManualPaymentMethod.php
+
+		-
+			message: '#^Cannot call method isAfter\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/ShopPopupAd.php
+
+		-
+			message: '#^Cannot call method isBefore\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/ShopPopupAd.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Observers/OrderObserver.php
+
+		-
+			message: '#^Instantiated class App\\Payments\\PaymentResult not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Payments/Gateways/BankTransferGateway.php
+
+		-
+			message: '#^Method App\\Payments\\Gateways\\BankTransferGateway\:\:initiate\(\) has invalid return type App\\Payments\\PaymentResult\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Payments/Gateways/BankTransferGateway.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$transaction_uuid\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Payments/Gateways/EsewaGateway.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$order_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Payments/Gateways/KhaltiGateway.php
+
+		-
+			message: '#^Method App\\Payments\\PaymentGateway\:\:initiate\(\) has invalid return type App\\Payments\\PaymentResult\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Payments/PaymentGateway.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:onSale\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Repositories/ProductRepository.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\OrderStatus\:\:Cancelled will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Services/AdminPanelNotificationService.php
+
+		-
+			message: '#^Method App\\Services\\AuthTokenService\:\:resolveExpiration\(\) should return Illuminate\\Support\\Carbon\|null but returns Carbon\\Carbon\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/AuthTokenService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$code\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product_variant_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$quantity\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sku\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$unit_price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$value\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$variant\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:calculateDiscount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:imageUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, product\: array\{id\: mixed, name\: mixed, slug\: mixed\}, variant\: array\{id\: mixed, name\: mixed, sku\: mixed\}\|null, quantity\: int\<0, max\>, unit_price\: float, subtotal\: float, image_url\: mixed\}, Closure\(App\\Models\\CartItem\)\: array\{id\: int, product\: array\{id\: mixed, name\: mixed, slug\: mixed\}, variant\: array\{id\: mixed, name\: mixed, sku\: mixed\}\|null, quantity\: int\<0, max\>, unit_price\: float, subtotal\: float, image_url\: mixed\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>quantity" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Support\\Collection\<int, App\\Models\\User\>\:\:load\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/FcmNotificationService.php
+
+		-
+			message: '#^Parameter \#1 \$users of method App\\Services\\FcmNotificationService\:\:sendToUsers\(\) expects Illuminate\\Support\\Collection\<int, App\\Models\\User\>, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/FcmNotificationService.php
+
+		-
+			message: '#^Parameter \#2 \$device of method App\\Services\\FcmNotificationService\:\:sendToToken\(\) expects App\\Models\\UserDevice, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Services/FcmNotificationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$contact\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/MarketingCampaignService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$marketing_contact_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/MarketingCampaignService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$last_order_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/MarketingContactService.php
+
+		-
+			message: '#^Method App\\Services\\MarketingContactService\:\:parseBulkEmails\(\) should return Illuminate\\Support\\Collection\<int, array\{email\: string, name\?\: string\|null\}\> but returns Illuminate\\Support\\Collection\<int, array\{email\: string\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/MarketingContactService.php
+
+		-
+			message: '#^Offset ''email'' on array\{email\: string, name\?\: string\|null\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/MarketingContactService.php
+
+		-
+			message: '#^Property App\\Models\\MarketingContact\:\:\$source \(string\) does not accept App\\Enums\\MarketingContactSource\:\:Order\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/MarketingContactService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/OrderNotificationService.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Services/OrderNotificationService.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/OrderNotificationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product_variant_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$quantity\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rate\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$unit_price\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$variant\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:toSnapshot\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{App\\Enums\\OrderStatus\:\:Pending, App\\Enums\\OrderStatus\:\:Confirmed\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Cannot call method canTransitionTo\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Cannot call method customerLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Offset ''status'' on array\{payment_status\: App\\Enums\\OrderPaymentStatus\:\:Paid\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Services\\FcmNotificationService\:\:sendToUser\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Parameter \#2 \$previousStatus of event class App\\Events\\OrderStatusUpdated constructor expects App\\Enums\\OrderStatus in App\\Events\\OrderStatusUpdated\:\:dispatch\(\), string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 3
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and App\\Enums\\OrderPaymentStatus\:\:Pending will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and App\\Enums\\OrderStatus\:\:Confirmed will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and App\\Enums\\OrderStatus\:\:Pending will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\OrderStatus will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\OrderStatus\:\:Pending will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 4
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>email" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>sku" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/OrderService.php
+
+		-
+			message: '#^Parameter \#1 \$order of method App\\Services\\OrderService\:\:markAsPaid\(\) expects App\\Models\\Order, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/PaymentCompletionService.php
+
+		-
+			message: '#^Property App\\Payments\\DTO\\PaymentVerificationResult\:\:\$payload \(array\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: app/Services/PaymentCompletionService.php
+
+		-
+			message: '#^Call to method Illuminate\\Support\\Collection\<int,string\|null\>\:\:isEmpty\(\) will always evaluate to false\.$#'
+			identifier: method.impossibleType
+			count: 1
+			path: app/Services/ProductCsvImporter.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Services/PushNotificationService.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Services\\PushNotificationService\:\:sendToUser\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/PushNotificationService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SalesAnalyticsService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\OrderItem\:\:\$category\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SalesAnalyticsService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\OrderItem\:\:\$revenue\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SalesAnalyticsService.php
+
+		-
+			message: '#^Instanceof between string and App\\Enums\\OrderStatus will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 2
+			path: app/Services/SalesAnalyticsService.php
+
+		-
+			message: '#^Method App\\Services\\SalesAnalyticsService\:\:revenueByCategory\(\) should return Illuminate\\Support\\Collection\<int, array\{category\: string, revenue\: float\}\> but returns Illuminate\\Support\\Collection\<int, array\{category\: mixed, revenue\: float\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/SalesAnalyticsService.php
+
+		-
+			message: '#^Method App\\Services\\SalesAnalyticsService\:\:topProducts\(\) should return Illuminate\\Support\\Collection\<int, array\{product_name\: string, revenue\: float, quantity\: int\}\> but returns Illuminate\\Support\\Collection\<int, array\{product_name\: mixed, revenue\: float, quantity\: int\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/SalesAnalyticsService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\OrderItem\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/SalesAnalyticsService.php
+
+		-
+			message: '#^Parameter \#1 \$shop of static method App\\Support\\ManualPaymentMeta\:\:forShop\(\) expects App\\Models\\Shop, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/ManualPaymentMeta.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/OrderMailPresenter.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$primary_color\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/OrderMailPresenter.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$support_email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/OrderMailPresenter.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$support_phone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/OrderMailPresenter.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logoUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/OrderMailPresenter.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Support/OrderMailPresenter.php

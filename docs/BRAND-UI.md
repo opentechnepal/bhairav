@@ -133,3 +133,21 @@ Remaining:
 - Screenshots: desktop home, mobile home, product detail, checkout.
 - Lighthouse on home + product page after real assets land.
 - Current Lighthouse (home + product): 100 accessibility, 100 best practices, 100 SEO.
+
+## Static analysis baseline
+
+`phpstan.neon` includes `phpstan-baseline.neon`. The baseline quarantines the
+pre-existing level-5 findings (mostly Filament/Livewire dynamic properties) so CI
+stays green while every **new** error still fails the build.
+
+Rules:
+
+- **Never regenerate the baseline to make a new error pass.** That is how a real
+  type error reaches checkout unnoticed.
+- Regenerate only when intentionally deleting dead code or fixing old entries.
+- **Ratchet down:** when you touch a file for a real change, fix that file's
+  baseline entries and regenerate, so the baseline shrinks over time.
+- Keep level 5. Do not lower the level to hide findings.
+- Apply the same baseline workflow in upstream `nepal-shop` when that repo is
+  next touched, so both baselines stay comparable.
+

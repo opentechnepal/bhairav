@@ -75,8 +75,12 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on push/PR to `main`/`master`:
 
 - `npm ci && npm run build`
 - `./vendor/bin/pint --test`
-- `./vendor/bin/phpstan analyse`
+- `./vendor/bin/phpstan analyse` (level 5 + committed baseline; serial)
 - `php artisan test`
+
+The PHPStan baseline (`phpstan-baseline.neon`) holds pre-existing findings only.
+Never regenerate it to silence a new error; when touching a file, fix and remove
+its baseline entries (ratchet down). See [BRAND-UI.md](../BRAND-UI.md#static-analysis-baseline).
 
 ---
 

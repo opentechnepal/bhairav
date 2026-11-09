@@ -52,7 +52,7 @@
         <h2 class="section-title">Shop by category</h2>
         <a href="{{ route('products.index') }}" class="text-sm font-medium text-shop-primary hover:underline">View all</a>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         @foreach($navCategories as $category)
             <a href="{{ route('products.index', ['category' => $category->slug]) }}"
                data-reveal

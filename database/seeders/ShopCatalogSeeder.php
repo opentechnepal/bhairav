@@ -370,15 +370,18 @@ class ShopCatalogSeeder extends Seeder
         $dir = 'products';
         Storage::disk('public')->makeDirectory($dir);
         $path = "{$dir}/{$product->slug}.svg";
-        $label = e(Str::limit($product->name, 28));
-        $crest = asset('images/bhairav-mark.svg');
         $svg = <<<SVG
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
   <!-- TODO(client): replace this generated placeholder with real product photography. -->
   <rect width="600" height="600" fill="#F3EBE3"/>
-  <circle cx="300" cy="270" r="190" fill="{$hue}" fill-opacity="0.10"/>
-  <image href="{$crest}" x="190" y="160" width="220" height="220" opacity="0.28"/>
-  <text x="300" y="470" text-anchor="middle" dominant-baseline="middle" font-family="Oswald, system-ui, sans-serif" font-size="24" letter-spacing="2" fill="#1D1D1D">{$label}</text>
+  <circle cx="300" cy="280" r="210" fill="{$hue}" fill-opacity="0.08"/>
+  <g transform="translate(300 280) scale(1.6) translate(-120 -64)" fill="#1D1D1D" opacity="0.13">
+    <path d="M116 62 L92 50 L64 34 L40 14 L30 26 L50 42 L26 38 L48 54 L22 54 L46 66 L24 74 L50 76 L36 96 L64 84 L60 108 L84 88 L104 72 Z"/>
+    <path d="M124 62 L148 50 L176 34 L200 14 L210 26 L190 42 L214 38 L192 54 L218 54 L194 66 L216 74 L190 76 L204 96 L176 84 L180 108 L156 88 L136 72 Z"/>
+    <path d="M120 34 L126 48 L134 38 L132 54 L142 46 L136 58 L146 66 L134 66 L138 80 L128 70 L126 86 L120 72 L114 86 L112 70 L102 80 L106 66 L94 66 L104 58 L98 46 L108 54 L106 38 L114 48 Z"/>
+    <path d="M108 74 L116 96 L120 80 Z"/>
+    <path d="M132 74 L124 96 L120 80 Z"/>
+  </g>
 </svg>
 SVG;
         Storage::disk('public')->put($path, $svg);
