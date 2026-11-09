@@ -169,8 +169,8 @@ Open in browser:
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@nepalshop.test | password |
-| Customer | customer@nepalshop.test | password |
+| Admin | admin@bhairav.test | password |
+| Customer | customer@bhairav.test | password |
 
 ---
 

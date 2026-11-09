@@ -9,7 +9,7 @@ use Illuminate\Console\Command;
 
 class RepairStaffAccountsCommand extends Command
 {
-    protected $signature = 'admin:repair-staff {--email=admin@nepalshop.test : Staff email to repair}';
+    protected $signature = 'admin:repair-staff {--email=admin@bhairav.test : Staff email to repair}';
 
     protected $description = 'Ensure a staff account can access /admin (verified email, shop link, super_admin role)';
 

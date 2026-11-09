@@ -93,7 +93,7 @@ Pairs with Flutter `game` branch `c34809b` (filters, banned accounts, network se
 | **Team & accounts** | Super admins create customers/staff at `/parrot/users`; ban abusive accounts (storefront + API blocked). |
 | **Admin CRUD tests** | `tests/Feature/AdminPanelCrudTest.php`, `AdminSecurityTest.php`, `UserBanTest.php` — panel smoke, permissions, `/admin` 404. |
 | **Dashboard charts** | Revenue widgets capped at ~260px height (no full-width aspect-ratio stretch). |
-| **Staff repair** | `php artisan admin:repair-staff --email=admin@nepalshop.test` after upgrades if `/parrot` returns 403. |
+| **Staff repair** | `php artisan admin:repair-staff --email=admin@bhairav.test` after upgrades if `/parrot` returns 403. |
 
 Test: `tests/Feature/SecurityTest.php` → `test_customer_session_is_redirected_to_admin_login_instead_of_403`.
 

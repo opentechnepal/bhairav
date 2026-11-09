@@ -18,14 +18,14 @@ class WelcomeNotification extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        $shopName = config('app.name', 'Nepal Shop');
+        $shopName = config('app.name', 'Bhairav Pet Products');
 
         return (new MailMessage)
             ->subject('Welcome to '.$shopName)
             ->view('mail.welcome', [
                 'user' => $notifiable,
                 'shopName' => $shopName,
-                'primaryColor' => '#0d9488',
+                'primaryColor' => '#C8102E',
                 'loginUrl' => url(route('login', [], false)),
             ]);
     }

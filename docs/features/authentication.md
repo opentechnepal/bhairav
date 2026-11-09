@@ -33,7 +33,7 @@ const apiBaseUrl = String.fromEnvironment(
 );
 ```
 
-Ensure Laravel `.env` has `APP_URL=http://127.0.0.1:8001` (use port **8001** if Docker/Supabase occupies 8000) so profile/shop image URLs work. Set `SHOP_DEFAULT_SLUG` to your shop’s `shops.slug` value. Demo login: `customer@nepalshop.test` / `password` — see [README — Demo accounts](../../README.md#demo-accounts).
+Ensure Laravel `.env` has `APP_URL=http://127.0.0.1:8001` (use port **8001** if Docker/Supabase occupies 8000) so profile/shop image URLs work. Set `SHOP_DEFAULT_SLUG` to your shop’s `shops.slug` value. Demo login: `customer@bhairav.test` / `password` — see [README — Demo accounts](../../README.md#demo-accounts).
 
 Full URL matrix and curl examples: [api/api.md — Local development & Flutter](../api/api.md#local-development--flutter).
 
@@ -66,7 +66,7 @@ SESSION_SECURE_COOKIE=false   # local HTTP; true in production
 SESSION_SAME_SITE=strict
 ```
 
-When `APP_ENV=production`, `SESSION_SECURE_COOKIE` defaults to `true` even if unset. Demo `@nepalshop.test` emails use `email:rfc` locally; production API uses `email:rfc,dns`.
+When `APP_ENV=production`, `SESSION_SECURE_COOKIE` defaults to `true` even if unset. Demo `@bhairav.test` emails use `email:rfc` locally; production API uses `email:rfc,dns`.
 
 Web password reset still uses Laravel’s link-based flow (`/forgot-password` → email link → `/reset-password/{token}`).
 

@@ -50,9 +50,9 @@ php artisan view:cache
    - `GET /robots.txt` → sitemap URL uses `APP_URL`
    - `GET /sitemap.xml` → valid XML
    - Storefront: browse products, guest cart, register, COD checkout, view order
-   - API: login as `customer@nepalshop.test`, `GET /api/v1/orders/{order_number}` → 200 for own order (not 403)
+   - API: login as `customer@bhairav.test`, `GET /api/v1/orders/{order_number}` → 200 for own order (not 403)
    - API JSON types: `stock`, `product_id`, `quantity` are JSON numbers in product/cart/order resources
-   - Admin: `/parrot` login (`admin@nepalshop.test`), update a product; change seeded passwords in production
+   - Admin: `/parrot` login (`admin@bhairav.test`), update a product; change seeded passwords in production
    - HTTPS: confirm `Strict-Transport-Security` header on responses
 
 6. **Queue worker** — Optional today (no queued app jobs yet). Use Supervisor when you add `ShouldQueue` jobs. See [Process manager](#process-manager) below.
@@ -100,7 +100,7 @@ stdout_logfile=/var/www/nepal-shop/storage/logs/worker.log
 Push is skipped automatically when credentials are missing (local dev). When configured, test with:
 
 ```bash
-php artisan firebase:test-push customer@nepalshop.test
+php artisan firebase:test-push customer@bhairav.test
 ```
 
 The user must have registered a device via `POST /api/v1/devices` first.

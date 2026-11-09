@@ -12,6 +12,6 @@
     @include('mail.partials.cta-button', [
         'url' => $loginUrl,
         'label' => 'Sign in',
-        'primaryColor' => $primaryColor ?? '#0d9488',
+        'primaryColor' => $primaryColor ?? '#C8102E',
     ])
 @endsection

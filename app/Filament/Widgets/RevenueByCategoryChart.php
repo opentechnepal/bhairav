@@ -37,16 +37,16 @@ class RevenueByCategoryChart extends ChartWidget
 
     /** @var array<int, string> */
     protected array $chartColors = [
-        '#0d9488',
-        '#14b8a6',
-        '#2dd4bf',
-        '#0891b2',
-        '#0284c7',
-        '#6366f1',
-        '#8b5cf6',
-        '#a855f7',
-        '#d97706',
-        '#ea580c',
+        '#C8102E',
+        '#B8862F',
+        '#8C1D2F',
+        '#D4A24C',
+        '#1D1D1D',
+        '#6F625B',
+        '#A65A4E',
+        '#7A6A5F',
+        '#C97B84',
+        '#9E7B3A',
     ];
 
     protected function getType(): string

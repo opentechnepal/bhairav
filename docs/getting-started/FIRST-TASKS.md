@@ -9,8 +9,8 @@ Estimated time: 1–2 weeks part-time.
 ## Week 0 — Environment
 
 - [ ] Complete [ONBOARDING.md](ONBOARDING.md) setup (web + optional Flutter)
-- [ ] Log in to storefront as `customer@nepalshop.test`
-- [ ] Log in to admin at `/parrot` as `admin@nepalshop.test`
+- [ ] Log in to storefront as `customer@bhairav.test`
+- [ ] Log in to admin at `/parrot` as `admin@bhairav.test`
 - [ ] Run `./vendor/bin/phpunit` once — note pass/fail count
 
 **Learn:** You can run the full stack locally.

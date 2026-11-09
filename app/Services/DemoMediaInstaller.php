@@ -259,7 +259,7 @@ class DemoMediaInstaller
             $response = Http::timeout(30)
                 ->withOptions(['allow_redirects' => true])
                 ->withHeaders([
-                    'User-Agent' => 'Mozilla/5.0 (compatible; NepalShop-DemoMedia/1.0)',
+                    'User-Agent' => 'Mozilla/5.0 (compatible; Bhairav-DemoMedia/1.0)',
                     'Accept' => 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
                 ])
                 ->get($url);

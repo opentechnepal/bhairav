@@ -13,7 +13,7 @@
     @include('mail.partials.cta-button', [
         'url' => $url,
         'label' => 'Reset password',
-        'primaryColor' => $primaryColor ?? '#0d9488',
+        'primaryColor' => $primaryColor ?? '#C8102E',
     ])
 
     <p style="margin:16px 0 0;font-size:13px;line-height:1.6;color:#6b7280;">
@@ -21,6 +21,6 @@
     </p>
     <p style="margin:16px 0 0;font-size:12px;line-height:1.6;color:#9ca3af;word-break:break-all;">
         Button not working? Copy and paste this URL into your browser:<br>
-        <a href="{{ $url }}" style="color:{{ $primaryColor ?? '#0d9488' }};">{{ $url }}</a>
+        <a href="{{ $url }}" style="color:{{ $primaryColor ?? '#C8102E' }};">{{ $url }}</a>
     </p>
 @endsection

@@ -97,16 +97,24 @@ Done:
 - [x] README rewritten for Bhairav (stack, setup, modes, brand tokens).
 - [x] Two real bugs fixed: `/sitemap.xml` parse error, guest cart merged into the
       wrong shop on tenant domains.
+- [x] Home page: brand hero fallback, two doors (supplies / care), services band
+      (Vet / Boarding / Training / Puppies), editorial section headings.
+- [x] Product detail: variant chips, stock state, delivery estimate, feeding-guide
+      and shipping accordions, related products.
+- [x] Announcement bar (Banepa · hours · valley delivery · COD).
+- [x] Residual gaming CSS removed: mesh, scanline, `logo-glow-ring`,
+      `sale-spotlight-spin`, glow/glitch keyframes; useful ticker/stock/popup
+      components kept and recoloured.
+- [x] Test suite green (279 tests) and guest-cart session behaviour verified.
+- [x] Branded error pages (403 / 404 / 419 / 500 / 503).
+- [x] Email templates use the crimson palette and Bhairav fallbacks.
+- [x] Runtime `.env` uses `APP_NAME="Bhairav Pet Products"` and `bhairav-session`.
 
 Remaining:
 
-- [ ] Home page: hero, trust row, services band (Vet / Boarding / Training / Puppies).
-- [ ] Product detail: feeding-guide accordion, delivery estimate copy.
-- [ ] Announcement bar (hours + delivery + COD).
-- [ ] Residual gaming CSS: `logo-glow-ring`, `sale-spotlight-spin`, glitch keyframes.
-- [ ] Replace placeholder crest with client SVGs.
-- [ ] Client content: real photos, address, phone, socials, legal text.
-- [ ] Remaining pre-existing test failures (see KNOWN ISSUES).
+- [ ] Replace placeholder crest with client SVGs (`public/images/bhairav-*.svg`).
+- [ ] Client content: real photos, Banepa address, phone, opening hours, socials,
+      legal text (all marked `TODO(client)` in the repo).
 - [ ] CI triggers on the working branch, not only `main`.
 - [ ] `.htaccess`: HTTPS redirect, gzip, `no-store` for `/api/*`.
 

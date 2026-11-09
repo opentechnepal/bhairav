@@ -1,10 +1,15 @@
-# Nepal Game Zone — documentation
+# Bhairav Pet Products — documentation
 
-Last updated: 2026-07-15
+Last updated: 2026-11-09
 
-Central index for the **web storefront repo** ([opentechnepal/nepalshop](https://github.com/opentechnepal/nepalshop)). Gaming-themed demo out of the box; white-label platform under the hood.
+Documentation index for the **Bhairav Pet Products** storefront (Banepa, Kavre, Nepal):
+pet supplies, vet care, boarding and training.
 
-**Selling / quotes:** [../commercial/README.md](../commercial/README.md) — packaging, feature sheet, quote template (June 2026).
+This repo is built on the **Nepal Shop** white-label commerce platform. Deep platform
+docs below were written for the upstream product and still describe its internals
+correctly; brand-specific direction lives in [BRAND-UI.md](BRAND-UI.md).
+
+**Selling / quotes:** [../commercial/README.md](../commercial/README.md) — packaging, feature sheet, quote template.
 
 **Not the Flutter app.** Mobile client: [opentechnepal/nepal_shop_app](https://github.com/opentechnepal/nepal_shop_app) (separate repository).
 
@@ -16,8 +21,10 @@ Central index for the **web storefront repo** ([opentechnepal/nepalshop](https:/
 |----------|-------------|
 | [CHANGELOG.md](CHANGELOG.md) | Recent platform changes |
 | [**commercial/**](../commercial/README.md) | **Sales & quotes** — white-label packaging, feature sheet, handoff |
-| [**demos/gaming-storefront.md**](demos/gaming-storefront.md) | **Gaming demo** — Nepal Game Zone seed data, UI, `/parrot` admin, rebrand notes |
-| [**demos/game-branch.md**](demos/game-branch.md) | **`game` branch** — animation polish, cart/toasts, filters, admin redirects |
+| [**BRAND-UI.md**](BRAND-UI.md) | **Bhairav brand direction** — palette, typography, page-by-page UI |
+| [**CLIENT-TODOS.md**](CLIENT-TODOS.md) | **Outstanding client content** — assets, contact, photography, copy |
+| [demos/gaming-storefront.md](demos/gaming-storefront.md) | Legacy upstream demo notes (Nepal Shop / Game Zone seed data) |
+| [demos/game-branch.md](demos/game-branch.md) | Legacy upstream branch notes (animation polish, cart, filters) |
 
 ---
 

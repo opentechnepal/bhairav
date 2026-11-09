@@ -96,7 +96,7 @@ php artisan view:cache
 | Real SMTP | `MAIL_MAILER=smtp`, host, TLS, `MAIL_FROM_ADDRESS` for orders and marketing |
 | Filament Shield | After first deploy with marketing resources: `php artisan shield:generate --all --panel=admin --no-interaction` then `php artisan db:seed --class=ShieldRolesSeeder` |
 | Payment webhooks | Register URLs from [deployment.md](deployment.md) |
-| Admin password | Change seeded `admin@nepalshop.test` immediately |
+| Admin password | Change seeded `admin@bhairav.test` immediately |
 
 Verify migrations: `php artisan migrate:status`
 
@@ -127,14 +127,14 @@ If you use the database queue later:
 ```bash
 TOKEN=$(curl -s -X POST https://ingcokathmandu.com/api/v1/auth/login \
   -H "Content-Type: application/json" -H "Accept: application/json" \
-  -d '{"email":"customer@nepalshop.test","password":"password"}' | jq -r '.data.token')
+  -d '{"email":"customer@bhairav.test","password":"password"}' | jq -r '.data.token')
 curl -s -H "Authorization: Bearer $TOKEN" https://ingcokathmandu.com/api/v1/orders | jq .
 ```
 
 - Product/cart JSON should return numeric `stock`, `product_id`, and `quantity` (not strings) after the API resource casts shipped in production.
 - Register payment webhooks (see [deployment.md](deployment.md))
 
-Default seeded accounts (if you ran `db:seed`): `admin@nepalshop.test` / `password` (Filament), `customer@nepalshop.test` / `password` (mobile app) — **change immediately** in production.
+Default seeded accounts (if you ran `db:seed`): `admin@bhairav.test` / `password` (Filament), `customer@bhairav.test` / `password` (mobile app) — **change immediately** in production.
 
 ## 8. Updating later
 

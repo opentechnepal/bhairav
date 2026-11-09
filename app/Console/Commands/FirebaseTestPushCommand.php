@@ -38,7 +38,7 @@ class FirebaseTestPushCommand extends Command
 
         $fcm->sendToUser(
             $user,
-            'Nepal Shop test',
+            'Bhairav Pet Products test',
             'FCM is working.',
             ['type' => 'test'],
         );

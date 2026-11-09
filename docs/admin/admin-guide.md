@@ -14,9 +14,9 @@ The shop and admin share the same session guard. If a **customer** is logged in 
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@nepalshop.test | password |
-| Marketing | marketing@nepalshop.test | password |
-| Customer | customer@nepalshop.test | password |
+| Admin | admin@bhairav.test | password |
+| Marketing | marketing@bhairav.test | password |
+| Customer | customer@bhairav.test | password |
 
 ## Roles (Shield)
 
@@ -70,7 +70,7 @@ Leave panel roles empty for storefront-only customers. Assigning a role also lin
 **Staff login broken after upgrade?** Run:
 
 ```bash
-php artisan admin:repair-staff --email=admin@nepalshop.test
+php artisan admin:repair-staff --email=admin@bhairav.test
 ```
 
 This re-applies `is_admin`, email verification, shop link, and `super_admin` role for a seeded staff account.
@@ -245,7 +245,7 @@ If no active slides exist, the site uses the **Homepage hero image** from **Stor
 
 ## Popup ads
 
-**Catalog → Popup ads** — optional full-screen promo on the **homepage only** (`/`). Gaming demo seeds “Weekend sale” on `db:seed`. Visitors who see an ad get a seen cookie for `SHOP_POPUP_AD_SEEN_COOLDOWN_DAYS` days (default 7, `.env`). Test in incognito if you already visited the homepage.
+**Catalog → Popup ads** — optional full-screen promo on the **homepage only** (`/`). The demo seeder creates a “Weekend sale” popup on `db:seed`. Visitors who see an ad get a seen cookie for `SHOP_POPUP_AD_SEEN_COOLDOWN_DAYS` days (default 7, `.env`). Test in incognito if you already visited the homepage.
 
 ## SEO
 

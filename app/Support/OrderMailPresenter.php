@@ -11,14 +11,14 @@ class OrderMailPresenter
 
     public function shopName(): string
     {
-        return $this->order->shop?->name ?? config('app.name', 'Nepal Shop');
+        return $this->order->shop?->name ?? config('app.name', 'Bhairav Pet Products');
     }
 
     public function primaryColor(): string
     {
         $color = $this->order->shop?->primary_color;
 
-        return filled($color) ? $color : '#0d9488';
+        return filled($color) ? $color : '#C8102E';
     }
 
     public function logoUrl(): ?string

@@ -160,13 +160,13 @@ class AppServiceProvider extends ServiceProvider
             ], false));
 
             return (new MailMessage)
-                ->subject('Reset your password — '.config('app.name', 'Nepal Shop'))
+                ->subject('Reset your password — '.config('app.name', 'Bhairav Pet Products'))
                 ->view('mail.password-reset', [
                     'url' => $url,
                     'user' => $notifiable,
                     'count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire'),
-                    'shopName' => config('app.name', 'Nepal Shop'),
-                    'primaryColor' => '#0d9488',
+                    'shopName' => config('app.name', 'Bhairav Pet Products'),
+                    'primaryColor' => '#C8102E',
                 ]);
         });
 

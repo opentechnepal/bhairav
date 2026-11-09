@@ -41,7 +41,7 @@ Examples:
   flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8001/api/v1
   flutter run --dart-define=API_BASE_URL=http://127.0.0.1:8001/api/v1
 
-Demo customer: customer@nepalshop.test / password (see backend README).
+Demo customer: customer@bhairav.test / password (see backend README).
 
 Details: docs/api/api.md#local-development--flutter, docs/features/authentication.md
 

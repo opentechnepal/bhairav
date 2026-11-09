@@ -31,7 +31,7 @@ Last updated: 2026-07-15
 | Tax (optional) | `SHOP_TAX_RATE=0` (decimal, e.g. `0.13` for 13%) |
 | Mail | Required for OTP password reset and email verification emails |
 | Firebase push | Upload service account JSON to `storage/app/firebase-credentials.json`; set `FIREBASE_CREDENTIALS` and `FIREBASE_PROJECT_ID` in `.env` before testing push (see [deployment.md](deployment.md) § Firebase) |
-| Secrets | Never commit `.env`; change seeded `admin@nepalshop.test` and `customer@nepalshop.test` passwords |
+| Secrets | Never commit `.env`; change seeded `admin@bhairav.test` and `customer@bhairav.test` passwords |
 
 ## Deploy commands (production PHP)
 
@@ -74,7 +74,7 @@ php artisan db:seed --class=ShieldRolesSeeder
 - API cart: guest `GET /cart` with `X-Device-Id` returns 200; authenticated `POST /cart/items` returns full summary
 - Storefront: cart drawer opens from header; `GET /products` HTMX filters work
 - Register payment webhooks (see [features/payments.md](../features/payments.md))
-- Optional FCM: `php artisan firebase:test-push customer@nepalshop.test` after credentials + device token registered
+- Optional FCM: `php artisan firebase:test-push customer@bhairav.test` after credentials + device token registered
 - HTTPS responses include `Strict-Transport-Security` (production + secure request)
 - Flutter release APK built with `API_BASE_URL=https://ingcokathmandu.com/api/v1` (see Flutter `docs/setup.md`)
 

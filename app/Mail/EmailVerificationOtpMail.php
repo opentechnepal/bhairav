@@ -21,7 +21,7 @@ class EmailVerificationOtpMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Verify your email — '.config('app.name', 'Nepal Shop'),
+            subject: 'Verify your email — '.config('app.name', 'Bhairav Pet Products'),
         );
     }
 
@@ -32,8 +32,8 @@ class EmailVerificationOtpMail extends Mailable
             with: [
                 'otp' => $this->otp,
                 'user' => $this->user,
-                'shopName' => config('app.name', 'Nepal Shop'),
-                'primaryColor' => '#0d9488',
+                'shopName' => config('app.name', 'Bhairav Pet Products'),
+                'primaryColor' => '#C8102E',
             ],
         );
     }

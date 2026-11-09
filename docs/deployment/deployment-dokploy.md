@@ -226,7 +226,7 @@ docker exec -it <app-container> php artisan db:seed --force
 Then **immediately change** the admin password:
 
 - URL: `https://shop.yourdomain.com/parrot`
-- Default: `admin@nepalshop.test` / `password` (if seeded)
+- Default: `admin@bhairav.test` / `password` (if seeded)
 
 ---
 

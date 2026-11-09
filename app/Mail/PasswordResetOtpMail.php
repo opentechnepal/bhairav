@@ -21,7 +21,7 @@ class PasswordResetOtpMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your password reset code — '.config('app.name', 'Nepal Shop'),
+            subject: 'Your password reset code — '.config('app.name', 'Bhairav Pet Products'),
         );
     }
 
@@ -32,8 +32,8 @@ class PasswordResetOtpMail extends Mailable
             with: [
                 'otp' => $this->otp,
                 'user' => $this->user,
-                'shopName' => config('app.name', 'Nepal Shop'),
-                'primaryColor' => '#0d9488',
+                'shopName' => config('app.name', 'Bhairav Pet Products'),
+                'primaryColor' => '#C8102E',
             ],
         );
     }

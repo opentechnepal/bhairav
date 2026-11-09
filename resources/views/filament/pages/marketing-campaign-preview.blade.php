@@ -4,7 +4,7 @@
         'bodyHtml' => $campaign->body_html,
         'contactName' => 'Preview Customer',
         'shopName' => $campaign->shop->name,
-        'primaryColor' => $campaign->shop->primary_color ?: '#0d9488',
+        'primaryColor' => $campaign->shop->primary_color ?: '#C8102E',
         'logoUrl' => $campaign->shop->logoUrl(),
         'supportEmail' => $campaign->shop->support_email,
         'supportPhone' => $campaign->shop->support_phone,

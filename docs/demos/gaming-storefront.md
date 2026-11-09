@@ -34,7 +34,7 @@ Ensure `.env` has `SHOP_DEFAULT_SLUG=default` (matches the seeded shop row).
 | http://127.0.0.1:8001 | Storefront |
 | http://127.0.0.1:8001/parrot | Admin login |
 
-Demo logins: `admin@nepalshop.test` / `password` (staff), `customer@nepalshop.test` / `password` (customer). Change before production.
+Demo logins: `admin@bhairav.test` / `password` (staff), `customer@bhairav.test` / `password` (customer). Change before production.
 
 **Homepage popup:** seeded as “Weekend sale” (manage under **Catalog → Popup ads** in `/parrot`). Shows once per visitor until the seen cookie expires (default 7 days). Test in incognito or clear cookie `popup_ad_seen_*`.
 

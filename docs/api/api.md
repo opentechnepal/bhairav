@@ -55,13 +55,13 @@ Login (returns Sanctum token in `data.token`):
 curl -s -X POST http://127.0.0.1:8001/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
-  -d '{"email":"customer@nepalshop.test","password":"password"}' | jq .
+  -d '{"email":"customer@bhairav.test","password":"password"}' | jq .
 ```
 
 Demo accounts (from `php artisan migrate --seed`): see [README — Demo accounts](../../README.md#demo-accounts).
 
-- **Customer:** `customer@nepalshop.test` / `password`
-- **Admin:** `admin@nepalshop.test` / `password` (admin UI, not typical for the mobile app)
+- **Customer:** `customer@bhairav.test` / `password`
+- **Admin:** `admin@bhairav.test` / `password` (admin UI, not typical for the mobile app)
 
 Flutter `dart-define` and auth flows: [features/authentication.md](../features/authentication.md#flutter-local-testing).
 
