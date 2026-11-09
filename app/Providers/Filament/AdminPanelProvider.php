@@ -38,6 +38,9 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Bhairav Pet Products')
+            ->brandLogo(fn (): string => asset('images/bhairav-mark.svg'))
+            ->brandLogoHeight('2rem')
+            ->favicon(fn (): string => asset('images/bhairav-mark.svg'))
             ->colors([
                 'primary' => Color::hex('#C8102E'),
             ])
