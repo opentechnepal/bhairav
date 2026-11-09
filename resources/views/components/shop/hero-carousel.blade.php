@@ -74,11 +74,16 @@
                     <button
                         type="button"
                         role="tab"
-                        class="h-2.5 w-2.5 rounded-full transition-all duration-300 {{ $i === 0 ? 'bg-shop-primary scale-110' : 'bg-gray-300 hover:bg-gray-400' }}"
+                        class="group flex h-6 w-6 items-center justify-center rounded-full"
                         aria-label="Slide {{ $i + 1 }}"
                         aria-selected="{{ $i === 0 ? 'true' : 'false' }}"
                         data-hero-dot="{{ $i }}"
-                    ></button>
+                    >
+                        <span
+                            data-hero-dot-indicator
+                            class="h-2.5 w-2.5 rounded-full transition-all duration-300 {{ $i === 0 ? 'bg-shop-primary scale-110' : 'bg-gray-300 group-hover:bg-gray-400' }}"
+                        ></span>
+                    </button>
                 @endforeach
             </div>
             <div class="hero-carousel-progress" aria-hidden="true">
@@ -176,10 +181,12 @@
             const updateDots = () => {
                 dots.forEach((dot, i) => {
                     const active = i === index;
-                    dot.classList.toggle('bg-shop-primary', active);
-                    dot.classList.toggle('scale-110', active);
-                    dot.classList.toggle('bg-gray-300', ! active);
-                    dot.classList.toggle('hover:bg-gray-400', ! active);
+                    const indicator = dot.querySelector('[data-hero-dot-indicator]');
+
+                    indicator?.classList.toggle('bg-shop-primary', active);
+                    indicator?.classList.toggle('scale-110', active);
+                    indicator?.classList.toggle('bg-gray-300', ! active);
+                    indicator?.classList.toggle('group-hover:bg-gray-400', ! active);
                     dot.setAttribute('aria-selected', active ? 'true' : 'false');
                 });
             };

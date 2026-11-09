@@ -389,7 +389,7 @@
         color: var(--shop-primary);
     }
 
-    html.dark [data-hero-dot].bg-shop-primary {
+    html.dark [data-hero-dot-indicator].bg-shop-primary {
         box-shadow: 0 0 10px color-mix(in srgb, var(--shop-primary) 50%, transparent);
     }
 

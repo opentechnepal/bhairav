@@ -132,3 +132,4 @@ Remaining:
 - No occurrences of "Nepal Shop", "Nepal Game Zone", "gaming-mesh", "scanline".
 - Screenshots: desktop home, mobile home, product detail, checkout.
 - Lighthouse on home + product page after real assets land.
+- Current Lighthouse (home + product): 100 accessibility, 100 best practices, 100 SEO.
