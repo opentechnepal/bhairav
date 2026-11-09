@@ -45,5 +45,3 @@ jobs:
 
       - name: Run tests
         run: php artisan test
-        env:
-          PHP_INI_SCAN_DIR: /usr/local/etc/php/conf.d:${{ github.workspace }}/.php-conf
