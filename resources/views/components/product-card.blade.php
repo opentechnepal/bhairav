@@ -2,34 +2,53 @@
 
 @php
     $shop = $shop ?? app(\App\Support\ShopContext::class)->shop();
-    $discount = $product->discountPercentage();
+    $price = (float) $product->price;
+    $compare = (float) ($product->compare_price ?? 0);
+    $savings = $compare > $price ? $compare - $price : 0;
+    $primaryImage = $product->primaryImage();
+    $hasImage = $primaryImage !== null
+        && ! (str_starts_with($primaryImage->path, 'products/') && str_ends_with($primaryImage->path, '.svg'));
+    $imageUrl = $hasImage ? \App\Support\MediaUrl::fromPublicDisk($primaryImage->path) : null;
+    $lowStock = $product->track_stock
+        && ! $product->hasActiveVariants()
+        && $product->inStock()
+        && $product->stockStatus() === 'low_stock';
 @endphp
 
 <article
-    @class(['group card card-hover flex flex-col overflow-hidden'])
+    @class(['product-card group'])
     @if($revealStagger !== null) data-reveal data-reveal-stagger="{{ $revealStagger }}" @endif
 >
     <a href="{{ route('products.show', $product->slug) }}" class="product-card-media">
-        <img
-            src="{{ $product->imageUrl() }}"
-            alt="{{ $product->name }}"
-            class="product-card-image h-full w-full object-cover"
-            loading="lazy"
-        >
-        @if($discount)
-            <span class="badge-sale absolute left-3 top-3" aria-label="{{ $discount }} percent off">{{ $discount }}% OFF</span>
+        @if($hasImage)
+            <img
+                src="{{ $imageUrl }}"
+                alt="{{ $primaryImage?->alt_text ?? $product->name }}"
+                class="product-card-image"
+                loading="lazy"
+            >
+        @else
+            {{-- Designed empty state: no grey boxes, crest watermark at 8% instead. --}}
+            <span class="product-card-placeholder" aria-hidden="true">
+                <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" class="product-card-placeholder-crest">
+            </span>
         @endif
-        @if(!$product->inStock())
-            <x-badge color="gray" class="absolute right-3 top-3">Sold out</x-badge>
+
+        @if($savings > 0)
+            <span class="badge-sale" aria-label="{{ __('On sale') }}">{{ __('Sale') }}</span>
+        @endif
+
+        @if(! $product->inStock())
+            <span class="product-card-oos">{{ __('Sold out') }}</span>
         @endif
     </a>
 
     <div class="product-card-body">
         @if($product->category)
-            <p class="mb-1 text-xs font-medium uppercase tracking-wider store-text-muted">{{ $product->category->name }}</p>
+            <p class="product-card-category">{{ $product->category->name }}</p>
         @endif
 
-        <a href="{{ route('products.show', $product->slug) }}" class="font-medium leading-snug store-text transition-colors hover:text-[var(--color-primary)] line-clamp-2">
+        <a href="{{ route('products.show', $product->slug) }}" class="product-card-name">
             {{ $product->name }}
         </a>
 
@@ -38,33 +57,30 @@
         @endif
 
         @if($shop->showsPrices())
-            <div class="mt-2 flex items-baseline gap-2">
-                <p class="text-lg font-semibold store-text">@npr($product->price)</p>
-                @if($product->compare_price && $product->compare_price > $product->price)
-                    <p class="text-sm store-text-muted line-through">@npr($product->compare_price)</p>
+            <div class="product-card-price">
+                @if($savings > 0)
+                    <span class="product-card-price-sale">@npr($product->price)</span>
+                    <span class="product-card-price-compare">@npr($product->compare_price)</span>
+                @else
+                    <span class="product-card-price-regular">@npr($product->price)</span>
                 @endif
             </div>
+            @if($savings > 0)
+                <p class="product-card-save">{{ __('Save') }} {{ \App\Helpers\MoneyHelper::formatCompact($savings) }}</p>
+            @endif
         @else
-            <p class="mt-2 text-sm store-text-muted">Price on request</p>
+            <p class="product-card-save">{{ __('Price on request') }}</p>
         @endif
 
-        @if($product->track_stock && ! $product->hasActiveVariants() && $product->inStock())
-            @php
-                $stockQty = $product->stock_quantity;
-                $stockCap = max($stockQty, $product->low_stock_threshold * 4, 10);
-                $stockPct = min(100, (int) round(($stockQty / $stockCap) * 100));
-                $stockLevel = $product->stockStatus() === 'low_stock' ? 'low' : ($stockPct < 60 ? 'mid' : 'high');
-            @endphp
-            <div class="product-stock-bar" aria-hidden="true">
-                <div class="product-stock-fill product-stock-fill--{{ $stockLevel }}" style="width: {{ $stockPct }}%"></div>
-            </div>
-            @if($product->stockStatus() === 'low_stock')
-                <p class="product-stock-label">Only {{ $stockQty }} left!</p>
-            @endif
+        @if($product->inStock() && $product->track_stock && ! $product->hasActiveVariants())
+            <p @class(['product-card-stock', 'product-card-stock--low' => $lowStock])>
+                <span class="product-card-stock-dot" aria-hidden="true"></span>
+                {{ $lowStock ? __('Only :count left', ['count' => $product->stock_quantity]) : __('In stock') }}
+            </p>
         @endif
 
         <div class="mt-auto pt-4">
-            <x-product-add-to-cart :product="$product" />
+            <x-product-add-to-cart :product="$product" legacy />
         </div>
     </div>
 </article>

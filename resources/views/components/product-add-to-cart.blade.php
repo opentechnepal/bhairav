@@ -30,7 +30,7 @@
                 <label for="variant-{{ $product->id }}" class="sr-only">Option</label>
                 <select name="variant_id"
                         id="variant-{{ $product->id }}"
-                        class="{{ $legacy ? 'mb-3 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900' : 'mb-3 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900' }}"
+                        class="product-card-select"
                         required
                         @disabled(! $canAdd)>
                     @foreach($variants as $variant)

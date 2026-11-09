@@ -93,6 +93,19 @@ class Product extends Model
             : asset('images/product-placeholder.svg');
     }
 
+    public function hasImage(): bool
+    {
+        $image = $this->primaryImage();
+
+        if ($image === null) {
+            return false;
+        }
+
+        // Generated product placeholders live at products/{slug}.svg. Treat them
+        // as missing media so the storefront renders its designed empty state.
+        return ! (str_starts_with($image->path, 'products/') && str_ends_with($image->path, '.svg'));
+    }
+
     public function inStock(): bool
     {
         if (! $this->track_stock) {
