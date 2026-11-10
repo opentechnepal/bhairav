@@ -54,7 +54,7 @@ class HeroCarouselTest extends TestCase
             ->assertOk()
             ->assertDontSee('Should not show', false)
             ->assertSee('Everything your pet needs.', false)
-            ->assertSee('Explore pet care', false);
+            ->assertSee('Shop by pet', false);
     }
 
     public function test_brand_hero_renders_with_hero_image_when_no_slides(): void

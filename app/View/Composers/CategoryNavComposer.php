@@ -19,6 +19,10 @@ class CategoryNavComposer
         $view->with('navCategories', Category::query()
             ->where('shop_id', $this->shopContext->id())
             ->where('is_active', true)
+            ->whereNull('parent_id')
+            ->with(['children' => fn ($query) => $query
+                ->where('is_active', true)
+                ->orderBy('sort_order')])
             ->orderBy('sort_order')
             ->get(['id', 'name', 'slug', 'image']));
     }

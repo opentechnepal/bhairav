@@ -28,7 +28,7 @@ class ProductRepository
     public function byCategory(Category $category, array $filters = [], int $perPage = 15): LengthAwarePaginator
     {
         $query = $this->baseCatalogQuery($category->shop_id)
-            ->where('category_id', $category->id);
+            ->whereIn('category_id', $this->idsWithDescendants($category));
 
         $this->applyFilters($query, $filters);
         $this->applySort($query, $filters['sort'] ?? 'newest');
@@ -41,7 +41,16 @@ class ProductRepository
         $query = $this->baseCatalogQuery($shopId);
 
         if (! empty($filters['category_slug'])) {
-            $query->whereHas('category', fn (Builder $q) => $q->where('slug', $filters['category_slug']));
+            $category = Category::query()
+                ->where('shop_id', $shopId)
+                ->where('slug', $filters['category_slug'])
+                ->first();
+
+            if ($category) {
+                $query->whereIn('category_id', $this->idsWithDescendants($category));
+            } else {
+                $query->whereHas('category', fn (Builder $q) => $q->where('slug', $filters['category_slug']));
+            }
         }
 
         $this->applyFilters($query, $filters);
@@ -127,6 +136,22 @@ class ProductRepository
     public function applyCatalogFilters(Builder $query, array $filters): void
     {
         $this->applyFilters($query, $filters);
+    }
+
+    /** @return list<int> */
+    protected function idsWithDescendants(Category $category): array
+    {
+        $ids = [$category->id];
+
+        $children = $category->relationLoaded('children')
+            ? $category->children
+            : $category->children()->where('is_active', true)->get();
+
+        foreach ($children as $child) {
+            $ids = array_merge($ids, $this->idsWithDescendants($child));
+        }
+
+        return $ids;
     }
 
     protected function applyFilters(Builder $query, array $filters): void

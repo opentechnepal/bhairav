@@ -16,8 +16,8 @@
                 <span style="color: var(--shop-primary)">Under one roof.</span>
             </h1>
             <p class="mt-4 max-w-md text-base md:text-lg" style="color: var(--shop-text-muted)">
-                Food, supplies and everyday care for dogs, cats and small companions — plus a vet clinic,
-                boarding and training, right here in Banepa.
+                Dog and cat food, treats, toys, collars, beds, grooming and aquarium supplies —
+                delivered from our shop in Banepa to your door.
             </p>
             <div class="mt-7 flex flex-wrap items-center gap-4">
                 <a href="{{ route('products.index') }}"
@@ -27,9 +27,9 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/>
                     </svg>
                 </a>
-                <a href="#care" class="inline-flex items-center gap-2 text-sm font-semibold underline decoration-2 underline-offset-4"
+                <a href="#categories" class="inline-flex items-center gap-2 text-sm font-semibold underline decoration-2 underline-offset-4"
                    style="color: var(--shop-text); text-decoration-color: var(--shop-accent)">
-                    Explore pet care
+                    Shop by pet
                 </a>
             </div>
         </div>

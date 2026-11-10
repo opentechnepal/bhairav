@@ -122,6 +122,8 @@ class DatabaseSeeder extends Seeder
 
         $this->call(LegalPagesSeeder::class);
 
+        $this->call(PetContentPagesSeeder::class);
+
         $this->call(ShieldRolesSeeder::class);
     }
 }

@@ -97,6 +97,14 @@ class ProductController extends Controller
             ->orderBy('sort_order')
             ->get();
 
+        // Parent tiles should count everything in their subcategories too.
+        $categories->each(function (Category $category) {
+            $category->setAttribute(
+                'products_count',
+                (int) $category->products_count + (int) $category->children->sum('products_count'),
+            );
+        });
+
         $tags = Tag::query()
             ->where('shop_id', $shopContext->id())
             ->orderBy('name')

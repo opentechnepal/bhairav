@@ -42,33 +42,43 @@
     <x-shop.brand-hero :shop="$shop" />
 @endif
 
-<x-shop.home-services :shop="$shop" />
+<x-shop.home-assurance :shop="$shop" />
 
 <x-shop.deals-ticker :shop="$shop" />
 
 @if(isset($navCategories) && $navCategories->isNotEmpty())
-<section class="mb-12" data-reveal>
+<section id="categories" class="mb-12" data-reveal>
     <div class="flex items-center justify-between mb-6">
-        <h2 class="section-title">Shop by category</h2>
+        <h2 class="section-title">Shop by pet</h2>
         <a href="{{ route('products.index') }}" class="text-sm font-medium text-shop-primary hover:underline">View all</a>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @foreach($navCategories as $category)
-            <a href="{{ route('products.index', ['category' => $category->slug]) }}"
-               data-reveal
-               data-reveal-stagger="{{ $loop->index }}"
-               class="group card overflow-hidden transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">
-                <div class="relative aspect-square overflow-hidden" style="background-color: var(--shop-surface-muted);">
-                    @if($category->imageUrl())
-                        <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                    @else
-                        <div class="flex h-full w-full items-center justify-center" style="background: var(--shop-surface-muted)">
-                            <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="h-12 w-12 opacity-[0.08]">
-                        </div>
-                    @endif
-                </div>
-                <p class="p-3 text-center font-semibold store-text text-sm group-hover:text-shop-primary">{{ $category->name }}</p>
-            </a>
+            <div class="card overflow-hidden" data-reveal data-reveal-stagger="{{ $loop->index }}">
+                <a href="{{ route('products.index', ['category' => $category->slug]) }}" class="group block">
+                    <div class="relative flex h-28 items-center justify-center overflow-hidden" style="background-color: var(--shop-surface-muted);">
+                        @if($category->imageUrl())
+                            <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        @else
+                            <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="h-16 w-16 opacity-[0.08]">
+                        @endif
+                        <span class="absolute bottom-3 left-4 text-lg font-semibold store-text group-hover:text-shop-primary" style="font-family: var(--shop-font-display)">
+                            {{ $category->name }}
+                        </span>
+                    </div>
+                </a>
+                @if($category->children->isNotEmpty())
+                    <div class="flex flex-wrap gap-1.5 p-3">
+                        @foreach($category->children as $child)
+                            <a href="{{ route('products.index', ['category' => $child->slug]) }}"
+                               class="rounded-md border px-2 py-1 text-[11px] store-text-muted transition hover:text-shop-primary"
+                               style="border-color: var(--shop-border);">
+                                {{ $child->name }}
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
         @endforeach
     </div>
 </section>
@@ -116,4 +126,12 @@
         @endforeach
     </div>
 </section>
+
+<div class="mt-12">
+    <x-shop.home-brands />
+</div>
+
+<div class="mt-4">
+    <x-shop.home-faq :shop="$shop" />
+</div>
 @endsection

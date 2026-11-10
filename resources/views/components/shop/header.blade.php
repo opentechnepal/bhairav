@@ -75,19 +75,8 @@
             </form>
         @endunless
 
-        @if(isset($navCategories) && $navCategories->isNotEmpty() && ! request()->routeIs('products.index', 'home'))
-            <nav class="header-cat-nav hidden lg:flex gap-2 pb-3 overflow-x-auto text-sm border-t store-border-subtle pt-3 scrollbar-hide">
-                <a href="{{ route('products.index', request()->only('q', 'sort', 'on_sale')) }}"
-                   class="filter-pill {{ !request('category') && request()->routeIs('products.index') ? 'filter-pill-active' : '' }}">
-                    All
-                </a>
-                @foreach($navCategories as $category)
-                    <a href="{{ route('products.index', array_merge(request()->only('q', 'sort', 'on_sale'), ['category' => $category->slug])) }}"
-                       class="filter-pill {{ request('category') === $category->slug ? 'filter-pill-active' : '' }}">
-                        {{ $category->name }}
-                    </a>
-                @endforeach
-            </nav>
+        @if(isset($navCategories) && $navCategories->isNotEmpty())
+            @include('components.shop.main-nav')
         @endif
     </div>
 </header>

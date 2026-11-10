@@ -24,34 +24,13 @@ use Illuminate\Support\Str;
 
 class ShopCatalogSeeder extends Seeder
 {
-    /** @var list<string> */
-    private const CATEGORY_SLUGS = [
-        'dog-food',
-        'cat-food',
-        'toys-accessories',
-        'cages-housing',
-        'grooming',
-        'aquarium-fish',
-    ];
-
-    /** @var list<string> */
-    private const PRODUCT_SLUGS = [
-        'royal-canin-adult-dog',
-        'pedigree-chicken-rice',
-        'whiskas-adult-cat',
-        'me-o-tuna-cat',
-        'kong-classic-dog-toy',
-        'cat-scratching-post',
-        'bird-cage-medium',
-        'hamster-habitat-kit',
-        'dog-shampoo-gentle',
-        'nail-clipper-set',
-        'aquarium-starter-60l',
-        'fish-flake-food',
-    ];
+    /** @var array{categories: list<array<string, mixed>>, products: list<array<string, mixed>>} */
+    private array $catalog;
 
     public function run(Shop $shop, User $customer): void
     {
+        $this->catalog = require database_path('seeders/data/pet-catalog.php');
+
         $this->retireLegacyCatalog($shop);
 
         $categories = $this->seedCategories($shop);
@@ -63,14 +42,27 @@ class ShopCatalogSeeder extends Seeder
 
     private function retireLegacyCatalog(Shop $shop): void
     {
+        $productSlugs = array_map(
+            fn (array $item): string => $item['slug'] ?? Str::slug($item['name']),
+            $this->catalog['products'],
+        );
+
+        $categorySlugs = [];
+        foreach ($this->catalog['categories'] as $parent) {
+            $categorySlugs[] = $parent['slug'];
+            foreach ($parent['children'] ?? [] as $child) {
+                $categorySlugs[] = $child['slug'];
+            }
+        }
+
         Product::query()
             ->where('shop_id', $shop->id)
-            ->whereNotIn('slug', self::PRODUCT_SLUGS)
+            ->whereNotIn('slug', $productSlugs)
             ->update(['is_active' => false]);
 
         Category::query()
             ->where('shop_id', $shop->id)
-            ->whereNotIn('slug', self::CATEGORY_SLUGS)
+            ->whereNotIn('slug', $categorySlugs)
             ->update(['is_active' => false]);
     }
 
@@ -79,21 +71,38 @@ class ShopCatalogSeeder extends Seeder
      */
     private function seedCategories(Shop $shop): array
     {
-        $definitions = [
-            ['name' => 'Dog Food', 'slug' => 'dog-food', 'pet_type' => PetType::Dog, 'description' => 'Dry and wet food for puppies and adult dogs.', 'sort_order' => 1],
-            ['name' => 'Cat Food', 'slug' => 'cat-food', 'pet_type' => PetType::Cat, 'description' => 'Nutrition for kittens and adult cats.', 'sort_order' => 2],
-            ['name' => 'Toys & Accessories', 'slug' => 'toys-accessories', 'pet_type' => PetType::General, 'description' => 'Toys, collars, leashes, and everyday accessories.', 'sort_order' => 3],
-            ['name' => 'Cages & Housing', 'slug' => 'cages-housing', 'pet_type' => PetType::General, 'description' => 'Cages, habitats, and bedding for birds and small animals.', 'sort_order' => 4],
-            ['name' => 'Grooming', 'slug' => 'grooming', 'pet_type' => PetType::General, 'description' => 'Shampoo, brushes, clippers, and coat care.', 'sort_order' => 5],
-            ['name' => 'Aquarium & Fish', 'slug' => 'aquarium-fish', 'pet_type' => PetType::Fish, 'description' => 'Tanks, filters, and fish food.', 'sort_order' => 6],
-        ];
-
         $map = [];
-        foreach ($definitions as $data) {
-            $map[$data['slug']] = Category::updateOrCreate(
-                ['shop_id' => $shop->id, 'slug' => $data['slug']],
-                array_merge($data, ['shop_id' => $shop->id, 'is_active' => true]),
+
+        foreach ($this->catalog['categories'] as $parentData) {
+            $parent = Category::updateOrCreate(
+                ['shop_id' => $shop->id, 'slug' => $parentData['slug']],
+                [
+                    'name' => $parentData['name'],
+                    'pet_type' => PetType::from($parentData['pet_type'] ?? 'general'),
+                    'description' => $parentData['description'] ?? null,
+                    'sort_order' => $parentData['sort_order'] ?? 0,
+                    'is_active' => true,
+                    'parent_id' => null,
+                ],
             );
+
+            $map[$parent->slug] = $parent;
+
+            foreach ($parentData['children'] ?? [] as $childData) {
+                $child = Category::updateOrCreate(
+                    ['shop_id' => $shop->id, 'slug' => $childData['slug']],
+                    [
+                        'name' => $childData['name'],
+                        'pet_type' => $parent->pet_type,
+                        'description' => $childData['description'] ?? null,
+                        'sort_order' => $childData['sort_order'] ?? 0,
+                        'is_active' => true,
+                        'parent_id' => $parent->id,
+                    ],
+                );
+
+                $map[$child->slug] = $child;
+            }
         }
 
         return $map;
@@ -140,171 +149,26 @@ class ShopCatalogSeeder extends Seeder
      */
     private function seedProducts(Shop $shop, array $categories, array $attributes): array
     {
-        $catalog = [
-            [
-                'category' => 'dog-food',
-                'name' => 'Royal Canin Adult Dog',
-                'slug' => 'royal-canin-adult-dog',
-                'brand' => 'Royal Canin',
-                'price' => 1200,
-                'compare_price' => 1400,
-                'stock_quantity' => 0,
-                'featured' => true,
-                'hue' => '#8B5E3C',
-                'description' => 'Complete dry food for adult dogs. Choose bag weight at checkout.',
-                'variants' => [
-                    ['name' => '500g', 'sku' => 'BPP-RC-DOG-500', 'price' => 1200, 'stock' => 40, 'weight_grams' => 500, 'attrs' => ['500g'], 'default' => true],
-                    ['name' => '1kg', 'sku' => 'BPP-RC-DOG-1KG', 'price' => 2200, 'stock' => 35, 'weight_grams' => 1000, 'attrs' => ['1kg']],
-                    ['name' => '5kg', 'sku' => 'BPP-RC-DOG-5KG', 'price' => 8900, 'stock' => 18, 'weight_grams' => 5000, 'attrs' => ['5kg']],
-                ],
-            ],
-            [
-                'category' => 'dog-food',
-                'name' => 'Pedigree Chicken & Rice',
-                'slug' => 'pedigree-chicken-rice',
-                'brand' => 'Pedigree',
-                'price' => 950,
-                'stock_quantity' => 0,
-                'featured' => true,
-                'hue' => '#C4A574',
-                'description' => 'Chicken and rice formula for everyday adult dog nutrition.',
-                'variants' => [
-                    ['name' => '1kg', 'sku' => 'BPP-PED-1KG', 'price' => 950, 'stock' => 50, 'weight_grams' => 1000, 'attrs' => ['1kg'], 'default' => true],
-                    ['name' => '5kg', 'sku' => 'BPP-PED-5KG', 'price' => 4200, 'stock' => 22, 'weight_grams' => 5000, 'attrs' => ['5kg']],
-                ],
-            ],
-            [
-                'category' => 'cat-food',
-                'name' => 'Whiskas Adult Cat',
-                'slug' => 'whiskas-adult-cat',
-                'brand' => 'Whiskas',
-                'price' => 850,
-                'compare_price' => 999,
-                'stock_quantity' => 0,
-                'featured' => true,
-                'hue' => '#A67C52',
-                'description' => 'Tasty dry food for adult cats. Available in multiple bag sizes.',
-                'variants' => [
-                    ['name' => '500g', 'sku' => 'BPP-WHI-500', 'price' => 850, 'stock' => 45, 'weight_grams' => 500, 'attrs' => ['500g'], 'default' => true],
-                    ['name' => '1kg', 'sku' => 'BPP-WHI-1KG', 'price' => 1550, 'stock' => 30, 'weight_grams' => 1000, 'attrs' => ['1kg']],
-                ],
-            ],
-            [
-                'category' => 'cat-food',
-                'name' => 'Me-O Tuna Cat Food',
-                'slug' => 'me-o-tuna-cat',
-                'brand' => 'Me-O',
-                'price' => 720,
-                'stock_quantity' => 60,
-                'hue' => '#6B8E6B',
-                'description' => 'Tuna-flavoured dry cat food for everyday feeding.',
-            ],
-            [
-                'category' => 'toys-accessories',
-                'name' => 'KONG Classic Dog Toy',
-                'slug' => 'kong-classic-dog-toy',
-                'brand' => 'KONG',
-                'price' => 1800,
-                'stock_quantity' => 0,
-                'featured' => true,
-                'hue' => '#B85C38',
-                'description' => 'Durable rubber chew toy. Stuff with treats for longer play.',
-                'variants' => [
-                    ['name' => 'Small', 'sku' => 'BPP-KONG-S', 'price' => 1800, 'stock' => 25, 'attrs' => ['Small'], 'default' => true],
-                    ['name' => 'Medium', 'sku' => 'BPP-KONG-M', 'price' => 2400, 'stock' => 20, 'attrs' => ['Medium']],
-                    ['name' => 'Large', 'sku' => 'BPP-KONG-L', 'price' => 3200, 'stock' => 15, 'attrs' => ['Large']],
-                ],
-            ],
-            [
-                'category' => 'toys-accessories',
-                'name' => 'Cat Scratching Post',
-                'slug' => 'cat-scratching-post',
-                'brand' => 'PawHome',
-                'price' => 2500,
-                'compare_price' => 2999,
-                'stock_quantity' => 28,
-                'hue' => '#8B7355',
-                'description' => 'Sisal-wrapped post with dangling toy. Protects furniture.',
-            ],
-            [
-                'category' => 'cages-housing',
-                'name' => 'Medium Bird Cage',
-                'slug' => 'bird-cage-medium',
-                'brand' => 'Aviary',
-                'price' => 4500,
-                'stock_quantity' => 12,
-                'hue' => '#5C7A6E',
-                'description' => 'Powder-coated cage with perches and feeder cups. Suitable for budgies and similar birds.',
-            ],
-            [
-                'category' => 'cages-housing',
-                'name' => 'Hamster Habitat Kit',
-                'slug' => 'hamster-habitat-kit',
-                'brand' => 'SmallPaws',
-                'price' => 3800,
-                'stock_quantity' => 16,
-                'hue' => '#9A7B4F',
-                'description' => 'Starter habitat with wheel, hideout, and water bottle for hamsters.',
-            ],
-            [
-                'category' => 'grooming',
-                'name' => 'Gentle Dog Shampoo',
-                'slug' => 'dog-shampoo-gentle',
-                'brand' => 'FurCare',
-                'price' => 650,
-                'stock_quantity' => 40,
-                'hue' => '#7A9E7E',
-                'description' => 'Mild shampoo for sensitive skin. 250 ml bottle.',
-            ],
-            [
-                'category' => 'grooming',
-                'name' => 'Nail Clipper Set',
-                'slug' => 'nail-clipper-set',
-                'brand' => 'FurCare',
-                'price' => 890,
-                'stock_quantity' => 35,
-                'hue' => '#6B5B4A',
-                'description' => 'Safety-guard nail clippers with file for dogs and cats.',
-            ],
-            [
-                'category' => 'aquarium-fish',
-                'name' => 'Aquarium Starter 60L',
-                'slug' => 'aquarium-starter-60l',
-                'brand' => 'AquaNest',
-                'price' => 12500,
-                'compare_price' => 13999,
-                'stock_quantity' => 8,
-                'featured' => true,
-                'hue' => '#3D6B7A',
-                'description' => 'Glass tank with filter and LED light. Ideal first aquarium setup.',
-            ],
-            [
-                'category' => 'aquarium-fish',
-                'name' => 'Tropical Fish Flake Food',
-                'slug' => 'fish-flake-food',
-                'brand' => 'AquaNest',
-                'price' => 450,
-                'stock_quantity' => 70,
-                'hue' => '#4A7C8C',
-                'description' => 'Daily flake food for tropical aquarium fish. 100 g tin.',
-            ],
-        ];
-
         $map = [];
-        foreach ($catalog as $item) {
+
+        foreach ($this->catalog['products'] as $item) {
+            $slug = $item['slug'] ?? Str::slug($item['name']);
             $category = $categories[$item['category']];
-            $hasVariants = ! empty($item['variants']);
+            $variants = $item['variants'] ?? [];
+            $hasVariants = $variants !== [];
+
             $product = Product::updateOrCreate(
-                ['shop_id' => $shop->id, 'slug' => $item['slug']],
+                ['shop_id' => $shop->id, 'slug' => $slug],
                 [
                     'category_id' => $category->id,
                     'name' => $item['name'],
                     'brand' => $item['brand'] ?? null,
                     'description' => $item['description'],
+                    'short_description' => $item['short_description'] ?? null,
                     'price' => $item['price'],
                     'compare_price' => $item['compare_price'] ?? null,
                     'stock_quantity' => $hasVariants ? 0 : ($item['stock_quantity'] ?? 0),
-                    'sku' => 'BPP-'.strtoupper(Str::slug($item['slug'], '')),
+                    'sku' => 'BPP-'.strtoupper(Str::slug($slug, '')),
                     'is_featured' => $item['featured'] ?? false,
                     'is_active' => true,
                     'track_stock' => true,
@@ -312,14 +176,28 @@ class ShopCatalogSeeder extends Seeder
             );
 
             if ($hasVariants) {
-                $this->seedVariants($product, $item['variants'], $attributes['values']);
+                $this->seedVariants($product, $this->withVariantSkus($slug, $variants), $attributes['values']);
             }
 
             $this->attachPlaceholderImage($product, $item['hue'] ?? '#8B7355');
-            $map[$item['slug']] = $product;
+            $map[$slug] = $product;
         }
 
         return $map;
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $variants
+     * @return list<array<string, mixed>>
+     */
+    private function withVariantSkus(string $slug, array $variants): array
+    {
+        foreach ($variants as $index => $variant) {
+            $variants[$index]['sku'] = $variant['sku']
+                ?? 'BPP-'.strtoupper(Str::slug($slug.'-'.$variant['name'], ''));
+        }
+
+        return $variants;
     }
 
     /**
