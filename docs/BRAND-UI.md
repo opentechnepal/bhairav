@@ -109,6 +109,8 @@ Done:
 - [x] Branded error pages (403 / 404 / 419 / 500 / 503).
 - [x] Email templates use the crimson palette and Bhairav fallbacks.
 - [x] Runtime `.env` uses `APP_NAME="Bhairav Pet Products"` and `bhairav-session`.
+- [x] Content pass: pet parent/subcategory taxonomy, desktop/mobile main nav,
+      assurance band, brands strip, FAQ, and About / Delivery & returns / Contact pages.
 
 ### Design language v1 (`bhairav-design-language.md`)
 

@@ -219,8 +219,15 @@ html.dark .back-to-top {
     animation: check-draw 0.35s 0.3s ease forwards;
 }
 
-@media (max-width: 640px) {
-    .scroll-mascot {
+@media print {
+    .scroll-mascot,
+    .scroll-progress,
+    .back-to-top {
+        display: none !important;
+    }
+}
+
+@media (max-width: 640px) {    .scroll-mascot {
         width: 48px;
         bottom: 4px;
         opacity: 0;
