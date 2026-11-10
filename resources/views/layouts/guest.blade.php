@@ -55,7 +55,7 @@
                         <img
                             src="{{ $authShop?->logoUrl() ?? asset('images/bhairav-mark.svg') }}"
                             alt="{{ $shopName }}"
-                            class="h-28 w-28 object-contain drop-shadow-md bg-white/95 rounded-full p-3"
+                            class="h-28 w-28 object-contain rounded-full p-3"
                             width="280"
                             height="112"
                         />

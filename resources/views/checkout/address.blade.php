@@ -29,17 +29,17 @@
 
         @if($addresses->isNotEmpty())
             <fieldset>
-                <legend class="text-sm font-medium text-gray-700 mb-3">Saved addresses</legend>
+                <legend class="text-sm font-medium store-text-secondary mb-3">Saved addresses</legend>
                 <div class="space-y-3">
                     @foreach($addresses as $address)
-                        <label class="flex items-start gap-3 p-4 border rounded-xl cursor-pointer hover:border-shop-primary transition has-[:checked]:border-shop-primary has-[:checked]:bg-shop-primary/5">
+                        <label class="flex items-start gap-3 p-4 border rounded-xl cursor-pointer hover:border-shop-primary transition has-[:checked]:border-shop-primary has-[:checked]:bg-[var(--shop-surface-muted)]">
                             <input type="radio" name="address_id" value="{{ $address->id }}" class="mt-1" @checked(old('address_id', $defaultAddress?->id) == $address->id)>
                             <div>
                                 <p class="font-medium">{{ $address->fullName() }}
-                                    @if($address->is_default)<span class="text-xs bg-shop-primary/10 text-shop-primary px-2 py-0.5 rounded-full ml-1">Default</span>@endif
+                                    @if($address->is_default)<span class="text-[10px] font-semibold uppercase tracking-[0.08em] bg-[var(--shop-primary)] text-white px-2 py-0.5 rounded-md ml-1">Default</span>@endif
                                 </p>
-                                <p class="text-sm text-gray-600">{{ $address->street }}, {{ $address->municipality }}, {{ $address->district }}</p>
-                                <p class="text-sm text-gray-500">{{ $address->phone }}</p>
+                                <p class="text-sm store-text-secondary">{{ $address->street }}, {{ $address->municipality }}, {{ $address->district }}</p>
+                                <p class="text-sm store-text-muted">{{ $address->phone }}</p>
                             </div>
                         </label>
                     @endforeach
@@ -47,8 +47,8 @@
             </fieldset>
 
             <div class="relative">
-                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-200"></div></div>
-                <div class="relative flex justify-center text-sm"><span class="bg-white px-3 text-gray-500">or enter a new address</span></div>
+                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-[var(--shop-border)]"></div></div>
+                <div class="relative flex justify-center text-sm"><span class="bg-[var(--shop-surface)] px-3 store-text-muted">or enter a new address</span></div>
             </div>
         @endif
 
@@ -114,7 +114,7 @@
 
         <div class="flex justify-between pt-4">
             <a href="{{ route('cart.index') }}" class="btn-secondary">← Back to cart</a>
-            <button type="submit" class="btn-primary px-8 py-3 rounded-xl">Continue to review →</button>
+            <button type="submit" class="btn-primary px-8 py-3 rounded-[10px]">Continue to review →</button>
         </div>
     </form>
 </div>

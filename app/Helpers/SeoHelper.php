@@ -46,7 +46,7 @@ class SeoHelper
             robots: 'index,follow',
             canonical: route('products.show', $product->slug),
             ogType: 'product',
-            ogImage: $product->imageUrl(),
+            ogImage: $product->displayImageUrl() ?? $shop->logoUrl() ?? asset('images/bhairav-logo.svg'),
         );
     }
 

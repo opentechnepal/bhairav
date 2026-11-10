@@ -10,10 +10,10 @@
 @endphp
 
 <div>
-    <nav class="text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
+    <nav class="text-sm store-text-muted mb-4" aria-label="Breadcrumb">
         <a href="{{ route('home') }}" class="hover:text-shop-primary transition">Home</a>
-        <span class="mx-2 text-gray-300">/</span>
-        <span class="text-gray-800">Shop</span>
+        <span class="mx-2 store-text-muted">/</span>
+        <span class="store-text">Shop</span>
     </nav>
 
     <div class="catalog-search-hero card p-4 sm:p-6 mb-6">
@@ -49,7 +49,7 @@
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
         <div class="min-w-0">
             <h1 id="catalog-page-title" class="section-title">{{ $pageTitle }}</h1>
-            <p class="text-sm text-gray-500 mt-1">
+            <p class="text-sm store-text-muted mt-1">
                 <span id="catalog-result-count">{{ $products->total() }}</span>
                 <span id="catalog-result-label">{{ Str::plural('product', $products->total()) }}</span>
                 @if($products->hasPages())
@@ -123,7 +123,7 @@
         </aside>
 
         <div class="flex-1 min-w-0">
-            <div id="catalog-loading" class="htmx-indicator items-center gap-2 text-sm text-gray-500 mb-4" aria-live="polite">
+            <div id="catalog-loading" class="htmx-indicator items-center gap-2 text-sm store-text-muted mb-4" aria-live="polite">
                 <svg class="h-4 w-4 animate-spin text-shop-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
@@ -152,11 +152,11 @@
     <div class="shop-filter-drawer-panel">
         <div class="shop-filter-drawer-header">
             <div>
-                <h2 class="text-lg font-semibold text-gray-900">Filters</h2>
+                <h2 class="text-lg font-semibold store-text">Filters</h2>
                 @if($activeFilterCount > 0)
-                    <p id="catalog-drawer-active-count" class="text-xs text-gray-500 mt-0.5">{{ $activeFilterCount }} active</p>
+                    <p id="catalog-drawer-active-count" class="text-xs store-text-muted mt-0.5">{{ $activeFilterCount }} active</p>
                 @else
-                    <p id="catalog-drawer-active-count" class="text-xs text-gray-500 mt-0.5 hidden" aria-hidden="true"></p>
+                    <p id="catalog-drawer-active-count" class="text-xs store-text-muted mt-0.5 hidden" aria-hidden="true"></p>
                 @endif
             </div>
             <button
@@ -182,11 +182,11 @@
 
         <div class="shop-filter-drawer-footer">
             @if($activeFilterCount > 0)
-                <a href="{{ route('products.index', request()->only('q') ? ['q' => request('q')] : []) }}" class="btn-secondary w-full py-2.5 rounded-xl font-medium text-center mb-2" data-shop-close-filters>
+                <a href="{{ route('products.index', request()->only('q') ? ['q' => request('q')] : []) }}" class="btn-secondary w-full py-2.5 rounded-[10px] font-medium text-center mb-2" data-shop-close-filters>
                     Clear filters
                 </a>
             @endif
-            <button type="button" data-shop-close-filters class="w-full btn-primary py-3 rounded-xl font-medium min-h-11">
+            <button type="button" data-shop-close-filters class="w-full btn-primary py-3 rounded-[10px] font-medium min-h-11">
                 Show <span data-catalog-total>{{ $products->total() }}</span> <span data-catalog-total-label>{{ Str::plural('product', $products->total()) }}</span>
             </button>
         </div>

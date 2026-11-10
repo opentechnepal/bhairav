@@ -110,6 +110,22 @@ Done:
 - [x] Email templates use the crimson palette and Bhairav fallbacks.
 - [x] Runtime `.env` uses `APP_NAME="Bhairav Pet Products"` and `bhairav-session`.
 
+### Design language v1 (`bhairav-design-language.md`)
+
+- [x] Surface language replaced: opaque cards, hairline borders, neutral shadows.
+- [x] No gradients on text, badges, buttons or cards (auth panel + footer band only).
+- [x] No glow / tinted shadows / shine sweeps / looping animations.
+- [x] Dark theme is warm charcoal (`#161213` family), not blue-black; sale badges
+      switch to crimson in dark.
+- [x] Sentence-case Oswald headings; Figtree body/UI; label tracking capped at .12em.
+- [x] Product card: 4:3 media, `Save Rs. X` line, solid `SALE` badge, flat 44px CTA.
+- [x] Product detail: shared price block, stock dots, themed variant chips/accordions.
+- [x] Catalog: solid active chips, token-filter sidebar, crest empty state.
+- [x] Cart / checkout / auth: token inputs, flat buttons, styled checkout steps.
+- [x] Static ticker (no marquee), restyled sale spotlight and opaque popup ad.
+- [x] Test suite green (280 tests), Pint clean, PHPStan baseline green.
+- [x] Screenshots captured in light + dark: home (desktop/mobile), product, checkout, admin.
+
 Remaining:
 
 - [ ] Replace placeholder crest with client SVGs (`public/images/bhairav-*.svg`).
@@ -130,7 +146,8 @@ Remaining:
 - `php artisan test` for the storefront paths.
 - Browse `/`, `/products`, one product, `/cart`, `/checkout`, `/login` on the lerd site.
 - No occurrences of "Nepal Shop", "Nepal Game Zone", "gaming-mesh", "scanline".
-- Screenshots: desktop home, mobile home, product detail, checkout.
+- Screenshots: desktop + mobile, light + dark for home, product detail and checkout;
+  admin dashboard checked in both themes.
 - Lighthouse on home + product page after real assets land.
 - Current Lighthouse (home + product): 100 accessibility, 100 best practices, 100 SEO.
 

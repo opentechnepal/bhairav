@@ -46,7 +46,7 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2 auth-error" />
         </div>
 
-        <x-primary-button class="auth-submit w-full justify-center rounded-xl h-11 text-sm font-semibold mt-2">
+        <x-primary-button class="auth-submit w-full justify-center rounded-[10px] h-11 text-sm font-semibold mt-2">
             {{ __('Create account') }}
         </x-primary-button>
     </form>

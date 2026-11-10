@@ -22,6 +22,5 @@
 <div class="deals-ticker mb-8" aria-hidden="true">
     <div class="deals-ticker-track">
         {!! $line !!}
-        {!! $line !!}
     </div>
 </div>

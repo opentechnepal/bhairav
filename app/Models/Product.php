@@ -95,15 +95,27 @@ class Product extends Model
 
     public function hasImage(): bool
     {
+        return $this->displayImageUrl() !== null;
+    }
+
+    /**
+     * Real product media only. Generated seeder placeholders return null so the
+     * storefront can render its designed crest empty state instead.
+     */
+    public function displayImageUrl(): ?string
+    {
         $image = $this->primaryImage();
 
-        if ($image === null) {
-            return false;
+        if ($image === null || $this->isPlaceholderImagePath($image->path)) {
+            return null;
         }
 
-        // Generated product placeholders live at products/{slug}.svg. Treat them
-        // as missing media so the storefront renders its designed empty state.
-        return ! (str_starts_with($image->path, 'products/') && str_ends_with($image->path, '.svg'));
+        return MediaUrl::fromPublicDisk($image->path);
+    }
+
+    protected function isPlaceholderImagePath(string $path): bool
+    {
+        return str_starts_with($path, 'products/') && str_ends_with($path, '.svg');
     }
 
     public function inStock(): bool

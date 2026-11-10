@@ -9,24 +9,24 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
         </svg>
     </div>
-    <h1 class="text-2xl font-bold mb-2">Order placed!</h1>
-    <p class="text-gray-600 mb-6">Thank you for your order.</p>
+    <h1 class="text-2xl font-semibold mb-2">Order placed!</h1>
+    <p class="store-text-secondary mb-6">Thank you for your order.</p>
 
-    <div class="bg-gray-50 rounded-lg p-4 mb-6 text-left space-y-2">
+    <div class="bg-[var(--shop-surface-muted)] rounded-lg p-4 mb-6 text-left space-y-2">
         <div class="flex justify-between">
-            <span class="text-gray-500">Order number</span>
+            <span class="store-text-muted">Order number</span>
             <span class="font-mono font-semibold">{{ $order->order_number }}</span>
         </div>
         <div class="flex justify-between">
-            <span class="text-gray-500">Status</span>
+            <span class="store-text-muted">Status</span>
             <span class="font-medium">{{ $order->status->customerLabel() }}</span>
         </div>
         <div class="flex justify-between">
-            <span class="text-gray-500">Total</span>
+            <span class="store-text-muted">Total</span>
             <span class="font-semibold">@npr($order->total)</span>
         </div>
         <div class="flex justify-between">
-            <span class="text-gray-500">Payment</span>
+            <span class="store-text-muted">Payment</span>
             <span>{{ ucfirst(str_replace('_', ' ', $order->payment_method ?? 'cod')) }}</span>
         </div>
     </div>

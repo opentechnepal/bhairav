@@ -20,7 +20,7 @@
                         @foreach($summary['items'] as $item)
                             <li class="flex justify-between text-sm gap-4">
                                 <span>{{ $item['product']['name'] }}
-                                    @if($item['variant'])<span class="text-gray-500">({{ $item['variant']['name'] }})</span>@endif
+                                    @if($item['variant'])<span class="store-text-muted">({{ $item['variant']['name'] }})</span>@endif
                                     × {{ $item['quantity'] }}
                                 </span>
                                 <span class="font-medium shrink-0">@npr($item['subtotal'])</span>
@@ -66,7 +66,7 @@
                         <textarea name="notes" rows="2" class="input-field" placeholder="Delivery instructions…"></textarea>
                     </div>
 
-                    <button type="submit" class="mt-6 w-full btn-primary py-3 rounded-xl font-semibold">Place order</button>
+                    <button type="submit" class="mt-6 w-full btn-primary py-3 rounded-[10px] font-semibold">Place order</button>
                 </div>
         </form>
 

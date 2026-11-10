@@ -7,7 +7,7 @@
         <ul class="space-y-3">
             @foreach($summary['items'] as $item)
                 <li class="flex justify-between text-sm">
-                    <span>{{ $item['product']['name'] }} @if($item['variant'])<span class="text-gray-500">({{ $item['variant']['name'] }})</span>@endif × {{ $item['quantity'] }}</span>
+                    <span>{{ $item['product']['name'] }} @if($item['variant'])<span class="store-text-muted">({{ $item['variant']['name'] }})</span>@endif × {{ $item['quantity'] }}</span>
                     <span>@npr($item['subtotal'])</span>
                 </li>
             @endforeach
@@ -24,7 +24,7 @@
             @if($summary['tax_amount'] > 0)
                 <div class="flex justify-between"><span>Tax</span><span>@npr($summary['tax_amount'])</span></div>
             @endif
-            <div class="flex justify-between font-bold text-lg pt-2 border-t"><span>Total</span><span>@npr($summary['total'])</span></div>
+            <div class="flex justify-between font-semibold text-lg pt-2 border-t"><span>Total</span><span>@npr($summary['total'])</span></div>
         </div>
 
         <h3 class="font-medium mb-3">Payment method</h3>
@@ -40,7 +40,7 @@
                     <input type="radio" name="payment_method" value="bank_transfer" id="payment-manual">
                     {{ $shop->manualPaymentLabel() }}
                 </label>
-                <div id="manual-payment-details" class="hidden ml-4 space-y-3 border-l-2 border-stone-200 pl-4">
+                <div id="manual-payment-details" class="hidden ml-4 space-y-3 border-l-2 border-[var(--shop-border)] pl-4">
                     @include('store.partials.manual-payment-methods', ['shop' => $shop])
                 </div>
             @endif

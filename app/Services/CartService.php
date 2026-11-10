@@ -278,7 +278,7 @@ class CartService
                 'quantity' => (int) $item->quantity,
                 'unit_price' => (float) $item->unit_price,
                 'subtotal' => $item->lineTotal(),
-                'image_url' => $item->product->imageUrl(),
+                'image_url' => $item->displayImageUrl(),
             ])->values()->all(),
             'subtotal' => $subtotal,
             'discount_amount' => $discountAmount,

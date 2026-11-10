@@ -3,12 +3,14 @@
         @include('partials.product-card', ['product' => $product])
     @empty
         <div class="col-span-full card p-10 sm:p-14 text-center">
-            <div class="mx-auto w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-2xl mb-4" aria-hidden="true">🔍</div>
-            <h2 class="text-lg font-semibold text-gray-900">No products found</h2>
-            <p class="mt-2 text-gray-500 max-w-md mx-auto">
+            <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full" style="background: var(--shop-surface-muted)" aria-hidden="true">
+                <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" class="h-12 w-12 opacity-[0.08]">
+            </div>
+            <h2 class="text-lg font-semibold store-text">No products found</h2>
+            <p class="mt-2 store-text-muted max-w-md mx-auto">
                 Try a different search, fewer filters, or browse a category.
             </p>
-            <a href="{{ route('products.index') }}" class="inline-flex mt-6 btn-primary px-5 py-2.5 rounded-xl text-sm font-medium">
+            <a href="{{ route('products.index') }}" class="inline-flex mt-6 btn-primary px-5 py-2.5 rounded-[10px] text-sm font-medium">
                 Clear filters
             </a>
         </div>

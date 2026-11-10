@@ -146,10 +146,10 @@
         @if($product->category)
             <span class="badge-category">{{ $product->category->name }}</span>
         @endif
-        <h1 class="text-3xl font-bold store-text mt-2">{{ $product->name }}</h1>
+        <h1 class="text-3xl font-semibold store-text mt-2">{{ $product->name }}</h1>
         @if($shop->showsPrices())
             <div class="mt-4 flex items-baseline gap-3">
-                <p class="text-3xl font-bold text-shop-primary" x-text="displayPriceFormatted"></p>
+                <p class="text-3xl font-semibold text-shop-primary" x-text="displayPriceFormatted"></p>
                 @if($product->compare_price && $product->compare_price > $product->price)
                     <p class="text-lg store-text-muted line-through">@npr($product->compare_price)</p>
                     <span class="badge-sale">Save @npr($product->compare_price - $product->price)</span>

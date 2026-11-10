@@ -74,15 +74,15 @@
         </div>
 
         <label class="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="is_default" value="1" @checked(old('is_default', $address->is_default ?? false)) class="rounded border-gray-300 text-shop-primary">
+            <input type="checkbox" name="is_default" value="1" @checked(old('is_default', $address->is_default ?? false)) class="rounded border-[var(--shop-border)] text-shop-primary">
             Set as default address
         </label>
 
         <div class="flex gap-3 pt-2">
-            <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl">Save address</button>
+            <button type="submit" class="btn-primary px-6 py-2.5 rounded-[10px]">Save address</button>
             <button
                 type="button"
-                class="btn-secondary px-6 py-2.5 rounded-xl"
+                class="btn-secondary px-6 py-2.5 rounded-[10px]"
                 hx-get="{{ route('account.addresses.index') }}"
                 hx-target="#address-manager"
                 hx-swap="innerHTML"

@@ -8,14 +8,14 @@
             <div>
                 <p class="font-semibold">
                     {{ $address->fullName() }}
-                    @if($address->label)<span class="text-gray-500 font-normal">· {{ $address->label }}</span>@endif
+                    @if($address->label)<span class="store-text-muted font-normal">· {{ $address->label }}</span>@endif
                     @if($address->is_default)
                         <span class="text-xs bg-shop-primary/10 text-shop-primary px-2 py-0.5 rounded-full ml-1">Default</span>
                     @endif
                 </p>
-                <p class="text-sm text-gray-600 mt-1">{{ $address->street }}</p>
-                <p class="text-sm text-gray-500">{{ $address->municipality }}, {{ $address->district }}, {{ $address->province }}</p>
-                <p class="text-sm text-gray-500">{{ $address->phone }}</p>
+                <p class="text-sm store-text-secondary mt-1">{{ $address->street }}</p>
+                <p class="text-sm store-text-muted">{{ $address->municipality }}, {{ $address->district }}, {{ $address->province }}</p>
+                <p class="text-sm store-text-muted">{{ $address->phone }}</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
                 @unless($address->is_default)
@@ -48,7 +48,7 @@
         <x-empty-state icon="box" title="No saved addresses" description="Add an address for faster checkout.">
             <button
                 type="button"
-                class="btn-primary px-5 py-2.5 rounded-xl text-sm"
+                class="btn-primary px-5 py-2.5 rounded-[10px] text-sm"
                 hx-get="{{ route('account.addresses.index', ['mode' => 'form']) }}"
                 hx-target="#address-manager"
                 hx-swap="innerHTML"

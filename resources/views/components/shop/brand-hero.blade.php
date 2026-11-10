@@ -4,11 +4,11 @@
     $heroImage = $shop->heroImageUrl();
 @endphp
 
-<section class="relative mb-8 overflow-hidden rounded-2xl border shadow-sm"
-         style="border-color: var(--shop-border); background: linear-gradient(135deg, var(--shop-surface) 0%, var(--shop-surface-muted) 100%);">
+<section class="relative mb-8 overflow-hidden rounded-xl border"
+         style="border-color: var(--shop-border); background: var(--shop-surface);">
     <div class="grid md:grid-cols-2">
         <div class="relative z-10 flex flex-col justify-center p-8 md:p-12">
-            <p class="text-xs font-semibold uppercase tracking-[0.24em]" style="color: var(--shop-primary)">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--shop-text-muted)">
                 Banepa · Kavre · Nepal
             </p>
             <h1 class="mt-3 text-4xl leading-[1.05] md:text-5xl" style="font-family: var(--shop-font-display); color: var(--shop-text)">
@@ -21,7 +21,7 @@
             </p>
             <div class="mt-7 flex flex-wrap items-center gap-4">
                 <a href="{{ route('products.index') }}"
-                   class="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold">
+                   class="btn-primary inline-flex items-center gap-2 rounded-[10px] px-6 py-3 text-sm font-semibold">
                     Shop pet supplies
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/>
@@ -35,11 +35,11 @@
         </div>
 
         <div class="relative min-h-[260px] overflow-hidden md:min-h-full"
-             style="background: linear-gradient(150deg, var(--shop-secondary) 0%, #0f0c0d 100%); clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%);">
+             style="background: var(--shop-secondary); clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%);">
             <img src="{{ asset('images/bhairav-mark.svg') }}"
                  alt=""
                  aria-hidden="true"
-                 class="pointer-events-none absolute -right-6 top-1/2 h-[320px] w-[320px] -translate-y-1/2 opacity-20"
+                 class="pointer-events-none absolute -right-6 top-1/2 h-[320px] w-[320px] -translate-y-1/2 opacity-[0.08]"
                  loading="lazy">
             @if($heroImage)
                 <img src="{{ $heroImage }}" alt="{{ $shop->name }}"

@@ -33,7 +33,7 @@
         </div>
 
         <div class="flex items-center gap-1 mb-4">
-            <span class="text-lg font-bold text-stone-900">
+            <span class="text-lg font-semibold text-stone-900">
                 {{ number_format($product->min_price, 0, '.', ',') }} NPR
             </span>
         </div>

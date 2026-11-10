@@ -23,17 +23,17 @@
 
         <div class="cart-drawer-body">
             @if(!empty($couponSuccess))
-                <div class="mb-4 rounded-xl bg-green-50 text-green-800 dark:bg-green-500/15 dark:text-green-300 text-sm px-4 py-3">{{ $couponSuccess }}</div>
+                <div class="mb-4 rounded-xl border border-[var(--shop-border)] bg-[var(--shop-surface-muted)] text-sm px-4 py-3 store-text-secondary">{{ $couponSuccess }}</div>
             @endif
             @if(!empty($couponError))
-                <div class="mb-4 rounded-xl bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300 text-sm px-4 py-3">{{ $couponError }}</div>
+                <div class="mb-4 rounded-xl border border-[var(--shop-border)] bg-[var(--shop-surface-muted)] text-sm px-4 py-3 text-[var(--shop-primary)]">{{ $couponError }}</div>
             @endif
 
             @if(empty($summary['items']))
                 <div class="py-12 text-center store-text-muted">
                     <p class="font-medium store-text">Your cart is empty</p>
                     <p class="text-sm mt-1">Add products to get started.</p>
-                    <a href="{{ route('products.index') }}" class="inline-flex mt-4 btn-primary px-5 py-2.5 rounded-xl text-sm font-medium"
+                    <a href="{{ route('products.index') }}" class="inline-flex mt-4 btn-primary px-5 py-2.5 rounded-[10px] text-sm font-medium"
                        onclick="closeCartDrawer()">
                         Browse shop
                     </a>
@@ -43,7 +43,13 @@
                     @foreach($summary['items'] as $item)
                         <li class="cart-drawer-item flex gap-3">
                             <a href="{{ route('products.show', $item['product']['slug']) }}" class="cart-drawer-thumb shrink-0 w-16 h-16 rounded-xl overflow-hidden">
-                                <img src="{{ $item['image_url'] }}" alt="" class="w-full h-full object-cover" loading="lazy">
+                                @if($item['image_url'])
+                                    <img src="{{ $item['image_url'] }}" alt="" class="w-full h-full object-cover" loading="lazy">
+                                @else
+                                    <span class="flex h-full w-full items-center justify-center" style="background: var(--shop-surface-muted)">
+                                        <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="h-6 w-6 opacity-[0.08]">
+                                    </span>
+                                @endif
                             </a>
                             <div class="flex-1 min-w-0">
                                 <a href="{{ route('products.show', $item['product']['slug']) }}" class="font-medium store-text line-clamp-2 hover:text-shop-primary transition-colors">
@@ -160,7 +166,7 @@
                     </div>
                 </dl>
 
-                <a href="{{ route('checkout.show') }}" class="mt-4 w-full btn-primary py-3 rounded-xl font-semibold text-center block">
+                <a href="{{ route('checkout.show') }}" class="mt-4 w-full btn-primary py-3 rounded-[10px] font-semibold text-center block">
                     Checkout
                 </a>
                 @php

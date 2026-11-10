@@ -4,17 +4,17 @@
 
 @section('content')
 <div class="max-w-4xl mx-auto" x-data="{ step: 1, addressId: '', province: '', district: '' }">
-    <h1 class="text-2xl font-bold mb-6">Checkout</h1>
+    <h1 class="text-2xl font-semibold mb-6 store-text">Checkout</h1>
 
     <div class="flex gap-2 mb-8 text-sm">
         @foreach(['Address', 'Delivery', 'Review', 'Confirm'] as $i => $label)
             <div class="flex items-center gap-2">
                 <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold"
-                      :class="step === {{ $i + 1 }} ? 'bg-primary text-white' : (step > {{ $i + 1 }} ? 'bg-green-500 text-white' : 'bg-gray-200')">
+                      :class="step === {{ $i + 1 }} ? 'bg-[var(--shop-primary)] text-white' : (step > {{ $i + 1 }} ? 'bg-[var(--shop-accent)] text-white' : 'border border-[var(--shop-border)] bg-[var(--shop-surface-muted)] store-text-muted')">
                     {{ $i + 1 }}
                 </span>
-                <span :class="step === {{ $i + 1 }} ? 'font-semibold' : 'text-gray-500'">{{ $label }}</span>
-                @if($i < 3)<span class="text-gray-300 mx-1">→</span>@endif
+                <span :class="step === {{ $i + 1 }} ? 'font-semibold' : 'store-text-muted'">{{ $label }}</span>
+                @if($i < 3)<span class="store-text-muted mx-1">→</span>@endif
             </div>
         @endforeach
     </div>
@@ -32,7 +32,7 @@
                  hx-get="{{ route('checkout.address') }}"
                  hx-trigger="load"
                  hx-swap="innerHTML">
-                <p class="text-gray-500">Loading addresses…</p>
+                <p class="store-text-muted">Loading addresses…</p>
             </div>
             <div class="flex justify-end mt-6">
                 <button type="button" class="btn-primary"

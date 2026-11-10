@@ -20,20 +20,20 @@
             @endif
         </div>
         @if(!empty($couponError))
-            <p class="text-red-600 text-sm mt-2">{{ $couponError }}</p>
+            <p class="text-[var(--shop-primary)] text-sm mt-2">{{ $couponError }}</p>
         @endif
     </form>
 
     <dl class="text-sm space-y-2">
         <div class="flex justify-between"><dt>Subtotal</dt><dd>@npr($summary['subtotal'])</dd></div>
         @if($summary['discount_amount'] > 0)
-            <div class="flex justify-between text-green-700"><dt>Discount</dt><dd>−@npr($summary['discount_amount'])</dd></div>
+            <div class="flex justify-between text-[var(--shop-accent)]"><dt>Discount</dt><dd>−@npr($summary['discount_amount'])</dd></div>
         @endif
         <div class="flex justify-between"><dt>Shipping</dt><dd>@npr($summary['shipping_cost'])</dd></div>
         @if($summary['tax_amount'] > 0)
             <div class="flex justify-between"><dt>Tax</dt><dd>@npr($summary['tax_amount'])</dd></div>
         @endif
-        <div class="flex justify-between font-bold text-lg pt-3 border-t border-gray-100">
+        <div class="flex justify-between font-semibold text-lg pt-3 border-t border-[var(--shop-border)]">
             <dt>Total</dt><dd>@npr($summary['total'])</dd>
         </div>
     </dl>

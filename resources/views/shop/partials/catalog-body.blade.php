@@ -11,7 +11,7 @@
      data-in-stock="{{ request()->boolean('in_stock') ? '1' : '0' }}">
     @if($activeFilterCount > 0)
         <div id="active-filters" class="mb-6 flex flex-wrap items-center gap-2">
-            <span class="text-sm text-gray-500">Active:</span>
+            <span class="text-sm store-text-muted">Active:</span>
 
             @if(!empty($search))
                 <a href="{{ route('products.index', $queryParams(['q' => null])) }}" class="filter-chip">
@@ -65,7 +65,7 @@
 
     <div id="catalog-results">
         @if(!empty($search) && ($searchMode ?? 'none') === 'fuzzy')
-            <p class="mb-4 text-sm text-gray-600">
+            <p class="mb-4 text-sm store-text-secondary">
                 Showing similar results for “{{ $search }}”.
             </p>
         @endif

@@ -17,7 +17,7 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2 auth-error" />
         </div>
 
-        <x-primary-button class="auth-submit w-full justify-center rounded-xl h-11 text-sm font-semibold">
+        <x-primary-button class="auth-submit w-full justify-center rounded-[10px] h-11 text-sm font-semibold">
             {{ __('Email Password Reset Link') }}
         </x-primary-button>
     </form>

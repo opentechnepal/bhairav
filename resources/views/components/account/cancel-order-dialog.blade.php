@@ -61,7 +61,7 @@
         <div class="cancel-order-dialog-actions">
             <button
                 type="button"
-                class="btn-secondary h-11 px-5 rounded-xl text-sm"
+                class="btn-secondary h-11 px-5 rounded-[10px] text-sm"
                 onclick="this.closest('dialog').close()"
             >
                 Keep order

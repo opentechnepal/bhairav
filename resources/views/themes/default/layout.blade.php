@@ -40,12 +40,12 @@
 
     @if(session('success'))
         <div class="max-w-7xl mx-auto px-4 py-2">
-            <div class="rounded px-4 py-2 bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300">{{ session('success') }}</div>
+            <x-alert type="success">{{ session('success') }}</x-alert>
         </div>
     @endif
     @if(session('error'))
         <div class="max-w-7xl mx-auto px-4 py-2">
-            <div class="rounded px-4 py-2 bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300">{{ session('error') }}</div>
+            <x-alert type="error">{{ session('error') }}</x-alert>
         </div>
     @endif
 

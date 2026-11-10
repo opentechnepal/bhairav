@@ -14,9 +14,9 @@
         default => 'btn-primary',
     };
     $sizeClass = match ($size) {
-        'sm' => 'h-9 px-3.5 text-sm rounded-lg gap-1.5',
-        'lg' => 'h-12 px-6 text-base rounded-xl gap-2.5',
-        default => 'h-10 px-4 text-sm rounded-lg gap-2',
+        'sm' => 'h-9 px-3.5 text-sm rounded-[10px] gap-1.5',
+        'lg' => 'h-12 px-6 text-base rounded-[10px] gap-2.5',
+        default => 'h-10 px-4 text-sm rounded-[10px] gap-2',
     };
 @endphp
 

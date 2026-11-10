@@ -1273,19 +1273,13 @@ parameters:
 			path: app/Services/CartService.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:imageUrl\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Services/CartService.php
-
-		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
 			identifier: argument.unresolvableType
 			count: 1
 			path: app/Services/CartService.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, product\: array\{id\: mixed, name\: mixed, slug\: mixed\}, variant\: array\{id\: mixed, name\: mixed, sku\: mixed\}\|null, quantity\: int\<0, max\>, unit_price\: float, subtotal\: float, image_url\: mixed\}, Closure\(App\\Models\\CartItem\)\: array\{id\: int, product\: array\{id\: mixed, name\: mixed, slug\: mixed\}, variant\: array\{id\: mixed, name\: mixed, sku\: mixed\}\|null, quantity\: int\<0, max\>, unit_price\: float, subtotal\: float, image_url\: mixed\} given\.$#'
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, product\: array\{id\: mixed, name\: mixed, slug\: mixed\}, variant\: array\{id\: mixed, name\: mixed, sku\: mixed\}\|null, quantity\: int\<0, max\>, unit_price\: float, subtotal\: float, image_url\: string\|null\}, Closure\(App\\Models\\CartItem\)\: array\{id\: int, product\: array\{id\: mixed, name\: mixed, slug\: mixed\}, variant\: array\{id\: mixed, name\: mixed, sku\: mixed\}\|null, quantity\: int\<0, max\>, unit_price\: float, subtotal\: float, image_url\: string\|null\} given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Services/CartService.php

@@ -3,6 +3,6 @@
     @if($product->description)
         {!! nl2br(e($product->description)) !!}
     @else
-        <p class="text-gray-500">No detailed description available.</p>
+        <p class="store-text-muted">No detailed description available.</p>
     @endif
 </div>

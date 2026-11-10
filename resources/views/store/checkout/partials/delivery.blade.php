@@ -5,16 +5,16 @@
             <span class="text-sm text-green-600">Coupon: {{ $summary['coupon']['code'] }}</span>
         </div>
     @else
-        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+        <div class="flex justify-between items-center p-4 bg-[var(--shop-surface-muted)] rounded-lg">
             <div>
                 <p class="font-medium">Standard delivery</p>
-                <p class="text-sm text-gray-500">Zone-based flat rate shipping</p>
+                <p class="text-sm store-text-muted">Zone-based flat rate shipping</p>
             </div>
             <p class="font-semibold">@npr($summary['shipping_cost'])</p>
         </div>
     @endif
 
-    <div class="text-sm text-gray-600 space-y-1 pt-2 border-t">
+    <div class="text-sm store-text-secondary space-y-1 pt-2 border-t">
         <div class="flex justify-between"><span>Subtotal</span><span>@npr($summary['subtotal'])</span></div>
         @if($summary['discount_amount'] > 0)
             <div class="flex justify-between text-green-600"><span>Discount</span><span>-@npr($summary['discount_amount'])</span></div>

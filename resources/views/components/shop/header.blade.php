@@ -38,7 +38,7 @@
                     <button
                         type="button"
                         id="cart-toggle"
-                        class="relative inline-flex items-center gap-1.5 h-10 px-3 rounded-xl store-hover-surface transition"
+                        class="relative inline-flex items-center gap-1.5 h-10 px-3 rounded-[10px] store-hover-surface transition"
                         aria-label="Open cart"
                         hx-get="{{ route('cart.drawer') }}"
                         hx-target="#cart-sidebar"
@@ -59,7 +59,7 @@
                     <x-shop.account-menu />
                 @else
                     <a href="{{ route('login') }}" class="hidden sm:inline store-text-muted hover:text-shop-primary px-2">Login</a>
-                    <a href="{{ route('register') }}" class="btn-primary h-10 px-4 rounded-xl text-sm">Join</a>
+                    <a href="{{ route('register') }}" class="btn-primary h-10 px-4 rounded-[10px] text-sm">Join</a>
                 @endauth
             </nav>
         </div>

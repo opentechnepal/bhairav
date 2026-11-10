@@ -5,10 +5,10 @@
 
 @php
     $styles = match ($type) {
-        'success' => 'bg-emerald-50 text-emerald-900 ring-emerald-200',
-        'error' => 'bg-red-50 text-red-900 ring-red-200',
-        'warning' => 'bg-amber-50 text-amber-900 ring-amber-200',
-        default => 'bg-sky-50 text-sky-900 ring-sky-200',
+        'success' => 'bg-[var(--shop-surface)] text-[var(--shop-text)] ring-[var(--shop-border)] border-l-4 border-l-[#2F7D4F]',
+        'error' => 'bg-[var(--shop-surface)] text-[var(--shop-text)] ring-[var(--shop-border)] border-l-4 border-l-[var(--shop-primary)]',
+        'warning' => 'bg-[var(--shop-surface)] text-[var(--shop-text)] ring-[var(--shop-border)] border-l-4 border-l-[var(--shop-accent)]',
+        default => 'bg-[var(--shop-surface)] text-[var(--shop-text)] ring-[var(--shop-border)] border-l-4 border-l-[var(--shop-border)]',
     };
     $alertId = 'alert-'.uniqid();
 @endphp
@@ -16,7 +16,7 @@
 <div
     id="{{ $alertId }}"
     role="alert"
-    {{ $attributes->merge(['class' => "flex items-start gap-3 rounded-xl px-4 py-3 text-sm shadow-sm ring-1 animate-fade-in-up $styles"]) }}
+    {{ $attributes->merge(['class' => "flex items-start gap-3 rounded-xl px-4 py-3 text-sm ring-1 $styles"]) }}
 >
     <div class="flex-1">{{ $slot }}</div>
     @if($dismissible)

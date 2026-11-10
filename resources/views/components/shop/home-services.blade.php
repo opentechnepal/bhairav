@@ -32,11 +32,11 @@
     <div class="grid gap-4 md:grid-cols-2">
         {{-- Door one: the shop --}}
         <a href="{{ route('products.index') }}"
-           class="group relative overflow-hidden rounded-2xl border p-8 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg md:p-10"
+           class="group relative overflow-hidden rounded-xl border p-8 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg md:p-10"
            style="border-color: var(--shop-border); background: var(--shop-surface);">
             <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true"
-                 class="pointer-events-none absolute -bottom-8 -right-6 h-44 w-44 opacity-[0.06] transition group-hover:opacity-[0.1]">
-            <p class="text-xs font-semibold uppercase tracking-[0.24em]" style="color: var(--shop-text-muted)">
+                 class="pointer-events-none absolute -bottom-8 -right-6 h-44 w-44 opacity-[0.06] transition group-hover:opacity-[0.08]">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--shop-text-muted)">
                 Door one
             </p>
             <h2 class="mt-2 text-3xl" style="font-family: var(--shop-font-display); color: var(--shop-text)">
@@ -46,7 +46,7 @@
                 Food, litter, toys and healthcare essentials — picked for Nepali homes and delivered
                 across the Kathmandu Valley.
             </p>
-            <span class="mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+            <span class="mt-6 inline-flex items-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-semibold text-white"
                   style="background: var(--shop-primary)">
                 Shop the store
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
@@ -56,11 +56,11 @@
         </a>
 
         {{-- Door two: the care house --}}
-        <div class="relative overflow-hidden rounded-2xl p-8 md:p-10"
-             style="background: linear-gradient(160deg, var(--shop-secondary) 0%, #0f0c0d 100%);">
+        <div class="relative overflow-hidden rounded-xl border p-8 md:p-10"
+             style="border-color: var(--shop-border); background: var(--shop-secondary);">
             <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true"
-                 class="pointer-events-none absolute -bottom-10 -right-8 h-52 w-52 opacity-[0.12]">
-            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-white/50">
+                 class="pointer-events-none absolute -bottom-10 -right-8 h-52 w-52 opacity-[0.08]">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/50">
                 Door two
             </p>
             <h2 class="mt-2 text-3xl text-white" style="font-family: var(--shop-font-display)">
@@ -72,7 +72,7 @@
             </p>
             <a href="{{ $careInquiryUrl }}"
                @if($careInquiryUrl !== '#care') target="_blank" rel="noopener noreferrer" @endif
-               class="mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition hover:brightness-95"
+               class="mt-6 inline-flex items-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-semibold transition hover:brightness-95"
                style="background: var(--shop-accent); color: var(--shop-secondary)">
                 Enquire about care
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
@@ -98,7 +98,7 @@
                 </p>
                 <a href="{{ $careInquiryUrl }}"
                    @if($careInquiryUrl !== '#care') target="_blank" rel="noopener noreferrer" @endif
-                   class="mt-3 inline-flex text-xs font-semibold uppercase tracking-wider hover:underline"
+                   class="mt-3 inline-flex text-[11px] font-semibold uppercase tracking-[0.08em] hover:underline"
                    style="color: var(--shop-primary)">
                     Enquire
                 </a>
@@ -109,7 +109,7 @@
     {{-- How care works --}}
     <div class="mt-4 rounded-xl border px-6 py-4" style="border-color: var(--shop-border-subtle, var(--shop-border))">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-xs font-semibold uppercase tracking-[0.2em]" style="color: var(--shop-text-muted)">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--shop-text-muted)">
                 How care works
             </p>
             <ol class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm" style="color: var(--shop-text-secondary)">

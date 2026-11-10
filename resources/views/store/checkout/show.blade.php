@@ -3,7 +3,7 @@
 @section('title', 'Checkout')
 
 @section('content')
-<h1 class="text-2xl font-bold mb-6">Checkout</h1>
+<h1 class="text-2xl font-semibold mb-6">Checkout</h1>
 <div class="grid lg:grid-cols-2 gap-8">
     <form action="{{ route('checkout.store') }}" method="POST" class="card p-6 space-y-4">
         @csrf
@@ -77,7 +77,7 @@
                 <input type="radio" name="payment_gateway" value="manual" id="payment-manual" @checked(old('payment_gateway') === 'manual')>
                 {{ $shop->manualPaymentLabel() }}
             </label>
-            <div id="manual-payment-details" class="hidden ml-6 mt-2 space-y-3 border-l-2 border-stone-200 pl-4">
+            <div id="manual-payment-details" class="hidden ml-6 mt-2 space-y-3 border-l-2 border-[var(--shop-border)] pl-4">
                 @include('store.partials.manual-payment-methods', ['shop' => $shop])
             </div>
         @endif
@@ -97,7 +97,7 @@
             <span>Shipping</span>
             <span id="shipping-display">From @npr($shop->shipping_flat_rate)</span>
         </div>
-        <div class="flex justify-between font-bold text-lg pt-4">
+        <div class="flex justify-between font-semibold text-lg pt-4">
             <span>Total</span>
             <span>@npr($cart->subtotal() + $shop->shipping_flat_rate)</span>
         </div>

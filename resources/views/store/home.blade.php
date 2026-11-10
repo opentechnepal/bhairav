@@ -62,8 +62,8 @@
                     @if($category->imageUrl())
                         <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
                     @else
-                        <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--shop-primary)]/10 to-[var(--shop-accent)]/20">
-                            <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="h-12 w-12 opacity-40">
+                        <div class="flex h-full w-full items-center justify-center" style="background: var(--shop-surface-muted)">
+                            <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="h-12 w-12 opacity-[0.08]">
                         </div>
                     @endif
                 </div>

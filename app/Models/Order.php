@@ -204,7 +204,7 @@ class Order extends Model
 
         $product = $this->items->first()?->product;
 
-        return $product?->imageUrl();
+        return $product?->displayImageUrl();
     }
 
     public function shippingCost(): float

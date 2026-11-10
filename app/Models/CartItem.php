@@ -34,6 +34,22 @@ class CartItem extends Model
         return $this->belongsTo(ProductVariant::class, 'product_variant_id');
     }
 
+    /**
+     * Real product media for cart thumbnails, or null for generated placeholders.
+     */
+    public function displayImageUrl(): ?string
+    {
+        if ($this->relationLoaded('product')) {
+            $product = $this->getRelation('product');
+
+            if ($product instanceof Product) {
+                return $product->displayImageUrl();
+            }
+        }
+
+        return Product::query()->find($this->product_id)?->displayImageUrl();
+    }
+
     public function lineTotal(): float
     {
         return round((float) $this->unit_price * $this->quantity, 2);

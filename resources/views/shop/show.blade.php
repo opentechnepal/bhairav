@@ -9,7 +9,7 @@
                 '@type' => 'Product',
                 'name' => $product->name,
                 'description' => $seo->description,
-                'image' => $product->imageUrl(),
+                'image' => $product->displayImageUrl() ?? asset('images/bhairav-logo.svg'),
                 'sku' => $product->sku,
                 'offers' => [
                     '@type' => 'Offer',
@@ -32,10 +32,15 @@
 @php
     use App\Helpers\MoneyHelper;
 
-    $images = $product->images->sortByDesc('is_primary')->sortBy('sort_order')->values();
-    if ($images->isEmpty()) {
-        $images = collect([(object) ['path' => null, 'alt_text' => $product->name]]);
-    }
+    $images = $product->images
+        ->filter(fn ($image) => ! (str_starts_with($image->path, 'products/') && str_ends_with($image->path, '.svg')))
+        ->sortByDesc('is_primary')
+        ->sortBy('sort_order')
+        ->values();
+
+    $detailPrice = (float) $product->price;
+    $detailCompare = (float) ($product->compare_price ?? 0);
+    $detailSavings = $detailCompare > $detailPrice ? $detailCompare - $detailPrice : 0;
 @endphp
 
 @section('title', $product->name.' - '.$shop->name)
@@ -52,56 +57,68 @@
 </nav>
 
 <div class="grid md:grid-cols-2 gap-10">
-    {{-- CSS-only lightbox gallery --}}
+    {{-- Product media: real gallery, or a designed crest empty state. --}}
     <div class="product-gallery">
-        @foreach($images as $index => $image)
-            <input type="radio" name="gallery" id="gallery-{{ $index }}" class="gallery-radio hidden" @checked($index === 0)>
-        @endforeach
-
-        <div class="relative aspect-square rounded-xl overflow-hidden mb-3 card">
+        @if($images->isNotEmpty())
             @foreach($images as $index => $image)
-                <label for="gallery-{{ $index }}" class="gallery-slide absolute inset-0 cursor-zoom-in @if($index > 0) opacity-0 @endif">
-                    <img
-                        src="{{ $image->path ? asset('storage/'.$image->path) : asset('images/product-placeholder.svg') }}"
-                        alt="{{ $image->alt_text ?? $product->name }}"
-                        class="w-full h-full object-cover"
-                    >
-                </label>
+                <input type="radio" name="gallery" id="gallery-{{ $index }}" class="gallery-radio hidden" @checked($index === 0)>
             @endforeach
-        </div>
 
-        @if($images->count() > 1)
-            <div class="flex gap-2 overflow-x-auto">
+            <div class="relative aspect-square rounded-xl overflow-hidden mb-3 card">
                 @foreach($images as $index => $image)
-                    <label for="gallery-{{ $index }}" class="shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 border-transparent cursor-pointer gallery-thumb store-border-subtle">
+                    <label for="gallery-{{ $index }}" class="gallery-slide absolute inset-0 cursor-zoom-in @if($index > 0) opacity-0 @endif">
                         <img
-                            src="{{ $image->path ? asset('storage/'.$image->path) : asset('images/product-placeholder.svg') }}"
-                            alt=""
+                            src="{{ asset('storage/'.$image->path) }}"
+                            alt="{{ $image->alt_text ?? $product->name }}"
                             class="w-full h-full object-cover"
-                            loading="lazy"
                         >
                     </label>
                 @endforeach
+            </div>
+
+            @if($images->count() > 1)
+                <div class="flex gap-2 overflow-x-auto">
+                    @foreach($images as $index => $image)
+                        <label for="gallery-{{ $index }}" class="shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 border-transparent cursor-pointer gallery-thumb store-border-subtle">
+                            <img
+                                src="{{ asset('storage/'.$image->path) }}"
+                                alt=""
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                        </label>
+                    @endforeach
+                </div>
+            @endif
+        @else
+            <div class="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl border"
+                 style="border-color: var(--shop-border); background: var(--shop-surface-muted)">
+                <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="w-2/5 opacity-[0.08]">
             </div>
         @endif
     </div>
 
     <div>
-        <h1 class="text-3xl font-bold store-text">{{ $product->name }}</h1>
+        <h1 class="text-3xl font-semibold store-text">{{ $product->name }}</h1>
         @if($product->short_description)
             <p class="mt-2 store-text-muted">{{ $product->short_description }}</p>
         @endif
 
         <div class="mt-6" id="variant-info">
-            <p class="text-3xl font-bold text-shop-primary">@npr($product->price)</p>
-            @if($product->compare_price && $product->compare_price > $product->price)
-                <p class="text-lg store-text-muted line-through mt-1">@npr($product->compare_price)</p>
-                @if($product->discountPercentage())
-                    <span class="badge-sale mt-2 inline-block">Save {{ $product->discountPercentage() }}%</span>
+            <div class="product-card-price product-detail-price">
+                @if($detailSavings > 0)
+                    <span class="product-card-price-sale">@npr($product->price)</span>
+                    <span class="product-card-price-compare">@npr($product->compare_price)</span>
+                @else
+                    <span class="product-card-price-regular">@npr($product->price)</span>
                 @endif
+            </div>
+            @if($detailSavings > 0)
+                <p class="product-card-save">{{ __('Save') }} {{ MoneyHelper::formatCompact($detailSavings) }}</p>
             @endif
-            <p class="mt-3 text-sm {{ $product->inStock() ? 'stock-in' : 'stock-out' }}">
-                {{ $product->inStock() ? 'In stock' : 'Out of stock' }}
+            <p @class(['product-card-stock mt-3', 'product-card-stock--out' => ! $product->inStock()])>
+                <span class="product-card-stock-dot" aria-hidden="true"></span>
+                {{ $product->inStock() ? __('In stock') : __('Out of stock') }}
             </p>
             <p class="mt-2 flex items-center gap-2 text-xs store-text-muted">
                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
@@ -122,7 +139,7 @@
                                 @foreach($group['values'] as $value)
                                     <button
                                         type="button"
-                                        class="px-4 py-2 rounded-lg border store-border-subtle store-text text-sm font-medium hover:border-shop-primary transition variant-attr-btn"
+                                        class="px-4 py-2 rounded-lg border store-border-subtle store-text-secondary text-sm font-medium hover:border-shop-primary transition variant-attr-btn"
                                         data-value-id="{{ $value->id }}"
                                     >
                                         {{ $value->value }}
@@ -138,7 +155,7 @@
                             @foreach($product->variants as $variant)
                                 <button
                                     type="button"
-                                    class="px-4 py-2 rounded-lg border store-border-subtle store-text text-sm font-medium hover:border-shop-primary transition variant-option-btn {{ $defaultVariant?->id === $variant->id ? 'border-shop-primary bg-shop-primary/5' : '' }}"
+                                    class="px-4 py-2 rounded-lg border store-border-subtle store-text-secondary text-sm font-medium hover:border-shop-primary transition variant-option-btn {{ $defaultVariant?->id === $variant->id ? 'border-shop-primary bg-shop-primary text-white' : '' }}"
                                     data-variant-id="{{ $variant->id }}"
                                     hx-get="{{ route('products.variant', $product->slug) }}?variant_id={{ $variant->id }}"
                                     hx-target="#variant-info"
@@ -167,7 +184,7 @@
                 <input type="hidden" name="quantity" value="1">
                 <button
                     type="submit"
-                    class="btn-primary w-full sm:w-auto px-8 py-3 rounded-lg font-semibold"
+                    class="btn-primary w-full sm:w-auto px-8 py-3 rounded-[10px] font-semibold"
                     @disabled(!$product->inStock())
                 >
                     {{ $product->inStock() ? 'Add to cart' : 'Out of stock' }}
@@ -291,9 +308,9 @@
     document.querySelectorAll('.variant-option-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.variant-option-btn').forEach(b => {
-                b.classList.remove('border-shop-primary', 'bg-shop-primary/5');
+                b.classList.remove('border-shop-primary', 'bg-shop-primary', 'text-white');
             });
-            btn.classList.add('border-shop-primary', 'bg-shop-primary/5');
+            btn.classList.add('border-shop-primary', 'bg-shop-primary', 'text-white');
             setCartVariant(btn.dataset.variantId);
         });
     });
@@ -304,10 +321,10 @@
             const group = btn.closest('div').previousElementSibling.textContent.trim();
             document.querySelectorAll('.variant-attr-btn').forEach(b => {
                 if (b.closest('div').previousElementSibling.textContent.trim() === group) {
-                    b.classList.remove('border-shop-primary', 'bg-shop-primary/5');
+                    b.classList.remove('border-shop-primary', 'bg-shop-primary', 'text-white');
                 }
             });
-            btn.classList.add('border-shop-primary', 'bg-shop-primary/5');
+            btn.classList.add('border-shop-primary', 'bg-shop-primary', 'text-white');
             selected.add(parseInt(btn.dataset.valueId));
 
             const match = variants.find(v =>
