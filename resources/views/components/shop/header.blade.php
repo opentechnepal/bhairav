@@ -38,6 +38,7 @@
                     <button
                         type="button"
                         id="cart-toggle"
+                        data-cart-target
                         class="relative inline-flex items-center gap-1.5 h-10 px-3 rounded-[10px] store-hover-surface transition"
                         hx-get="{{ route('cart.drawer') }}"
                         hx-target="#cart-sidebar"

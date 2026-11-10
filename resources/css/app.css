@@ -22,6 +22,12 @@
         --shop-header-bg: rgba(251, 248, 245, 0.92);
         --shop-hover: #f5eee8;
         --shop-font-display: 'Oswald', 'Archivo Narrow', ui-sans-serif, system-ui, sans-serif;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --dur-fast: 150ms;
+        --dur-base: 250ms;
+        --dur-slow: 450ms;
+        --stagger-step: 70ms;
     }
 
     html.dark {

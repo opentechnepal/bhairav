@@ -77,12 +77,15 @@
 
     .fly-particle {
         position: fixed;
-        width: 10px;
-        height: 10px;
-        border-radius: 9999px;
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--shop-border);
+        border-radius: 8px;
         pointer-events: none;
         z-index: 100;
-        background: var(--shop-primary);
+        background-color: var(--shop-primary);
+        background-position: center;
+        background-size: cover;
     }
 
     .sale-spotlight {

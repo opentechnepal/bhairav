@@ -16,7 +16,9 @@
         @if($eyebrow)
             <p class="text-[11px] font-semibold text-shop-primary uppercase tracking-[0.12em]">{{ $eyebrow }}</p>
         @endif
-        <h1 class="mt-2 text-3xl md:text-4xl font-semibold store-text leading-tight">{{ $headline }}</h1>
+        <h1 class="mt-2 text-3xl md:text-4xl font-semibold store-text leading-tight">
+            <span class="hero-line"><span>{{ $headline }}</span></span>
+        </h1>
         @if($subtitle)
             <p class="mt-4 text-lg store-text-muted">{{ $subtitle }}</p>
         @endif

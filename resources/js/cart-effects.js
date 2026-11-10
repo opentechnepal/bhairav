@@ -14,7 +14,7 @@ export const flyToCart = (sourceEl) => {
         return;
     }
 
-    const cartToggle = document.getElementById('cart-toggle');
+    const cartToggle = document.querySelector('[data-cart-target]') ?? document.getElementById('cart-toggle');
 
     if (! cartToggle) {
         return;
@@ -22,39 +22,56 @@ export const flyToCart = (sourceEl) => {
 
     const from = sourceEl.getBoundingClientRect();
     const to = cartToggle.getBoundingClientRect();
-    const fromX = from.left + from.width / 2 - 5;
-    const fromY = from.top + from.height / 2 - 5;
-    const dx = (to.left + to.width / 2 - 5) - fromX;
-    const dy = (to.top + to.height / 2 - 5) - fromY;
+
+    const sourceVisible = from.bottom > 0 && from.top < window.innerHeight && from.right > 0 && from.left < window.innerWidth;
+    const targetVisible = to.bottom > 0 && to.top < window.innerHeight;
+
+    if (! sourceVisible || ! targetVisible) {
+        animateCartBadge(document.getElementById('cart-badge'));
+
+        return;
+    }
+
+    const size = 28;
+    const fromX = from.left + from.width / 2 - size / 2;
+    const fromY = from.top + from.height / 2 - size / 2;
+    const dx = (to.left + to.width / 2 - size / 2) - fromX;
+    const dy = (to.top + to.height / 2 - size / 2) - fromY;
+    const image = sourceEl.querySelector?.('img');
     const particle = document.createElement('div');
+
     particle.className = 'fly-particle';
+    particle.setAttribute('aria-hidden', 'true');
     particle.style.left = `${fromX}px`;
     particle.style.top = `${fromY}px`;
     particle.style.willChange = 'transform, opacity';
+
+    if (image?.currentSrc || image?.src) {
+        particle.style.backgroundImage = `url("${image.currentSrc || image.src}")`;
+        particle.style.backgroundSize = 'cover';
+        particle.style.backgroundPosition = 'center';
+    }
+
     document.body.appendChild(particle);
 
     const animation = particle.animate([
         { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1, offset: 0 },
-        { transform: `translate3d(${dx * 0.55}px, ${dy * 0.55 - 36}px, 0) scale(0.7)`, opacity: 0.9, offset: 0.55 },
-        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.35)`, opacity: 0.85, offset: 1 },
+        { transform: `translate3d(${dx * 0.55}px, ${dy * 0.55 - 42}px, 0) scale(0.65)`, opacity: 0.9, offset: 0.55 },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.25)`, opacity: 0.8, offset: 1 },
     ], {
-        duration: 450,
+        duration: 650,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         fill: 'forwards',
     });
 
     animation.onfinish = () => {
         particle.remove();
-        const badge = document.getElementById('cart-badge');
-
-        if (badge) {
-            animateCartBadge(badge);
-        }
+        animateCartBadge(document.getElementById('cart-badge'));
     };
 };
 
 const animateCartBadge = (badgeRoot) => {
-    if (prefersReducedMotion()) {
+    if (! badgeRoot || prefersReducedMotion()) {
         return;
     }
 
@@ -224,7 +241,22 @@ export const initCartEffects = () => {
         const elt = event.detail.elt;
         const successful = event.detail.successful;
 
-        if (! xhr || ! successful) {
+        if (! xhr) {
+            return;
+        }
+
+        if (! successful) {
+            if (elt instanceof HTMLFormElement && elt.action.includes('/cart')) {
+                const button = elt.querySelector('button[type="submit"]');
+
+                if (button instanceof HTMLElement && ! prefersReducedMotion()) {
+                    button.classList.remove('is-shaking');
+                    void button.offsetWidth;
+                    button.classList.add('is-shaking');
+                    window.setTimeout(() => button.classList.remove('is-shaking'), 320);
+                }
+            }
+
             return;
         }
 
@@ -241,8 +273,9 @@ export const initCartEffects = () => {
             }
 
             if (inlineAdd) {
-                const target = button ?? elt;
-                flyToCart(target);
+                const card = elt.closest('[data-product-detail], .product-card');
+                const source = card?.querySelector('[data-fly-source]') ?? button ?? elt;
+                flyToCart(source);
                 refreshCartBadge();
 
                 if (! triggers?.showToast) {

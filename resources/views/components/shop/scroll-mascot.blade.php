@@ -1,6 +1,7 @@
 {{-- Decorative scroll mascot: no information, hidden from assistive tech. --}}
-<div id="scroll-mascot" class="scroll-mascot" aria-hidden="true">
-    <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" role="presentation">
+<div id="scroll-mascot" class="scroll-mascot">
+    <button type="button" class="scroll-mascot-button" aria-label="{{ __('Say hi to our dog') }}">
+        <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
         <g class="mascot-bob">
             {{-- Sitting --}}
             <g class="pose pose-sit">
@@ -59,5 +60,7 @@
                 <path d="M108 22 h5 l-5 5 h5" stroke="#6F625B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </g>
         </g>
-    </svg>
+        </svg>
+    </button>
+    <span class="mascot-speech" aria-hidden="true">{{ __('Woof! Welcome to Bhairav.') }}</span>
 </div>

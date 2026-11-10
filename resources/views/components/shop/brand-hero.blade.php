@@ -12,8 +12,8 @@
                 Banepa · Kavre · Nepal
             </p>
             <h1 class="mt-3 text-4xl leading-[1.05] md:text-5xl" style="font-family: var(--shop-font-display); color: var(--shop-text)">
-                Everything your pet needs.<br>
-                <span style="color: var(--shop-primary)">Under one roof.</span>
+                <span class="hero-line"><span>Everything your pet needs.</span></span>
+                <span class="hero-line"><span style="color: var(--shop-primary)">Under one roof.</span></span>
             </h1>
             <p class="mt-4 max-w-md text-base md:text-lg" style="color: var(--shop-text-muted)">
                 Dog and cat food, treats, toys, collars, beds, grooming and aquarium supplies —

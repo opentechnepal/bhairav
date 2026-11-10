@@ -56,7 +56,7 @@
     @endif
 </nav>
 
-<div class="grid md:grid-cols-2 gap-10">
+<div class="grid md:grid-cols-2 gap-10" data-product-detail>
     {{-- Product media: real gallery, or a designed crest empty state. --}}
     <div class="product-gallery">
         @if($images->isNotEmpty())
@@ -64,7 +64,7 @@
                 <input type="radio" name="gallery" id="gallery-{{ $index }}" class="gallery-radio hidden" @checked($index === 0)>
             @endforeach
 
-            <div class="relative aspect-square rounded-xl overflow-hidden mb-3 card">
+            <div class="relative aspect-square rounded-xl overflow-hidden mb-3 card" data-fly-source>
                 @foreach($images as $index => $image)
                     <label for="gallery-{{ $index }}" class="gallery-slide absolute inset-0 cursor-zoom-in @if($index > 0) opacity-0 @endif">
                         <img
@@ -177,6 +177,9 @@
                 method="POST"
                 class="mt-8"
                 id="product-add-to-cart-form"
+                hx-post="{{ route('cart.store') }}"
+                hx-swap="none"
+                data-cart-inline="true"
             >
                 @csrf
                 <input type="hidden" name="product_id" value="{{ $product->id }}">

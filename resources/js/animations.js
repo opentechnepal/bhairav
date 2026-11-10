@@ -85,7 +85,7 @@ export const initReveals = (root = document) => {
     elements.forEach((element) => {
         element.dataset.revealBound = '1';
         element.classList.add('scroll-reveal');
-        element.style.setProperty('--reveal-delay', `${Number(element.dataset.revealStagger ?? 0) * 70}ms`);
+        element.style.setProperty('--reveal-index', element.dataset.revealStagger ?? '0');
         revealObserver.observe(element);
     });
 };
@@ -171,6 +171,36 @@ export const initMascot = () => {
         mascot.classList.add('is-sitting');
     };
 
+    const button = mascot.querySelector('.scroll-mascot-button');
+    let hopping = false;
+    let hopTimer = 0;
+    let speechTimer = 0;
+
+    button?.addEventListener('click', () => {
+        if (hopping) {
+            return;
+        }
+
+        hopping = true;
+        window.clearTimeout(hopTimer);
+        window.clearTimeout(speechTimer);
+
+        if (motionOK()) {
+            mascot.classList.add('is-hopping');
+        }
+
+        mascot.classList.add('is-speaking');
+
+        hopTimer = window.setTimeout(() => {
+            mascot.classList.remove('is-hopping');
+            hopping = false;
+        }, 350);
+
+        speechTimer = window.setTimeout(() => {
+            mascot.classList.remove('is-speaking');
+        }, 1200);
+    });
+
     if (! motionOK()) {
         sit();
 
@@ -244,6 +274,10 @@ export const initMascot = () => {
 };
 
 export const initAnimations = () => {
+    if (motionOK()) {
+        document.documentElement.classList.add('motion-ready');
+    }
+
     initRevealListeners();
     initScrollProgress();
     initHeroChoreography();
