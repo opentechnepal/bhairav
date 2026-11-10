@@ -16,36 +16,6 @@
         <span class="store-text">Shop</span>
     </nav>
 
-    <div class="catalog-search-hero card p-4 sm:p-6 mb-6">
-        <form
-            action="{{ route('products.index') }}"
-            method="GET"
-            hx-get="{{ route('products.index') }}"
-            hx-target="#shop-catalog"
-            hx-swap="outerHTML swap:200ms settle:200ms"
-            hx-push-url="true"
-            hx-indicator="#catalog-loading"
-            hx-trigger="keyup changed delay:400ms from:#shop-search, submit"
-            class="relative"
-        >
-            @foreach(request()->only('category', 'sort', 'tag', 'min_price', 'max_price', 'in_stock') as $key => $value)
-                @if($value)
-                    <input type="hidden" name="{{ $key }}" value="{{ $value }}">
-                @endif
-            @endforeach
-            <label for="shop-search" class="sr-only">Search products</label>
-            <x-search-field
-                id="shop-search"
-                name="q"
-                :value="$search"
-                placeholder="Search by name, description, or SKU…"
-                size="large"
-                :suggest-url="route('products.suggest')"
-                suggest-target="shop-search-suggest"
-            />
-        </form>
-    </div>
-
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
         <div class="min-w-0">
             <h1 id="catalog-page-title" class="section-title">{{ $pageTitle }}</h1>

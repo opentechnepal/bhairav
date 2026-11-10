@@ -590,17 +590,6 @@
         @apply text-center;
     }
 
-    .catalog-search-hero {
-        @apply border;
-        border-color: var(--shop-border);
-        background: var(--shop-surface);
-        box-shadow: 0 1px 2px rgba(27, 22, 20, 0.05);
-    }
-
-    html.dark .catalog-search-hero {
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-    }
-
     .catalog-toolbar {
         @apply w-full sm:w-auto;
     }
@@ -1521,14 +1510,6 @@
 
     .catalog-toolbar {
         @apply flex flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4;
-    }
-
-    .catalog-search-hero {
-        @apply flex-1 min-w-0;
-    }
-
-    .catalog-search-hero-field .search-field-input {
-        @apply h-12 text-base;
     }
 
     .catalog-toolbar-actions {

@@ -55,9 +55,13 @@ class ProductController extends Controller
             'price_desc' => 'Price: high to low',
             'popular' => 'Popular',
         ];
+        $activeCategory = $request->get('category')
+            ? Category::where('shop_id', $shopContext->id())->where('slug', $request->get('category'))->first()
+            : null;
+
         $activeFilterCount = collect([
             $search !== '' ? 1 : 0,
-            $request->filled('category') ? 1 : 0,
+            $activeCategory !== null ? 1 : 0,
             $request->filled('tag') ? 1 : 0,
             $request->filled('min_price') || $request->filled('max_price') ? 1 : 0,
             $request->boolean('in_stock') ? 1 : 0,
@@ -115,10 +119,6 @@ class ProductController extends Controller
             ->where('is_active', true)
             ->selectRaw('MIN(price) as min_price, MAX(price) as max_price')
             ->first();
-
-        $activeCategory = $request->get('category')
-            ? Category::where('shop_id', $shopContext->id())->where('slug', $request->get('category'))->first()
-            : null;
 
         $seo = SeoHelper::forProductIndex($shop, $activeCategory);
 

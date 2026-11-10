@@ -48,8 +48,6 @@ class ProductRepository
 
             if ($category) {
                 $query->whereIn('category_id', $this->idsWithDescendants($category));
-            } else {
-                $query->whereHas('category', fn (Builder $q) => $q->where('slug', $filters['category_slug']));
             }
         }
 

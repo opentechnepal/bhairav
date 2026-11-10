@@ -20,16 +20,14 @@
                 </div>
             </a>
 
-            @unless(request()->routeIs('products.index'))
-                <form action="{{ route('products.index') }}" method="GET" class="hidden md:block flex-1 max-w-md mx-4">
-                    <x-search-field
-                        :value="request('q')"
-                        placeholder="Search products…"
-                        :suggest-url="route('products.suggest')"
-                        suggest-target="header-search-suggest"
-                    />
-                </form>
-            @endunless
+            <form action="{{ route('products.index') }}" method="GET" class="hidden md:block flex-1 max-w-md mx-4">
+                <x-search-field
+                    :value="request('q')"
+                    placeholder="Search products…"
+                    :suggest-url="route('products.suggest')"
+                    suggest-target="header-search-suggest"
+                />
+            </form>
 
             <nav class="flex items-center gap-1 sm:gap-3 text-sm font-medium shrink-0">
                 <x-shop.theme-toggle />
@@ -65,16 +63,14 @@
             </nav>
         </div>
 
-        @unless(request()->routeIs('products.index'))
-            <form action="{{ route('products.index') }}" method="GET" class="md:hidden pb-3">
-                <x-search-field
-                    :value="request('q')"
-                    placeholder="Search products…"
-                    :suggest-url="route('products.suggest')"
-                    suggest-target="header-search-suggest-mobile"
-                />
-            </form>
-        @endunless
+        <form action="{{ route('products.index') }}" method="GET" class="md:hidden pb-3">
+            <x-search-field
+                :value="request('q')"
+                placeholder="Search products…"
+                :suggest-url="route('products.suggest')"
+                suggest-target="header-search-suggest-mobile"
+            />
+        </form>
 
         @if(isset($navCategories) && $navCategories->isNotEmpty())
             @include('components.shop.main-nav')
