@@ -126,6 +126,14 @@ Done:
 - [x] Test suite green (280 tests), Pint clean, PHPStan baseline green.
 - [x] Screenshots captured in light + dark: home (desktop/mobile), product, checkout, admin.
 
+Storefront decisions for import-led retail:
+
+- Sale badge says **SALE**, not a percentage. The exact `Save Rs. X` line is the
+  trusted savings signal; percentage anchoring reads like imported-goods hype.
+- Product cards show only scarcity (`Only N left`) and sold-out states, not a generic
+  `In stock` on every tile. Imported stock is the real risk, so the signal is reserved
+  for the cases that change a buying decision. Product detail keeps the full status.
+
 Remaining:
 
 - [ ] Replace placeholder crest with client SVGs (`public/images/bhairav-*.svg`).
