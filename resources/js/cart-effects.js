@@ -22,27 +22,23 @@ export const flyToCart = (sourceEl) => {
 
     const from = sourceEl.getBoundingClientRect();
     const to = cartToggle.getBoundingClientRect();
+    const fromX = from.left + from.width / 2 - 5;
+    const fromY = from.top + from.height / 2 - 5;
+    const dx = (to.left + to.width / 2 - 5) - fromX;
+    const dy = (to.top + to.height / 2 - 5) - fromY;
     const particle = document.createElement('div');
     particle.className = 'fly-particle';
-    particle.style.left = `${from.left + from.width / 2 - 5}px`;
-    particle.style.top = `${from.top + from.height / 2 - 5}px`;
+    particle.style.left = `${fromX}px`;
+    particle.style.top = `${fromY}px`;
+    particle.style.willChange = 'transform, opacity';
     document.body.appendChild(particle);
 
     const animation = particle.animate([
-        {
-            left: `${from.left + from.width / 2 - 5}px`,
-            top: `${from.top + from.height / 2 - 5}px`,
-            transform: 'scale(1)',
-            opacity: 1,
-        },
-        {
-            left: `${to.left + to.width / 2 - 5}px`,
-            top: `${to.top + to.height / 2 - 5}px`,
-            transform: 'scale(0.35)',
-            opacity: 0.85,
-        },
+        { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1, offset: 0 },
+        { transform: `translate3d(${dx * 0.55}px, ${dy * 0.55 - 36}px, 0) scale(0.7)`, opacity: 0.9, offset: 0.55 },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.35)`, opacity: 0.85, offset: 1 },
     ], {
-        duration: 650,
+        duration: 450,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         fill: 'forwards',
     });

@@ -22,6 +22,7 @@
 @endphp
 
 <section class="mb-12" data-reveal aria-label="Why shop with us">
+    <h2 class="sr-only">Why shop with us</h2>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @foreach($points as $point)
             <div class="rounded-xl border p-5" style="border-color: var(--shop-border); background: var(--shop-surface);">

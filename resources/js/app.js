@@ -4,14 +4,13 @@ import Alpine from 'alpinejs';
 import htmx from 'htmx.org';
 import { initCartEffects } from './cart-effects';
 import { initCartQtyControls } from './cart-qty';
-import { initHeroParticles } from './particles';
 import { initPageScrollSafety } from './page-scroll-lock';
 import { initPriceRangeFilters } from './price-range-filter';
 import { initPopupAds } from './popup-ad';
-import { initScrollReveal } from './scroll-reveal';
 import { initVisibilityGatedPolling } from './visibility-gated-polling';
 import { initThemeToggle } from './theme';
 import { initToast } from './toast';
+import { initAnimations } from './animations';
 
 window.Alpine = Alpine;
 window.htmx = htmx;
@@ -27,11 +26,10 @@ initThemeToggle();
 initPageScrollSafety();
 initPopupAds();
 initVisibilityGatedPolling();
-initScrollReveal();
+initAnimations();
 initPriceRangeFilters();
 initToast();
 initCartEffects();
 initCartQtyControls();
-initHeroParticles();
 
 Alpine.start();

@@ -58,6 +58,9 @@
     <div id="cart-sidebar"></div>
     <div id="toast-area" aria-live="polite" aria-atomic="true"></div>
 
+    <x-shop.scroll-ui />
+    <x-shop.scroll-mascot />
+
     @stack('overlays')
 
     @stack('scripts')

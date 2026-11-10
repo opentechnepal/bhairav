@@ -126,6 +126,20 @@ Done:
 - [x] Test suite green (280 tests), Pint clean, PHPStan baseline green.
 - [x] Screenshots captured in light + dark: home (desktop/mobile), product, checkout, admin.
 
+### Motion layer (`bhairav-animations.md`)
+
+- [x] One shared `resources/js/animations.js` rAF loop; no GSAP/Lenis/Framer added.
+- [x] Section reveals + heading mask, re-initialised after HTMX swaps.
+- [x] 3px crimson scroll progress bar; back-to-top after 600px.
+- [x] Hero entrance choreography + crest parallax (brand-hero fallback).
+- [x] Scroll mascot: runs across the bottom, flips on scroll-up, sits after 250ms,
+      sleeps after 4s; 48px on mobile and only visible while scrolling.
+- [x] Fly-to-cart uses a transform-only curved path; cart badge pulse.
+- [x] Category crest wiggle on fine-pointer hover; nav dropdowns remain CSS-only.
+- [x] Cart drawer / toast timing aligned; order confirmation check draws once.
+- [x] `prefers-reduced-motion` disables all of it (mascot sits still, content visible).
+- [x] No scroll-aware video enabled — gated on a client-supplied clip.
+
 Storefront decisions for import-led retail:
 
 - Sale badge says **SALE**, not a percentage. The exact `Save Rs. X` line is the

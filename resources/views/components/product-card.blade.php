@@ -19,7 +19,7 @@
     @class(['product-card group'])
     @if($revealStagger !== null) data-reveal data-reveal-stagger="{{ $revealStagger }}" @endif
 >
-    <a href="{{ route('products.show', $product->slug) }}" class="product-card-media">
+    <a href="{{ route('products.show', $product->slug) }}" class="product-card-media" aria-label="{{ $product->name }}">
         @if($hasImage)
             <img
                 src="{{ $imageUrl }}"

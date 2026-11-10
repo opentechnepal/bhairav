@@ -1,4 +1,5 @@
 @import './gaming-effects.css';
+@import './animations.css';
 
 @tailwind base;
 @tailwind components;
@@ -86,10 +87,6 @@
     body.storefront-scrolling .product-stock-fill--low,
     body.storefront-scrolling .viewer-pulse-dot {
         animation-play-state: paused !important;
-    }
-
-    body.storefront-scrolling .scroll-reveal {
-        transition: none !important;
     }
 
     @media (max-width: 767px) {
@@ -311,20 +308,6 @@
         font-family: var(--shop-font-display);
     }
 
-    .scroll-reveal {
-        opacity: 0;
-        transform: translateY(20px);
-        transition:
-            opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        transition-delay: var(--reveal-delay, 0ms);
-    }
-
-    .scroll-reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
     .deals-ticker {
         @apply overflow-hidden border-y py-2.5;
         border-color: var(--shop-border-subtle);
@@ -345,12 +328,12 @@
     }
 
     .cart-drawer-root.is-opening .cart-drawer-overlay {
-        animation: cart-overlay-in 0.18s ease-out forwards;
+        animation: cart-overlay-in 0.2s ease-out forwards;
         opacity: 1;
     }
 
     .cart-drawer-root.is-opening .cart-drawer {
-        animation: slide-in-right 0.18s ease forwards;
+        animation: slide-in-right 0.25s ease forwards;
         transform: translateX(0);
     }
 
@@ -1843,7 +1826,7 @@
     background: var(--shop-surface-elevated);
     box-shadow: 0 6px 20px rgba(27, 22, 20, 0.08);
     pointer-events: auto;
-    animation: toast-slide-in 0.18s ease forwards;
+    animation: toast-slide-in 0.2s ease forwards;
 }
 
 html.dark .toast-item {
@@ -1851,7 +1834,7 @@ html.dark .toast-item {
 }
 
 .toast-item.is-leaving {
-    animation: toast-slide-out 0.18s ease-in forwards;
+    animation: toast-slide-out 0.2s ease-in forwards;
 }
 
 .toast-item--success {

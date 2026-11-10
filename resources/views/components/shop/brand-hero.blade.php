@@ -7,7 +7,7 @@
 <section class="relative mb-8 overflow-hidden rounded-xl border"
          style="border-color: var(--shop-border); background: var(--shop-surface);">
     <div class="grid md:grid-cols-2">
-        <div class="relative z-10 flex flex-col justify-center p-8 md:p-12">
+        <div class="relative z-10 flex flex-col justify-center p-8 md:p-12" data-hero-content>
             <p class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--shop-text-muted)">
                 Banepa · Kavre · Nepal
             </p>
@@ -39,6 +39,7 @@
             <img src="{{ asset('images/bhairav-mark.svg') }}"
                  alt=""
                  aria-hidden="true"
+                 data-parallax-crest
                  class="pointer-events-none absolute -right-6 top-1/2 h-[320px] w-[320px] -translate-y-1/2 opacity-[0.08]"
                  loading="lazy">
             @if($heroImage)

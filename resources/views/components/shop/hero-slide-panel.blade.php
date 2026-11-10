@@ -12,7 +12,7 @@
 ])
 
 <div class="grid md:grid-cols-2 gap-0">
-    <div class="p-8 md:p-12 flex flex-col justify-center">
+    <div class="p-8 md:p-12 flex flex-col justify-center" data-hero-content>
         @if($eyebrow)
             <p class="text-[11px] font-semibold text-shop-primary uppercase tracking-[0.12em]">{{ $eyebrow }}</p>
         @endif

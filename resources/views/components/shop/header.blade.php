@@ -39,11 +39,11 @@
                         type="button"
                         id="cart-toggle"
                         class="relative inline-flex items-center gap-1.5 h-10 px-3 rounded-[10px] store-hover-surface transition"
-                        aria-label="Open cart"
                         hx-get="{{ route('cart.drawer') }}"
                         hx-target="#cart-sidebar"
                         hx-swap="innerHTML"
                     >
+                        <span class="sr-only">{{ __('Open cart') }}</span>
                         <svg class="w-5 h-5 store-text-muted" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l-1 12H6L5 9z"/></svg>
                         <span
                             id="cart-badge"

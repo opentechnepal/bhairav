@@ -54,13 +54,13 @@
     </div>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @foreach($navCategories as $category)
-            <div class="card overflow-hidden" data-reveal data-reveal-stagger="{{ $loop->index }}">
+            <div class="card category-tile overflow-hidden" data-reveal data-reveal-stagger="{{ $loop->index }}">
                 <a href="{{ route('products.index', ['category' => $category->slug]) }}" class="group block">
                     <div class="relative flex h-28 items-center justify-center overflow-hidden" style="background-color: var(--shop-surface-muted);">
                         @if($category->imageUrl())
-                            <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                            <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" class="category-crest h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
                         @else
-                            <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="h-16 w-16 opacity-[0.08]">
+                            <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="category-crest h-16 w-16 opacity-[0.08]">
                         @endif
                         <span class="absolute bottom-3 left-4 text-lg font-semibold store-text group-hover:text-shop-primary" style="font-family: var(--shop-font-display)">
                             {{ $category->name }}
