@@ -27,12 +27,12 @@
 
     <div class="text-[11px] tracking-[0.18em] uppercase text-white/80"
          style="background: var(--shop-secondary, #1D1D1D)">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap justify-center gap-x-6 gap-y-1"
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-nowrap items-center justify-center gap-x-4 sm:gap-x-6 whitespace-nowrap"
              style="font-family: var(--shop-font-display)">
-            <span>Banepa · Kavre · Nepal</span>
-            <span>Sun–Fri 10:00–18:00 NPT</span>
-            <span>Kathmandu Valley delivery</span>
-            <span>Cash on delivery</span>
+            <span>Banepa · Kavre</span>
+            <span class="hidden sm:inline">Sun–Fri 10:00–18:00 NPT</span>
+            <span class="hidden md:inline">Kathmandu Valley delivery</span>
+            <span class="hidden min-[380px]:inline">Cash on delivery</span>
         </div>
     </div>
 

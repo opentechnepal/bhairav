@@ -827,6 +827,141 @@
         box-shadow: none;
     }
 
+    .store-main-nav {
+        padding-bottom: 0.75rem;
+    }
+
+    .nav-link {
+        @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-medium no-underline whitespace-nowrap transition duration-150;
+        color: var(--shop-text-secondary);
+    }
+
+    .nav-link:hover {
+        background-color: var(--shop-hover);
+        color: var(--shop-text);
+    }
+
+    .nav-link.is-active {
+        background-color: var(--shop-primary);
+        color: #fff;
+        box-shadow: none;
+    }
+
+    .nav-link.is-active .nav-chevron {
+        opacity: 0.8;
+    }
+
+    .nav-link--utility {
+        @apply px-2.5 py-1.5 text-xs;
+        color: var(--shop-text-muted);
+    }
+
+    .nav-link--utility.is-active {
+        background-color: transparent;
+        box-shadow: none;
+        color: var(--shop-primary);
+    }
+
+    .nav-link--sale {
+        color: var(--shop-primary);
+    }
+
+    .nav-sale-dot {
+        display: inline-block;
+        width: 5px;
+        height: 5px;
+        border-radius: 9999px;
+        background-color: var(--shop-primary);
+    }
+
+    .nav-chevron {
+        opacity: 0.55;
+        transition: transform var(--dur-fast) var(--ease-out);
+    }
+
+    .group:hover .nav-chevron,
+    .group:focus-within .nav-chevron {
+        transform: rotate(180deg);
+    }
+
+    .nav-dropdown {
+        margin-top: 0.25rem;
+        box-shadow: 0 6px 20px rgba(27, 22, 20, 0.08);
+        transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility var(--dur-fast);
+    }
+
+    html.dark .nav-dropdown {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-dropdown-all {
+        @apply flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-xs font-semibold no-underline transition;
+        color: var(--shop-primary);
+    }
+
+    .nav-dropdown-all:hover {
+        background-color: var(--shop-hover);
+    }
+
+    .nav-dropdown-link {
+        @apply block rounded-lg px-3 py-2 text-sm leading-snug no-underline transition;
+        color: var(--shop-text-secondary);
+    }
+
+    .nav-dropdown-link:hover {
+        background-color: var(--shop-hover);
+        color: var(--shop-text);
+    }
+
+    .nav-dropdown-link.is-active {
+        background-color: var(--shop-surface-muted);
+        color: var(--shop-primary);
+        font-weight: 600;
+    }
+
+    .store-mobile-menu[open] > summary {
+        background-color: var(--shop-surface-muted);
+    }
+
+    .store-mobile-menu details[open] > summary,
+    .store-mobile-menu details.is-active-category > summary {
+        background-color: var(--shop-surface-muted);
+        color: var(--shop-primary);
+    }
+
+    .mobile-nav-label {
+        @apply px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.12em];
+        color: var(--shop-text-muted);
+    }
+
+    .mobile-nav-link {
+        @apply flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm no-underline transition;
+        color: var(--shop-text-secondary);
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link:focus-visible {
+        background-color: var(--shop-hover);
+        color: var(--shop-text);
+    }
+
+    .mobile-nav-child {
+        @apply flex min-h-10 items-center rounded-md px-2.5 py-2 text-xs leading-snug no-underline transition;
+        color: var(--shop-text-muted);
+    }
+
+    .mobile-nav-child:hover,
+    .mobile-nav-child:focus-visible {
+        background-color: var(--shop-hover);
+        color: var(--shop-text);
+    }
+
+    .mobile-nav-child.is-active {
+        background-color: var(--shop-surface-muted);
+        color: var(--shop-primary);
+        font-weight: 600;
+    }
+
     .filter-toolbar-btn {
         @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium transition;
         border-color: var(--shop-border);

@@ -1,7 +1,7 @@
 <button
     type="button"
     data-theme-toggle
-    class="theme-toggle"
+    class="theme-toggle h-9 w-9 sm:h-10 sm:w-10"
     aria-label="Toggle dark mode"
 >
     <svg data-theme-icon="sun" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
