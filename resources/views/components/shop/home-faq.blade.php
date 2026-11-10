@@ -29,9 +29,12 @@
     <h2 class="section-title mb-6">Common questions</h2>
     <div class="space-y-3">
         @foreach($faqs as $faq)
-            <details class="rounded-xl border px-5 py-4" style="border-color: var(--shop-border); background: var(--shop-surface);">
-                <summary class="cursor-pointer list-none text-sm font-semibold store-text [&::-webkit-details-marker]:hidden">
+            <details class="group rounded-xl border px-5 py-4" style="border-color: var(--shop-border); background: var(--shop-surface);">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold store-text [&::-webkit-details-marker]:hidden">
                     {{ $faq['q'] }}
+                    <svg class="h-4 w-4 shrink-0 transition store-text-muted group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                    </svg>
                 </summary>
                 <p class="mt-3 text-sm leading-relaxed store-text-muted">{{ $faq['a'] }}</p>
             </details>
