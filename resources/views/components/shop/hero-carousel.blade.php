@@ -38,6 +38,8 @@
                         'secondaryCtaLabel' => $slide->secondary_cta_label,
                         'secondaryCtaHref' => $slide->secondaryCtaHref(),
                         'shop' => $shop,
+                        'index' => $i,
+                        'total' => $slides->count(),
                     ])
                 </div>
             </div>
@@ -45,7 +47,7 @@
     </div>
 
     @if($slides->count() > 1)
-        <div class="absolute inset-y-0 left-0 right-0 z-10 flex items-center justify-between pointer-events-none px-2 md:px-4">
+        <div class="absolute inset-y-0 left-0 right-0 z-10 hidden items-center justify-between pointer-events-none px-2 md:flex md:px-4">
             <button
                 type="button"
                 class="hero-carousel-btn"

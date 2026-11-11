@@ -1804,6 +1804,36 @@
         overflow: hidden;
     }
 
+    .hero-slide__grid {
+        min-height: 100%;
+    }
+
+    .hero-accent {
+        background-color: var(--shop-primary);
+    }
+
+    .hero-counter {
+        font-family: var(--shop-font-display);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--shop-text-muted);
+        white-space: nowrap;
+    }
+
+    .hero-slide-media {
+        background-color: var(--shop-surface-muted);
+    }
+
+    .hero-image-reveal {
+        transform-origin: center;
+    }
+
+    @media (min-width: 768px) {
+        .hero-slide-media {
+            clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
+        }
+    }
+
     [data-hero-slide] {
         grid-area: stack;
         width: 100%;

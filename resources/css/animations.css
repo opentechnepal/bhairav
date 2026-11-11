@@ -12,8 +12,17 @@
 }
 
 @keyframes hero-line-up {
-    from { transform: translate3d(0, 8px, 0); }
+    from { transform: translate3d(0, 18px, 0); }
     to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hero-fade-up {
+    to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hero-image-in {
+    from { transform: translate3d(18px, 0, 0) scale(1.02); }
+    to { transform: translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes check-circle {
@@ -224,8 +233,22 @@ html.dark .back-to-top {
 
 .hero-ready .hero-line > span {
     display: block;
+    transform: translate3d(0, 18px, 0);
+    animation: hero-line-up 380ms var(--ease-out) forwards;
+}
+
+.hero-ready .hero-eyebrow,
+.hero-ready .hero-subtitle {
     transform: translate3d(0, 8px, 0);
-    animation: hero-line-up 300ms var(--ease-out) forwards;
+    animation: hero-fade-up 350ms var(--ease-out) forwards;
+}
+
+.hero-ready .hero-subtitle {
+    animation-delay: 80ms;
+}
+
+.hero-ready [data-hero-slide].hero-slide--active .hero-image-reveal {
+    animation: hero-image-in 700ms var(--ease-out) both;
 }
 
 .hero-ready .hero-line:nth-child(2) > span {
@@ -314,6 +337,9 @@ html.dark .back-to-top {
     .scroll-reveal,
     .scroll-reveal .section-title,
     .hero-ready .hero-line > span,
+    .hero-ready .hero-eyebrow,
+    .hero-ready .hero-subtitle,
+    .hero-ready [data-hero-slide].hero-slide--active .hero-image-reveal,
     .category-tile:hover .category-crest,
     .checkmark-circle-bg,
     .checkmark-check,
@@ -328,7 +354,10 @@ html.dark .back-to-top {
         transform: none;
     }
 
-    .hero-ready .hero-line > span {
+    .hero-ready .hero-line > span,
+    .hero-ready .hero-eyebrow,
+    .hero-ready .hero-subtitle,
+    .hero-ready [data-hero-slide].hero-slide--active .hero-image-reveal {
         transform: none;
     }
 
