@@ -52,34 +52,32 @@
         <h2 class="section-title">Shop by pet</h2>
         <a href="{{ route('products.index') }}" class="text-sm font-medium text-shop-primary hover:underline">View all</a>
     </div>
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="category-carousel scrollbar-hide" role="list" aria-label="{{ __('Shop by pet') }}" tabindex="0">
         @foreach($navCategories as $category)
-            <div class="card category-tile overflow-hidden" data-reveal data-reveal-stagger="{{ $loop->index }}">
-                <a href="{{ route('products.index', ['category' => $category->slug]) }}" class="group block">
-                    <div class="relative flex h-28 items-center justify-center overflow-hidden" style="background-color: var(--shop-surface-muted);">
+            <div class="category-carousel-item snap-start" role="listitem" data-reveal data-reveal-stagger="{{ $loop->index }}">
+                <a href="{{ route('products.index', ['category' => $category->slug]) }}" class="group block text-center">
+                    <div class="category-circle">
                         @if($category->imageUrl())
-                            <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" class="category-crest h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                            <img src="{{ $category->imageUrl() }}" alt="" class="category-circle-image" loading="lazy">
                         @else
-                            <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="category-crest h-16 w-16 opacity-[0.08]">
+                            <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="category-circle-crest">
                         @endif
-                        <span class="absolute bottom-3 left-4 text-lg font-semibold store-text group-hover:text-shop-primary" style="font-family: var(--shop-font-display)">
-                            {{ $category->name }}
-                        </span>
                     </div>
+                    <p class="category-circle-title">{{ $category->name }}</p>
                 </a>
-                @if($category->children->isNotEmpty())
-                    <div class="flex flex-wrap gap-1.5 p-3">
-                        @foreach($category->children as $child)
-                            <a href="{{ route('products.index', ['category' => $child->slug]) }}"
-                               class="rounded-md border px-2 py-1 text-[11px] store-text-muted transition hover:text-shop-primary"
-                               style="border-color: var(--shop-border);">
-                                {{ $child->name }}
-                            </a>
-                        @endforeach
-                    </div>
-                @endif
             </div>
         @endforeach
+
+        <div class="category-carousel-item snap-start" role="listitem" data-reveal data-reveal-stagger="{{ $navCategories->count() }}">
+            <a href="{{ route('products.index') }}" class="group block text-center">
+                <div class="category-circle category-circle--all">
+                    <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/>
+                    </svg>
+                </div>
+                <p class="category-circle-title">{{ __('Shop all') }}</p>
+            </a>
+        </div>
     </div>
 </section>
 @endif
