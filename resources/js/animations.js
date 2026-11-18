@@ -166,6 +166,13 @@ export const initMascot = () => {
         return;
     }
 
+    // On small product pages, the sticky buy bar owns the bottom edge.
+    if (document.querySelector('[data-product-sticky-cart]') && window.innerWidth < 768) {
+        mascot.hidden = true;
+
+        return;
+    }
+
     const sit = () => {
         mascot.classList.remove('is-running', 'is-sleeping', 'is-step-b');
         mascot.classList.add('is-sitting');

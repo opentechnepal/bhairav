@@ -271,6 +271,22 @@
     </section>
 @endif
 
+@if($shop->checkoutEnabled())
+    <div class="product-sticky-cart fixed inset-x-0 bottom-0 z-40 md:hidden" data-product-sticky-cart>
+        <div class="border-t" style="border-color: var(--shop-border); background-color: var(--shop-surface)">
+            <div class="mx-auto max-w-7xl flex items-center gap-3 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5">
+                <button type="button" class="btn-primary h-12 flex-1 rounded-[10px] text-sm font-semibold" data-sticky-add @disabled(! $product->inStock())>
+                    {{ __('Add to cart') }}
+                </button>
+                <button type="button" class="btn-secondary h-12 flex-1 rounded-[10px] text-sm font-semibold" data-sticky-buy-now @disabled(! $product->inStock())>
+                    {{ __('Buy now') }}
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="h-20 md:hidden" aria-hidden="true"></div>
+@endif
+
 @push('head')
 <style>
     .gallery-radio:checked + .gallery-radio ~ .gallery-slide,
@@ -345,6 +361,40 @@
         if (hasVariants && !cartVariantInput?.value) {
             event.preventDefault();
             variantHint?.classList.remove('hidden');
+        }
+    });
+
+    const stickyAdd = document.querySelector('[data-sticky-add]');
+    const stickyBuyNow = document.querySelector('[data-sticky-buy-now]');
+    const checkoutUrl = @json(route('checkout.show'));
+
+    const submitAddForm = (buyNow = false) => {
+        if (! addForm) {
+            return;
+        }
+
+        if (buyNow) {
+            addForm.setAttribute('data-buy-now', '1');
+        }
+
+        if (typeof addForm.requestSubmit === 'function') {
+            addForm.requestSubmit();
+        } else {
+            addForm.submit();
+        }
+    };
+
+    stickyAdd?.addEventListener('click', () => submitAddForm(false));
+    stickyBuyNow?.addEventListener('click', () => submitAddForm(true));
+
+    document.body.addEventListener('htmx:afterRequest', (event) => {
+        if (event.detail.elt !== addForm || ! event.detail.successful) {
+            return;
+        }
+
+        if (addForm.getAttribute('data-buy-now') === '1') {
+            addForm.removeAttribute('data-buy-now');
+            window.location.assign(checkoutUrl);
         }
     });
 </script>
