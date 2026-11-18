@@ -185,13 +185,23 @@
                 <input type="hidden" name="product_id" value="{{ $product->id }}">
                 <input type="hidden" name="variant_id" id="cart-variant-id" value="{{ ($product->variants->isNotEmpty() ? $product->defaultPurchasableVariant()?->id : null) ?? '' }}">
                 <input type="hidden" name="quantity" value="1">
-                <button
-                    type="submit"
-                    class="btn-primary w-full sm:w-auto px-8 py-3 rounded-[10px] font-semibold"
-                    @disabled(!$product->inStock())
-                >
-                    {{ $product->inStock() ? 'Add to cart' : 'Out of stock' }}
-                </button>
+                <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                    <button
+                        type="submit"
+                        class="btn-primary px-8 py-3 rounded-[10px] font-semibold"
+                        @disabled(!$product->inStock())
+                    >
+                        {{ $product->inStock() ? __('Add to cart') : __('Out of stock') }}
+                    </button>
+                    <button
+                        type="button"
+                        class="btn-secondary px-8 py-3 rounded-[10px] font-semibold"
+                        data-buy-now-trigger
+                        @disabled(! $product->inStock())
+                    >
+                        {{ __('Buy now') }}
+                    </button>
+                </div>
                 @if($product->hasActiveVariants())
                     <p id="variant-required-hint" class="mt-2 text-sm stock-out hidden">Please select an option before adding to cart.</p>
                 @endif
@@ -278,7 +288,7 @@
                 <button type="button" class="btn-primary h-12 flex-1 rounded-[10px] text-sm font-semibold" data-sticky-add @disabled(! $product->inStock())>
                     {{ __('Add to cart') }}
                 </button>
-                <button type="button" class="btn-secondary h-12 flex-1 rounded-[10px] text-sm font-semibold" data-sticky-buy-now @disabled(! $product->inStock())>
+                <button type="button" class="btn-secondary h-12 flex-1 rounded-[10px] text-sm font-semibold" data-buy-now-trigger @disabled(! $product->inStock())>
                     {{ __('Buy now') }}
                 </button>
             </div>
@@ -365,7 +375,7 @@
     });
 
     const stickyAdd = document.querySelector('[data-sticky-add]');
-    const stickyBuyNow = document.querySelector('[data-sticky-buy-now]');
+    const buyNowTriggers = [...document.querySelectorAll('[data-buy-now-trigger]')];
     const checkoutUrl = @json(route('checkout.show'));
 
     const submitAddForm = (buyNow = false) => {
@@ -385,7 +395,10 @@
     };
 
     stickyAdd?.addEventListener('click', () => submitAddForm(false));
-    stickyBuyNow?.addEventListener('click', () => submitAddForm(true));
+
+    buyNowTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => submitAddForm(true));
+    });
 
     document.body.addEventListener('htmx:afterRequest', (event) => {
         if (event.detail.elt !== addForm || ! event.detail.successful) {
