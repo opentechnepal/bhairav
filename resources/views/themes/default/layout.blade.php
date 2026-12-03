@@ -30,8 +30,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-nowrap items-center justify-center gap-x-4 sm:gap-x-6 whitespace-nowrap"
              style="font-family: var(--shop-font-display)">
             <span>Banepa · Kavre</span>
+            <img src="{{ asset('images/playful/paw.svg') }}" alt="" aria-hidden="true" class="hidden h-2.5 w-2.5 opacity-40 sm:block">
             <span class="hidden sm:inline">Sun–Fri 10:00–18:00 NPT</span>
+            <img src="{{ asset('images/playful/paw.svg') }}" alt="" aria-hidden="true" class="hidden h-2.5 w-2.5 opacity-40 md:block">
             <span class="hidden md:inline">Kathmandu Valley delivery</span>
+            <img src="{{ asset('images/playful/paw.svg') }}" alt="" aria-hidden="true" class="hidden h-2.5 w-2.5 opacity-40 min-[380px]:block">
             <span class="hidden min-[380px]:inline">Cash on delivery</span>
         </div>
     </div>

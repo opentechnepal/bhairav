@@ -2443,6 +2443,27 @@ html.dark .hero-eyebrow {
     border-radius: 999px;
 }
 
+/* Nav links become rounded chips. */
+.nav-link {
+    border-radius: 999px;
+}
+
+/* Checkout separator becomes a paw trail step. */
+.checkout-step-sep {
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: var(--shop-border);
+    opacity: 0.9;
+    -webkit-mask-image: url('/images/playful/paw.svg');
+    mask-image: url('/images/playful/paw.svg');
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
 /* Friendly motion: card lift, image zoom, badge wiggle. */
 .product-card {
     transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out);
