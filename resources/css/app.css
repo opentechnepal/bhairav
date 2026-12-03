@@ -1500,6 +1500,28 @@
         border: 1px solid var(--shop-border-subtle);
     }
 
+    .store-footer {
+        background-color: var(--shop-surface-muted);
+        border-top: 1px solid var(--shop-border);
+        color: var(--shop-text-muted);
+    }
+
+    .store-footer-title {
+        color: var(--shop-text);
+    }
+
+    .store-footer a {
+        transition: color 0.15s ease;
+    }
+
+    .store-footer a:hover {
+        color: var(--shop-primary);
+    }
+
+    .store-footer-bottom {
+        border-top: 1px solid var(--shop-border-subtle);
+    }
+
     .cart-remove-btn {
         @apply text-xs transition;
         color: var(--shop-primary);
