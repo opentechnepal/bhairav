@@ -74,3 +74,18 @@ Verified: arrow nav, dot nav, keyboard, swipe (mobile), countdown fill runs (pau
 | Space use | Circles fill the row edge to edge instead of 2 large circles + a half-cut one |
 
 Verified: snap-to-grid on swipe (scrollLeft lands on 114px steps), zero overflow at 320/390, dark theme, desktop unchanged, 280/280 tests.
+
+## Delight pass — homepage animation signature
+
+| Idea | Detail |
+|---|---|
+| Paw-trail dividers | New `<x-shop.paw-divider>` between the four main sections: 5 staggered paw pops (alternating accent colors, walking offset) triggered by the existing reveal observer |
+| Category circles | Pop in with a spring scale + rotate, staggered per circle (backwards fill so hover tilt still works after) |
+| Hero floats | Mango paw + teal bone drift slowly behind the hero copy (`z-index: -1` inside the content stacking context); desktop only; pauses with idle/scroll loops |
+| Sticker slap | SALE badge slaps in (scale + rotate settle) as its product card reveals |
+| Assurance cards | New tinted icon chips (truck/card/shield/return in the fun palette), per-card staggered reveal, icon hop + card lift on hover |
+| Placeholder zoom | Placeholder tint now zooms with the photo on card hover |
+
+All CSS-only (no JS added), reduced-motion shows everything static, hero floats join the pause-on-scroll/idle list.
+
+Verified: no JS errors, overflow 0 at 320/390/1440, Lighthouse home **99/100/100/100**, 280/280 tests.

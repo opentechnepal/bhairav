@@ -47,6 +47,7 @@
 <x-shop.deals-ticker :shop="$shop" />
 
 @if(isset($navCategories) && $navCategories->isNotEmpty())
+<x-shop.paw-divider />
 <section id="categories" class="mb-12" data-reveal>
     <div class="flex items-center justify-between mb-6">
         <h2 class="section-title">Shop by pet</h2>
@@ -92,6 +93,7 @@
 @endif
 
 @if($featured->isNotEmpty())
+<x-shop.paw-divider />
 <section class="mb-12" data-reveal>
     <div class="flex items-center justify-between mb-6">
         <h2 class="section-title">Featured picks</h2>
@@ -111,6 +113,7 @@
 @endphp
 <x-shop.sale-spotlight :shop="$shop" :max-discount="$maxSaleDiscount" />
 
+<x-shop.paw-divider />
 <section class="mb-12" data-reveal>
     <div class="mb-6">
         <h2 class="section-title">Special offers</h2>
@@ -123,6 +126,7 @@
 </section>
 @endif
 
+<x-shop.paw-divider />
 <section data-reveal>
     <div class="flex items-center justify-between mb-6">
         <h2 class="section-title">New arrivals</h2>

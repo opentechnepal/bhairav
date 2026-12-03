@@ -21,6 +21,8 @@
 
 <div class="hero-slide__grid grid gap-0 md:grid-cols-[1.05fr_1fr]">
     <div class="relative z-10 flex flex-col justify-center p-8 md:p-12 lg:p-16" data-hero-content>
+        <span class="hero-float fun-pet fun-pet-paw hero-float--a" aria-hidden="true"></span>
+        <span class="hero-float fun-pet fun-pet-bone hero-float--b" aria-hidden="true"></span>
         <div class="flex items-center justify-between gap-4">
             @if($eyebrow)
                 <p class="hero-eyebrow text-[11px] font-semibold uppercase tracking-[0.12em] text-shop-primary">{{ $eyebrow }}</p>
