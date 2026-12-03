@@ -46,7 +46,7 @@
 @section('title', $product->name.' - '.$shop->name)
 
 @section('content')
-<nav class="text-sm store-text-muted mb-6">
+<nav class="product-crumbs text-sm store-text-muted mb-6">
     <a href="{{ route('home') }}" class="hover:text-shop-primary">Home</a>
     <span class="mx-2">/</span>
     <a href="{{ route('products.index') }}" class="hover:text-shop-primary">Shop</a>
@@ -64,7 +64,7 @@
                 <input type="radio" name="gallery" id="gallery-{{ $index }}" class="gallery-radio hidden" @checked($index === 0)>
             @endforeach
 
-            <div class="relative aspect-square rounded-xl overflow-hidden mb-3 card" data-fly-source>
+            <div class="relative aspect-square overflow-hidden mb-3 product-gallery-main" data-fly-source>
                 @foreach($images as $index => $image)
                     <label for="gallery-{{ $index }}" class="gallery-slide absolute inset-0 cursor-zoom-in @if($index > 0) opacity-0 @endif">
                         <img
@@ -114,6 +114,7 @@
         @endif
 
         <div class="mt-6" id="variant-info">
+            <div class="product-price-panel">
             <div class="product-card-price product-detail-price">
                 @if($detailSavings > 0)
                     <span class="product-card-price-sale">@npr($product->price)</span>
@@ -129,12 +130,17 @@
                 <span class="product-card-stock-dot" aria-hidden="true"></span>
                 {{ $product->inStock() ? __('In stock') : __('Out of stock') }}
             </p>
-            <p class="mt-2 flex items-center gap-2 text-xs store-text-muted">
-                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
-                </svg>
-                Delivered from Banepa: 1–2 days in Kathmandu Valley, 2–5 days across Nepal. Cash on delivery available.
-            </p>
+            <div class="mt-3 flex flex-wrap gap-2 text-xs">
+                <span class="info-chip">
+                    <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+                    </svg>
+                    1–2 days in Kathmandu Valley
+                </span>
+                <span class="info-chip">2–5 days across Nepal</span>
+                <span class="info-chip">Cash on delivery available</span>
+            </div>
+            </div>
         </div>
 
         @if($product->variants->isNotEmpty())
@@ -193,7 +199,17 @@
                 @csrf
                 <input type="hidden" name="product_id" value="{{ $product->id }}">
                 <input type="hidden" name="variant_id" id="cart-variant-id" value="{{ ($product->variants->isNotEmpty() ? $product->defaultPurchasableVariant()?->id : null) ?? '' }}">
-                <input type="hidden" name="quantity" value="1">
+                <div class="flex items-center gap-3">
+                    <div class="qty-inline" data-detail-qty>
+                        <button type="button" data-qty-minus aria-label="Decrease quantity">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
+                        </button>
+                        <input id="detail-qty-input" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantity">
+                        <button type="button" data-qty-plus aria-label="Increase quantity">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                        </button>
+                    </div>
+                </div>
                 <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                     <button
                         type="submit"
@@ -407,6 +423,21 @@
 
     buyNowTriggers.forEach((trigger) => {
         trigger.addEventListener('click', () => submitAddForm(true));
+    });
+
+    const detailQty = document.querySelector('[data-detail-qty]');
+    const detailQtyInput = document.getElementById('detail-qty-input');
+
+    detailQty?.querySelector('[data-qty-minus]')?.addEventListener('click', () => {
+        if (detailQtyInput) {
+            detailQtyInput.value = String(Math.max(1, (Number.parseInt(detailQtyInput.value, 10) || 1) - 1));
+        }
+    });
+
+    detailQty?.querySelector('[data-qty-plus]')?.addEventListener('click', () => {
+        if (detailQtyInput) {
+            detailQtyInput.value = String(Math.min(99, (Number.parseInt(detailQtyInput.value, 10) || 1) + 1));
+        }
     });
 
     document.body.addEventListener('htmx:afterRequest', (event) => {

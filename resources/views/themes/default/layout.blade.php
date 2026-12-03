@@ -58,6 +58,8 @@
 
     @include('components.shop.footer')
 
+    <x-shop.mobile-tabbar />
+
     <div id="cart-sidebar"></div>
     <div id="toast-area" aria-live="polite" aria-atomic="true"></div>
 

@@ -295,4 +295,50 @@ export const initCartEffects = () => {
     if (initialBadge) {
         lastCartCount = parseCartCount(initialBadge);
     }
+
+    // Keep the mobile tab-bar badge in step with the header badge (single OOB source of truth).
+    const tabBadge = document.getElementById('cart-badge-tab');
+    const headerBadgeEl = document.getElementById('cart-badge');
+
+    if (tabBadge && headerBadgeEl) {
+        const syncTabBadge = () => {
+            tabBadge.innerHTML = headerBadgeEl.innerHTML;
+        };
+
+        syncTabBadge();
+        new MutationObserver(syncTabBadge).observe(headerBadgeEl, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+        });
+    }
+
+    // Hover quick-add on product cards submits the card's own inline add form.
+    document.body.addEventListener('click', (event) => {
+        const trigger = event.target instanceof Element ? event.target.closest('[data-quick-add]') : null;
+
+        if (! trigger) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const form = trigger.closest('.product-card')?.querySelector('form[data-cart-inline]');
+
+        if (! form) {
+            return;
+        }
+
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        if (submitButton?.disabled) {
+            return;
+        }
+
+        if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit(submitButton ?? undefined);
+        } else {
+            form.submit();
+        }
+    });
 };

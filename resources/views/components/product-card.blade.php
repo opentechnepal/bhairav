@@ -28,20 +28,22 @@
     @class(['product-card group'])
     @if($revealStagger !== null) data-reveal data-reveal-stagger="{{ $revealStagger }}" @endif
 >
-    <a href="{{ route('products.show', $product->slug) }}" class="product-card-media" data-fly-source aria-label="{{ $product->name }}">
-        @if($hasImage)
-            <img
-                src="{{ $imageUrl }}"
-                alt="{{ $primaryImage?->alt_text ?? $product->name }}"
-                class="product-card-image"
-                loading="lazy"
-            >
-        @else
-            {{-- Playful placeholder: pastel tint + pet silhouette until real photos arrive. --}}
-            <span class="product-card-placeholder fun-tint-{{ $placeholderTint }}" aria-hidden="true">
-                <span class="fun-pet fun-pet-{{ $petSilhouette }}"></span>
-            </span>
-        @endif
+    <div class="product-card-media">
+        <a href="{{ route('products.show', $product->slug) }}" class="product-card-media-link" data-fly-source aria-label="{{ $product->name }}">
+            @if($hasImage)
+                <img
+                    src="{{ $imageUrl }}"
+                    alt="{{ $primaryImage?->alt_text ?? $product->name }}"
+                    class="product-card-image"
+                    loading="lazy"
+                >
+            @else
+                {{-- Playful placeholder: pastel tint + pet silhouette until real photos arrive. --}}
+                <span class="product-card-placeholder fun-tint-{{ $placeholderTint }}" aria-hidden="true">
+                    <span class="fun-pet fun-pet-{{ $petSilhouette }}"></span>
+                </span>
+            @endif
+        </a>
 
         @if($savings > 0)
             <span class="badge-sale" aria-label="{{ __('On sale') }}">{{ __('Sale') }}</span>
@@ -49,8 +51,14 @@
 
         @if(! $product->inStock())
             <span class="product-card-oos">{{ __('Sold out') }}</span>
+        @elseif($shop->checkoutEnabled())
+            <button type="button" class="product-card-quick" data-quick-add aria-label="{{ __('Quick add :product', ['product' => $product->name]) }}">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+            </button>
         @endif
-    </a>
+    </div>
 
     <div class="product-card-body">
         @if($product->category)

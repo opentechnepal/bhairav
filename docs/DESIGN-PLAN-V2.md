@@ -38,3 +38,16 @@ token table). Commit stream: `feature/motion-signature`.
 - No behaviour/API/HTMX changes; partial ids preserved.
 - No new JS/animation libraries; motion stays behind `prefers-reduced-motion`.
 - Every pass: both themes, zero overflow, tests green before commit.
+
+## v3 pass — card, product page & navigation (follow-up)
+
+| Item | What changed |
+|---|---|
+| Product card | Flat card (no border), square framed image, paw-dot category eyebrow, Nunito name, hover **quick-add** circle (desktop only) that submits the card's own inline form |
+| Product page | Chip breadcrumbs, framed gallery (tinted mat + rounded photo), **price panel** (tinted rounded box: price, save, stock, delivery chips), inline quantity stepper, same panel in the variant swap partial |
+| Desktop nav | Category row is now a floating pill bar with pet-silhouette icons per category |
+| Mobile nav | New fixed bottom tab bar (Home / Shop / Cart / Account, <1024px); hidden on product pages where the sticky buy bar owns the bottom edge; badge mirrors the header badge via MutationObserver (single OOB source of truth) |
+| Mascot | Raised above the tab bar on mobile |
+
+Verified: quick-add updates badge; qty stepper (3) adds 3 to the badge; tab badge syncs;
+tab bar hidden/visible as designed; zero overflow at 320/390/1440; both themes.

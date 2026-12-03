@@ -1,5 +1,13 @@
 {{-- Primary store navigation: pet categories with subcategory dropdowns, offers, support links. --}}
 @php
+    $petIcon = fn ($category): string => match (true) {
+        str_contains(strtolower($category->name), 'dog') => 'dog',
+        str_contains(strtolower($category->name), 'cat') => 'cat',
+        str_contains(strtolower($category->name), 'bird'), str_contains(strtolower($category->name), 'small') => 'bird',
+        str_contains(strtolower($category->name), 'fish'), str_contains(strtolower($category->name), 'aquarium') => 'fish',
+        default => 'paw',
+    };
+
     $carePages = \Illuminate\Support\Facades\Schema::hasTable('shop_pages')
         ? \App\Models\ShopPage::query()
             ->where('shop_id', $shop->id)
@@ -32,6 +40,7 @@
                        class="nav-link {{ $categoryActive($category) ? 'is-active' : '' }}"
                        @if($categoryActive($category)) aria-current="page" @endif
                        @if($category->children->isNotEmpty()) aria-haspopup="true" @endif>
+                        <span class="nav-pet fun-pet fun-pet-{{ $petIcon($category) }}" aria-hidden="true"></span>
                         {{ $category->name }}
                         @if($category->children->isNotEmpty())
                             <svg class="nav-chevron h-3 w-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
@@ -108,7 +117,10 @@
                     @foreach($navCategories as $category)
                         <details class="rounded-lg border store-border-subtle {{ $categoryActive($category) ? 'is-active-category' : '' }}">
                             <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm font-medium store-text [&::-webkit-details-marker]:hidden">
-                                {{ $category->name }}
+                                <span class="flex items-center gap-2">
+                                    <span class="nav-pet fun-pet fun-pet-{{ $petIcon($category) }}" aria-hidden="true"></span>
+                                    {{ $category->name }}
+                                </span>
                                 <svg class="h-3.5 w-3.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
                                 </svg>
