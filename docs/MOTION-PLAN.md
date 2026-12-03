@@ -42,3 +42,11 @@ written for a different stack (Tailwind 4, Alpine CSP build, Filament 5, `verify
   trust ticker carries delivery/payment facts, and a second moving band is redundant.
 - Second hero dog: the scroll mascot is already the signature; a reserved hero strip
   would add height/CLS and duplicate the character.
+
+## v2 additions (Playful Companion)
+
+- Product cards: lift on hover, image zoom + slight rotation, SALE sticker wiggle.
+- Category circles: lift + tilt on hover.
+- Buttons: clay edge with press squish.
+- All implemented in CSS with the existing `--ease-spring` / `--dur-*` tokens and
+  covered by the global `prefers-reduced-motion` guard. No new JS, no new libraries.

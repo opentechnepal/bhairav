@@ -60,7 +60,16 @@
                         @if($category->imageUrl())
                             <img src="{{ $category->imageUrl() }}" alt="" class="category-circle-image" loading="lazy">
                         @else
-                            <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="category-circle-crest">
+                            @php
+                                $circlePet = match (true) {
+                                    str_contains(strtolower($category->name), 'dog') => 'dog',
+                                    str_contains(strtolower($category->name), 'cat') => 'cat',
+                                    str_contains(strtolower($category->name), 'bird'), str_contains(strtolower($category->name), 'small') => 'bird',
+                                    str_contains(strtolower($category->name), 'fish'), str_contains(strtolower($category->name), 'aquarium') => 'fish',
+                                    default => 'paw',
+                                };
+                            @endphp
+                            <span class="fun-pet fun-pet-{{ $circlePet }}" aria-hidden="true"></span>
                         @endif
                     </div>
                     <p class="category-circle-title">{{ $category->name }}</p>

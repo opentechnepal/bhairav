@@ -91,9 +91,18 @@
                 </div>
             @endif
         @else
-            <div class="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl border"
-                 style="border-color: var(--shop-border); background: var(--shop-surface-muted)">
-                <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="w-2/5 opacity-[0.08]">
+            @php
+                $galleryPet = match (true) {
+                    str_contains(strtolower($product->category?->name ?? ''), 'dog') => 'dog',
+                    str_contains(strtolower($product->category?->name ?? ''), 'cat') => 'cat',
+                    str_contains(strtolower($product->category?->name ?? ''), 'bird') => 'bird',
+                    str_contains(strtolower($product->category?->name ?? ''), 'fish'), str_contains(strtolower($product->category?->name ?? ''), 'aquarium') => 'fish',
+                    default => 'paw',
+                };
+            @endphp
+            <div class="relative flex aspect-square items-center justify-center overflow-hidden border fun-tint-{{ ($product->id % 4) + 1 }}"
+                 style="border-color: var(--shop-border); border-radius: var(--r-card);">
+                <span class="fun-pet fun-pet-{{ $galleryPet }}" style="width: 45%; height: 45%;" aria-hidden="true"></span>
             </div>
         @endif
     </div>

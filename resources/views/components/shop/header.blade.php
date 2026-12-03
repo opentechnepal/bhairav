@@ -5,7 +5,7 @@
                 @php($brandWords = preg_split('/\s+/', trim((string) $shop->name), 2) ?: [$shop->name])
                 <img
                     src="{{ $shop->logoUrl() ?? asset('images/bhairav-mark.svg') }}"
-                    alt="{{ $shop->name }}"
+                    alt="" aria-hidden="true"
                     class="h-9 w-9 sm:h-11 sm:w-11 object-contain"
                     width="44"
                     height="44"

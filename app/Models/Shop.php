@@ -262,7 +262,8 @@ class Shop extends Model
         return match ($this->font_family) {
             'inter' => 'Inter, ui-sans-serif, system-ui, sans-serif',
             'noto' => '"Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif',
-            default => 'Figtree, ui-sans-serif, system-ui, sans-serif',
+            'figtree' => 'Figtree, ui-sans-serif, system-ui, sans-serif',
+            default => 'Nunito, ui-sans-serif, system-ui, sans-serif',
         };
     }
 

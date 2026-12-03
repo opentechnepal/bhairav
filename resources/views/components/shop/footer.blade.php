@@ -19,7 +19,7 @@
                     <p class="mt-2 text-sm">{{ $shop->tagline }}</p>
                 @endif
                 @if($shop->footer_text)
-                    <p class="mt-3 text-sm opacity-80">{{ $shop->footer_text }}</p>
+                    <p class="mt-3 text-sm">{{ $shop->footer_text }}</p>
                 @endif
                 <div class="mt-4">
                     <x-shop.social-links :shop="$shop" />
@@ -56,7 +56,7 @@
                         <li><a href="{{ $shop->whatsappInquiryUrl() }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
                     @endif
                     {{-- TODO(client): confirm the real Banepa address, phone number, opening hours and social links. --}}
-                    <li class="opacity-70">Sun–Fri, 10:00–18:00 NPT</li>
+                    <li>Sun–Fri, 10:00–18:00 NPT</li>
                 </ul>
             </div>
         </div>

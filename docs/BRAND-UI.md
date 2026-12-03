@@ -192,3 +192,47 @@ Rules:
 - Apply the same baseline workflow in upstream `nepal-shop` when that repo is
   next touched, so both baselines stay comparable.
 
+
+---
+
+## Design language v2 — "Playful Companion" (supersedes v1 palette/type rules)
+
+The client asked for a friendlier, pet-store feel. v2 keeps the crest and crimson
+but replaces the serious editorial wrapper. Where v1 and v2 disagree, **v2 wins**.
+
+| Layer | v1 | v2 |
+|---|---|---|
+| Display type | Oswald (condensed) | **Fredoka** (rounded, 400–700) |
+| Body type | Figtree | **Nunito** (400–800) |
+| Page background | `#FBF8F5` ivory | `#FFF8F0` warm cream |
+| Dark background | `#161213` | `#1B1618` |
+| Primary | `#C8102E` | `#D91E36` (seeder + live shop row) |
+| Accent (text-safe) | `#B8862F` brass | `#B26A00` amber |
+| Accent fills (new) | — | `--fun-mango`, `--fun-teal`, `--fun-sky`, `--fun-pink` |
+| Cards | 12px radius | 26px (`--r-card`) |
+| Buttons | 10px radius | **pill**, clay edge (`0 3px 0`), press squish |
+| Badges | square-ish | **sticker pills**, rotated −6° |
+| Ticker | text strip | sticker pills |
+| Categories | plain circles | coloured rings, tinted fills, bouncy hover |
+| Footer | flat, gradient removed | rounded top, paw bullets |
+| Gradients | banned | **soft radial blobs allowed** (hero only), still no neon/glow/glass |
+
+### Sample imagery (no client photos yet)
+
+`public/images/playful/` holds hand-built SVGs: `paw`, `dog`, `cat`, `bird`, `fish`,
+`bone`. They are used as **CSS masks** (`.fun-pet-*`), so one file works in both
+themes — the mask is tinted by `--fun-ink` in light and `--shop-text` in dark.
+
+Placeholders are no longer an 8% crest watermark:
+- Product cards / gallery: pastel tint (`fun-tint-1..4`, picked by `product.id % 4`)
+  plus a category silhouette (dog/cat/bird/fish, paw fallback).
+- Category circles: same silhouettes inside the coloured rings.
+
+Real photos drop in unchanged — the placeholder only renders when no image exists.
+
+### Rules that still hold
+
+- Accents are **fills behind dark text**, never body copy (contrast).
+- Light is default; dark is adapted, not inverted blindly (hero eyebrow has its own dark colours).
+- No checkout/API/HTMX behaviour changes; partial ids untouched.
+- Reduced motion: wiggle, lift, squish and blob motion all disabled.

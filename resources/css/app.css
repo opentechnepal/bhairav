@@ -7,21 +7,28 @@
 
 @layer base {
     :root {
-        /* Bhairav Pet Products — warm ivory surfaces, crimson actions, charcoal type. */
-        --shop-bg: #fbf8f5;
+        /* Playful Companion v2 — warm cream, crimson actions, friendly accents. */
+        --shop-bg: #fff8f0;
         --shop-surface: #ffffff;
-        --shop-surface-muted: #f6f1ec;
+        --shop-surface-muted: #fbf1e6;
         --shop-surface-elevated: #ffffff;
-        --shop-border: #e7dfd7;
-        --shop-border-subtle: #f1eae3;
-        --shop-text: #1b1614;
-        --shop-text-muted: #6f625b;
-        --shop-text-secondary: #443832;
-        --shop-input-bg: #fbf7f3;
+        --shop-border: #efdfce;
+        --shop-border-subtle: #f7ece0;
+        --shop-text: #221a18;
+        --shop-text-muted: #6b5a52;
+        --shop-text-secondary: #44332b;
+        --shop-input-bg: #fff8f0;
         --shop-mix-base: #ffffff;
-        --shop-header-bg: rgba(251, 248, 245, 0.92);
-        --shop-hover: #f5eee8;
-        --shop-font-display: 'Oswald', 'Archivo Narrow', ui-sans-serif, system-ui, sans-serif;
+        --shop-header-bg: rgba(255, 248, 240, 0.92);
+        --shop-hover: #fdf0e2;
+        --shop-font-display: 'Fredoka', 'Nunito', ui-sans-serif, system-ui, sans-serif;
+        /* Playful accent fills — backgrounds only, never body text. */
+        --fun-mango: #ffb020;
+        --fun-teal: #17a398;
+        --fun-sky: #5bc0eb;
+        --fun-pink: #ff8fab;
+        --fun-ink: #4a3226;
+        --r-card: 26px;
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
         --dur-fast: 150ms;
@@ -31,19 +38,24 @@
     }
 
     html.dark {
-        --shop-bg: #161213;
-        --shop-surface: #1e191b;
-        --shop-surface-muted: #1a1517;
-        --shop-surface-elevated: #262022;
-        --shop-border: #352b2e;
-        --shop-border-subtle: #271f22;
-        --shop-text: #f5eee9;
-        --shop-text-muted: #a2948d;
-        --shop-text-secondary: #d6c9c2;
-        --shop-input-bg: #211a1d;
-        --shop-mix-base: #1e191b;
-        --shop-header-bg: rgba(22, 18, 19, 0.92);
-        --shop-hover: #262022;
+        --shop-bg: #1b1618;
+        --shop-surface: #241d1f;
+        --shop-surface-muted: #1f191b;
+        --shop-surface-elevated: #2b2225;
+        --shop-border: #3a2e31;
+        --shop-border-subtle: #2c2326;
+        --shop-text: #fff6ef;
+        --shop-text-muted: #b9a79e;
+        --shop-text-secondary: #e4d6cc;
+        --shop-input-bg: #241c1e;
+        --shop-mix-base: #241d1f;
+        --shop-header-bg: rgba(27, 22, 24, 0.92);
+        --shop-hover: #2b2225;
+        --fun-mango: #ffc24d;
+        --fun-teal: #3ed0c2;
+        --fun-sky: #7fd3f5;
+        --fun-pink: #ffa9c0;
+        --fun-ink: #1b1618;
         color-scheme: dark;
     }
 
@@ -2164,5 +2176,316 @@ html.dark .toast-item {
     .toast-item,
     .toast-progress {
         animation: none !important;
+    }
+}
+
+
+/* ==========================================================================
+   Playful Companion v2 — global shape, motif & motion layer.
+   Unlayered on purpose: wins over @layer utilities (rounded-[10px] etc.)
+   without editing every blade. Brand tokens above stay the single source.
+   ========================================================================== */
+
+/* Pill buttons with a soft clay edge + press squish. */
+.btn-primary,
+.btn-secondary {
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+}
+
+.btn-primary {
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--shop-primary) 60%, #3a1206);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--shop-primary) 60%, #3a1206);
+}
+
+.btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--shop-primary) 60%, #3a1206);
+}
+
+.btn-secondary {
+    box-shadow: 0 3px 0 var(--shop-border);
+}
+
+.btn-secondary:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--shop-border);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+    box-shadow: none;
+    transform: none;
+}
+
+/* Rounder surfaces everywhere (cards, drawers, panels, auth, checkout). */
+.card {
+    border-radius: var(--r-card);
+    box-shadow: 0 2px 0 rgba(74, 50, 38, 0.04);
+}
+
+.product-card {
+    border-radius: var(--r-card);
+}
+
+.cart-drawer {
+    border-radius: 26px 0 0 26px;
+}
+
+.search-field-input {
+    border-radius: 999px;
+}
+
+.search-field-btn {
+    border-radius: 999px;
+}
+
+.filter-input,
+.cart-qty-control {
+    border-radius: 999px;
+}
+
+.cart-qty-btn:first-child {
+    border-radius: 999px 0 0 999px;
+}
+
+.cart-qty-btn:last-child {
+    border-radius: 0 999px 999px 0;
+}
+
+/* Sticker badges — rotated, chunky, playful. */
+.badge-sale {
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    background: var(--shop-primary);
+    color: #fff;
+    transform: rotate(-6deg);
+    box-shadow: 0 2px 0 rgba(74, 50, 38, 0.25);
+}
+
+.product-card-media .badge-sale {
+    left: 0.85rem;
+    top: 0.85rem;
+}
+
+.ticker-badge {
+    border-radius: 999px;
+}
+
+/* Ticker items become sticker pills. */
+.deals-ticker {
+    border-color: var(--shop-border-subtle);
+    background-color: var(--shop-surface-muted);
+}
+
+.deals-ticker-item {
+    border-radius: 999px;
+    border: 1px solid var(--shop-border);
+    background-color: var(--shop-surface);
+    padding: 6px 14px;
+}
+
+/* Category circles — coloured rings, bouncy hover. */
+.category-circle {
+    border-width: 3px;
+    border-style: solid;
+    box-shadow: 0 4px 0 rgba(74, 50, 38, 0.06);
+}
+
+.category-carousel-item:nth-child(6n + 1) .category-circle {
+    border-color: var(--fun-teal);
+    background-color: color-mix(in srgb, var(--fun-teal) 14%, var(--shop-surface));
+}
+
+.category-carousel-item:nth-child(6n + 2) .category-circle {
+    border-color: var(--fun-mango);
+    background-color: color-mix(in srgb, var(--fun-mango) 18%, var(--shop-surface));
+}
+
+.category-carousel-item:nth-child(6n + 3) .category-circle {
+    border-color: var(--fun-sky);
+    background-color: color-mix(in srgb, var(--fun-sky) 16%, var(--shop-surface));
+}
+
+.category-carousel-item:nth-child(6n + 4) .category-circle {
+    border-color: var(--fun-pink);
+    background-color: color-mix(in srgb, var(--fun-pink) 16%, var(--shop-surface));
+}
+
+.category-carousel-item:nth-child(6n + 5) .category-circle {
+    border-color: var(--shop-primary);
+    background-color: color-mix(in srgb, var(--shop-primary) 10%, var(--shop-surface));
+}
+
+.category-carousel-item:nth-child(6n + 6) .category-circle {
+    border-color: var(--fun-teal);
+    background-color: color-mix(in srgb, var(--fun-teal) 14%, var(--shop-surface));
+}
+
+.group:hover .category-circle {
+    border-color: var(--shop-primary);
+    transform: translateY(-4px) rotate(-3deg);
+}
+
+/* Pet silhouettes — tintable via CSS mask so both themes stay readable. */
+.fun-pet {
+    display: block;
+    width: 58%;
+    height: 58%;
+    background-color: var(--fun-ink);
+    opacity: 0.72;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+html.dark .fun-pet {
+    background-color: var(--shop-text);
+    opacity: 0.85;
+}
+
+.fun-pet-dog { -webkit-mask-image: url('/images/playful/dog.svg'); mask-image: url('/images/playful/dog.svg'); }
+.fun-pet-cat { -webkit-mask-image: url('/images/playful/cat.svg'); mask-image: url('/images/playful/cat.svg'); }
+.fun-pet-bird { -webkit-mask-image: url('/images/playful/bird.svg'); mask-image: url('/images/playful/bird.svg'); }
+.fun-pet-fish { -webkit-mask-image: url('/images/playful/fish.svg'); mask-image: url('/images/playful/fish.svg'); }
+.fun-pet-paw { -webkit-mask-image: url('/images/playful/paw.svg'); mask-image: url('/images/playful/paw.svg'); }
+.fun-pet-bone { -webkit-mask-image: url('/images/playful/bone.svg'); mask-image: url('/images/playful/bone.svg'); }
+
+/* Placeholder tints (rotate by product id for a varied catalog). */
+.fun-tint-1 { background-color: color-mix(in srgb, var(--fun-teal) 16%, var(--shop-surface-muted)) !important; }
+.fun-tint-2 { background-color: color-mix(in srgb, var(--fun-mango) 22%, var(--shop-surface-muted)) !important; }
+.fun-tint-3 { background-color: color-mix(in srgb, var(--fun-sky) 18%, var(--shop-surface-muted)) !important; }
+.fun-tint-4 { background-color: color-mix(in srgb, var(--fun-pink) 18%, var(--shop-surface-muted)) !important; }
+
+.category-circle .fun-pet {
+    width: 52%;
+    height: 52%;
+    opacity: 0.8;
+}
+
+/* Hero — soft blobs behind the copy, sticker eyebrow. */
+.hero-slide__grid {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-slide__grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(closest-side, color-mix(in srgb, var(--fun-mango) 30%, transparent), transparent 70%) -8% -30% / 60% 90% no-repeat,
+        radial-gradient(closest-side, color-mix(in srgb, var(--fun-teal) 20%, transparent), transparent 70%) 32% 110% / 55% 80% no-repeat;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px dashed color-mix(in srgb, var(--shop-primary) 45%, transparent);
+    background-color: color-mix(in srgb, var(--shop-primary) 8%, var(--shop-surface));
+    padding: 5px 12px;
+    letter-spacing: 0.08em;
+}
+
+/* Footer — rounded top, paw bullets. */
+.store-footer {
+    border-radius: 28px 28px 0 0;
+    border-top: 0;
+}
+
+.store-footer ul li {
+    position: relative;
+    padding-left: 20px;
+}
+
+.store-footer ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.32em;
+    width: 12px;
+    height: 12px;
+    background-color: var(--shop-primary);
+    opacity: 0.55;
+    -webkit-mask-image: url('/images/playful/paw.svg');
+    mask-image: url('/images/playful/paw.svg');
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+/* Dark-mode eyebrow stays readable on its tinted chip. */
+html.dark .hero-eyebrow {
+    color: #ffb3bd;
+    border-color: rgba(255, 179, 189, 0.4);
+    background-color: rgba(217, 30, 54, 0.14);
+}
+
+/* Variant pickers join the pill family. */
+.variant-attr-btn,
+.variant-option-btn {
+    border-radius: 999px;
+}
+
+/* Friendly motion: card lift, image zoom, badge wiggle. */
+.product-card {
+    transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(74, 50, 38, 0.12);
+}
+
+html.dark .product-card:hover {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+.product-card-image {
+    transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.product-card:hover .product-card-image {
+    transform: scale(1.05) rotate(-1deg);
+}
+
+.product-card:hover .badge-sale {
+    animation: fun-wiggle 0.5s var(--ease-spring);
+}
+
+@keyframes fun-wiggle {
+    0%, 100% { transform: rotate(-6deg); }
+    30% { transform: rotate(3deg); }
+    60% { transform: rotate(-10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-card,
+    .product-card:hover,
+    .product-card-image,
+    .product-card:hover .product-card-image,
+    .group:hover .category-circle,
+    .btn-primary:hover,
+    .btn-primary:active,
+    .btn-secondary:active {
+        transform: none;
+        animation: none;
+        transition: none;
     }
 }

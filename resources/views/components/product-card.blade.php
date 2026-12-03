@@ -9,6 +9,15 @@
     $hasImage = $primaryImage !== null
         && ! (str_starts_with($primaryImage->path, 'products/') && str_ends_with($primaryImage->path, '.svg'));
     $imageUrl = $hasImage ? \App\Support\MediaUrl::fromPublicDisk($primaryImage->path) : null;
+    $categoryName = strtolower($product->category?->name ?? '');
+    $petSilhouette = match (true) {
+        str_contains($categoryName, 'dog') => 'dog',
+        str_contains($categoryName, 'cat') => 'cat',
+        str_contains($categoryName, 'bird'), str_contains($categoryName, 'small') => 'bird',
+        str_contains($categoryName, 'fish'), str_contains($categoryName, 'aquarium') => 'fish',
+        default => 'paw',
+    };
+    $placeholderTint = ($product->id % 4) + 1;
     $lowStock = $product->track_stock
         && ! $product->hasActiveVariants()
         && $product->inStock()
@@ -28,9 +37,9 @@
                 loading="lazy"
             >
         @else
-            {{-- Designed empty state: no grey boxes, crest watermark at 8% instead. --}}
-            <span class="product-card-placeholder" aria-hidden="true">
-                <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" class="product-card-placeholder-crest">
+            {{-- Playful placeholder: pastel tint + pet silhouette until real photos arrive. --}}
+            <span class="product-card-placeholder fun-tint-{{ $placeholderTint }}" aria-hidden="true">
+                <span class="fun-pet fun-pet-{{ $petSilhouette }}"></span>
             </span>
         @endif
 

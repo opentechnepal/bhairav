@@ -22,9 +22,9 @@ class DatabaseSeeder extends Seeder
                 'tagline' => 'Pet supplies, vet care, and boarding — Banepa, Kavre, Nepal',
                 'meta_description' => 'Dog and cat food, toys and grooming supplies in Banepa, Kavre — plus vet care, boarding and training.',
                 // Official palette sampled from the brand crest: crimson, charcoal, brass.
-                'primary_color' => '#C8102E',
+                'primary_color' => '#D91E36',
                 'secondary_color' => '#1D1D1D',
-                'accent_color' => '#B8862F',
+                'accent_color' => '#B26A00',
                 'font_family' => 'figtree',
                 'theme_key' => 'default',
                 'footer_text' => 'Pet care, supplies, and boarding for every companion. Serving Banepa, Kavre and the Kathmandu Valley.',
