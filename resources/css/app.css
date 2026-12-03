@@ -373,7 +373,7 @@
     }
 
     .hero-carousel-btn {
-        @apply pointer-events-auto rounded-full p-2 shadow-md border transition duration-200;
+        @apply pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border shadow-md transition duration-200;
         border-color: var(--shop-border);
         background-color: var(--shop-surface);
         color: var(--shop-text-secondary);
@@ -381,11 +381,58 @@
 
     .hero-carousel-btn:hover {
         border-color: var(--shop-primary);
-        color: var(--shop-primary);
+        background-color: var(--shop-primary);
+        color: #fff;
+        transform: translateY(-1px);
     }
 
-    html.dark [data-hero-dot-indicator].bg-shop-primary {
+    .hero-carousel-btn:active {
+        transform: translateY(1px);
+    }
+
+    .hero-carousel-btn:focus-visible {
+        outline: 2px solid var(--shop-primary);
+        outline-offset: 2px;
+    }
+
+    /* Dots double as progress: active dot stretches into a pill that fills. */
+    .hero-dot {
+        @apply flex h-7 items-center justify-center rounded-full px-1 transition-colors;
+        color: var(--shop-text-muted);
+    }
+
+    .hero-dot:focus-visible {
+        outline: 2px solid var(--shop-primary);
+        outline-offset: 2px;
+    }
+
+    .hero-dot-track {
+        display: block;
+        height: 6px;
+        width: 8px;
+        border-radius: 999px;
+        background-color: var(--shop-border);
+        overflow: hidden;
+        transition: width 0.25s var(--ease-spring), background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .hero-dot:hover .hero-dot-track {
+        background-color: color-mix(in srgb, var(--shop-primary) 25%, var(--shop-border));
+    }
+
+    .hero-dot.is-active .hero-dot-track {
+        width: 40px;
+        background-color: color-mix(in srgb, var(--shop-primary) 16%, var(--shop-surface-muted));
+    }
+
+    .hero-dot-fill {
+        display: block;
+        height: 100%;
+        width: 100%;
+        border-radius: 999px;
         background-color: var(--shop-primary);
+        transform: scaleX(0);
+        transform-origin: left;
     }
 
     .product-gallery-zoom {
@@ -1926,6 +1973,10 @@
         }
     }
 
+    [data-hero-track] {
+        touch-action: pan-y;
+    }
+
     [data-hero-slide] {
         grid-area: stack;
         width: 100%;
@@ -1981,21 +2032,6 @@
     }
 
 
-    .hero-carousel-progress {
-        @apply mx-auto mb-4 h-0.5 max-w-xs overflow-hidden rounded-full;
-        background-color: var(--shop-border);
-    }
-
-    .hero-carousel-progress__bar {
-        @apply h-full w-full origin-left rounded-full bg-shop-primary;
-        transform: scaleX(0);
-    }
-
-    .hero-carousel-progress__bar.is-running {
-        transform: scaleX(1);
-        transition: transform linear;
-    }
-
 
     @media (prefers-reduced-motion: reduce) {
         [data-hero-slide] {
@@ -2014,6 +2050,14 @@
 
         .hero-carousel-progress__bar.is-running {
             transition: none;
+        }
+
+        .hero-dot-fill {
+            display: none;
+        }
+
+        .hero-dot.is-active .hero-dot-track {
+            width: 40px;
         }
 
         .scroll-reveal {

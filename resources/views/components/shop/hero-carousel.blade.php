@@ -71,25 +71,21 @@
         </div>
 
         <div class="relative z-10 px-4" role="tablist" aria-label="Choose slide">
-            <div class="flex justify-center gap-2 pb-3">
+            <div class="flex items-center justify-center gap-1 pb-3">
                 @foreach($slides as $i => $slide)
                     <button
                         type="button"
                         role="tab"
-                        class="group flex h-6 w-6 items-center justify-center rounded-full"
-                        aria-label="Slide {{ $i + 1 }}"
+                        class="hero-dot {{ $i === 0 ? 'is-active' : '' }}"
+                        aria-label="Slide {{ $i + 1 }}{{ filled($slide->headline) ? ': '.$slide->headline : '' }}"
                         aria-selected="{{ $i === 0 ? 'true' : 'false' }}"
                         data-hero-dot="{{ $i }}"
                     >
-                        <span
-                            data-hero-dot-indicator
-                            class="h-2.5 w-2.5 rounded-full transition-all duration-300 {{ $i === 0 ? 'bg-shop-primary scale-110' : 'bg-gray-300 group-hover:bg-gray-400' }}"
-                        ></span>
+                        <span class="hero-dot-track">
+                            <span class="hero-dot-fill" data-hero-dot-fill></span>
+                        </span>
                     </button>
                 @endforeach
-            </div>
-            <div class="hero-carousel-progress" aria-hidden="true">
-                <div class="hero-carousel-progress__bar" data-hero-progress></div>
             </div>
         </div>
     @endif
@@ -147,7 +143,7 @@
             const dots = [...carousel.querySelectorAll('[data-hero-dot]')];
             const prev = carousel.querySelector('[data-hero-prev]');
             const next = carousel.querySelector('[data-hero-next]');
-            const progress = carousel.querySelector('[data-hero-progress]');
+            const dotFills = [...carousel.querySelectorAll('[data-hero-dot-fill]')];
 
             const slideClasses = [
                 'hero-slide--active',
@@ -183,22 +179,22 @@
             const updateDots = () => {
                 dots.forEach((dot, i) => {
                     const active = i === index;
-                    const indicator = dot.querySelector('[data-hero-dot-indicator]');
 
-                    indicator?.classList.toggle('bg-shop-primary', active);
-                    indicator?.classList.toggle('scale-110', active);
-                    indicator?.classList.toggle('bg-gray-300', ! active);
-                    indicator?.classList.toggle('group-hover:bg-gray-400', ! active);
+                    dot.classList.toggle('is-active', active);
                     dot.setAttribute('aria-selected', active ? 'true' : 'false');
                 });
             };
 
+            const fillOf = () => dotFills[index] ?? null;
+
             const getProgressScale = () => {
-                if (! progress) {
+                const fill = fillOf();
+
+                if (! fill) {
                     return 0;
                 }
 
-                const transform = window.getComputedStyle(progress).transform;
+                const transform = window.getComputedStyle(fill).transform;
 
                 if (! transform || transform === 'none') {
                     return 0;
@@ -208,34 +204,34 @@
             };
 
             const setProgressScale = (scale, { animate = false, durationMs = 0 } = {}) => {
-                if (! progress) {
+                const fill = fillOf();
+
+                if (! fill) {
                     return;
                 }
 
-                progress.classList.remove('is-running');
-                progress.style.transition = animate ? `transform ${durationMs}ms linear` : 'none';
-                progress.style.transform = `scaleX(${scale})`;
+                fill.style.transition = animate ? `transform ${durationMs}ms linear` : 'none';
+                fill.style.transform = `scaleX(${scale})`;
             };
 
             const resetProgress = () => {
-                setProgressScale(0, { animate: false });
+                dotFills.forEach((fill, i) => {
+                    fill.style.transition = 'none';
+                    fill.style.transform = `scaleX(${i === index ? 0 : 0})`;
+                });
             };
 
             const runProgress = (fromScale, durationMs) => {
-                if (! progress || autoplayMs <= 0 || prefersReducedMotion) {
+                if (autoplayMs <= 0 || prefersReducedMotion) {
                     return;
                 }
 
                 setProgressScale(fromScale, { animate: false });
-                void progress.offsetWidth;
+                void fillOf()?.offsetWidth;
                 setProgressScale(1, { animate: true, durationMs });
             };
 
             const pauseProgress = () => {
-                if (! progress) {
-                    return;
-                }
-
                 setProgressScale(getProgressScale(), { animate: false });
             };
 
@@ -404,6 +400,55 @@
                     const target = Number(dot.dataset.heroDot);
                     show(target, target > index ? 1 : -1);
                 });
+            });
+
+            carousel.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    show(index - 1, -1);
+                } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    show(index + 1, 1);
+                }
+            });
+
+            let swipeStartX = null;
+
+            const track = carousel.querySelector('[data-hero-track]');
+
+            track?.addEventListener('pointerdown', (event) => {
+                if (event.pointerType !== 'touch') {
+                    return;
+                }
+
+                swipeStartX = event.clientX;
+                pauseAutoplay();
+            });
+
+            const endSwipe = (event) => {
+                if (swipeStartX === null) {
+                    return;
+                }
+
+                const dx = event.clientX - swipeStartX;
+
+                swipeStartX = null;
+
+                if (Math.abs(dx) > 48) {
+                    show(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+
+                    return;
+                }
+
+                if (! animating) {
+                    resumeAutoplay();
+                }
+            };
+
+            track?.addEventListener('pointerup', endSwipe);
+            track?.addEventListener('pointercancel', (event) => {
+                swipeStartX = null;
+                pauseProgress();
             });
 
             carousel.addEventListener('mouseenter', () => {

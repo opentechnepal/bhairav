@@ -51,3 +51,15 @@ token table). Commit stream: `feature/motion-signature`.
 
 Verified: quick-add updates badge; qty stepper (3) adds 3 to the badge; tab badge syncs;
 tab bar hidden/visible as designed; zero overflow at 320/390/1440; both themes.
+
+## Hero carousel UX pass
+
+| Fix | Detail |
+|---|---|
+| Dot-progress | Dots and the separate progress line merged: the active dot stretches into a 40px pill that fills with the autoplay countdown (was: two competing indicators) |
+| Touch swipe | Swipe left/right on the track switches slides (`touch-action: pan-y` keeps vertical scrolling intact); a small scroll resumes autoplay |
+| Keyboard | ←/→ arrows work while focus is inside the carousel |
+| Arrows | 44px targets, fill with primary + lift on hover, visible focus ring |
+| Cleanup | Removed redundant accent dash in the slide panel (eyebrow chip already carries the accent) |
+
+Verified: arrow nav, dot nav, keyboard, swipe (mobile), countdown fill runs (pauses on hover by design), zero overflow at 320/390/1440, both themes, 280/280 tests.
