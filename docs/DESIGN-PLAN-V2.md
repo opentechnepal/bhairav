@@ -63,3 +63,14 @@ tab bar hidden/visible as designed; zero overflow at 320/390/1440; both themes.
 | Cleanup | Removed redundant accent dash in the slide panel (eyebrow chip already carries the accent) |
 
 Verified: arrow nav, dot nav, keyboard, swipe (mobile), countdown fill runs (pauses on hover by design), zero overflow at 320/390/1440, both themes, 280/280 tests.
+
+## Category carousel mobile pass
+
+| Fix | Detail |
+|---|---|
+| Slide affordance | Mobile is now an intentional 3-up slider: evenly sized 100px circles, the next circle peeks in from the edge (with a soft fade), so the row clearly swipes |
+| Spacing | Gap 24px → 14px on mobile, scroll-snap mandatory, `overscroll-behavior-x: contain` (no accidental back-gesture) |
+| Titles | 2-line clamp with reserved height — "Birds & Small Pets" no longer clips mid-word; rows stay aligned |
+| Space use | Circles fill the row edge to edge instead of 2 large circles + a half-cut one |
+
+Verified: snap-to-grid on swipe (scrollLeft lands on 114px steps), zero overflow at 320/390, dark theme, desktop unchanged, 280/280 tests.
