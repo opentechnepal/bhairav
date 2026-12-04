@@ -51,7 +51,17 @@
 <section id="categories" class="mb-12" data-reveal>
     <div class="flex items-center justify-between mb-6">
         <h2 class="section-title">Shop by pet</h2>
-        <a href="{{ route('products.index') }}" class="text-sm font-medium text-shop-primary hover:underline">View all</a>
+        <div class="flex items-center gap-4">
+            <a href="{{ route('products.index') }}" class="text-sm font-medium text-shop-primary hover:underline">View all</a>
+            <div class="hidden items-center gap-1.5 sm:flex lg:hidden" aria-hidden="false">
+                <button type="button" class="cat-nav-btn" data-cat-scroll="-1" aria-label="Scroll categories left">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+                </button>
+                <button type="button" class="cat-nav-btn" data-cat-scroll="1" aria-label="Scroll categories right">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                </button>
+            </div>
+        </div>
     </div>
     <div class="category-carousel scrollbar-hide" role="list" aria-label="{{ __('Shop by pet') }}" tabindex="0">
         @foreach($navCategories as $category)
@@ -146,3 +156,24 @@
     <x-shop.home-faq :shop="$shop" />
 </div>
 @endsection
+
+@once
+    @push('scripts')
+    <script>
+        document.querySelectorAll('[data-cat-scroll]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const carousel = document.querySelector('.category-carousel');
+
+                if (! carousel) {
+                    return;
+                }
+
+                const item = carousel.querySelector('.category-carousel-item');
+                const step = item ? item.getBoundingClientRect().width + 14 : 220;
+
+                carousel.scrollBy({ left: step * Number(btn.dataset.catScroll), behavior: 'smooth' });
+            });
+        });
+    </script>
+    @endpush
+@endonce

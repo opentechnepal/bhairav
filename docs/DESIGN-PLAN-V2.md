@@ -89,3 +89,13 @@ Verified: snap-to-grid on swipe (scrollLeft lands on 114px steps), zero overflow
 All CSS-only (no JS added), reduced-motion shows everything static, hero floats join the pause-on-scroll/idle list.
 
 Verified: no JS errors, overflow 0 at 320/390/1440, Lighthouse home **99/100/100/100**, 280/280 tests.
+
+## Category carousel scroll fix (real devices)
+
+| Fix | Detail |
+|---|---|
+| Root cause | `touch-action: pan-y` on `html`/`body` restricted horizontal swipes over child scrollers on real touch devices (emulated CDP tests bypass touch-action, which is why it slipped through) |
+| Fix | Removed the body-level restriction; page horizontal wiggle is already prevented by `overflow-x: clip`; hero keeps its own scoped `pan-y` |
+| Tablet arrows | New prev/next round buttons on the section header (640–1023px only) for mouse users where the scrollbar is hidden |
+
+Verified: `touch-action` now `auto` on html/body, synthesized touch swipe scrolls the row (scrollLeft 0→198), arrows scroll ±1 card and return, desktop arrows hidden, 280/280 tests.
