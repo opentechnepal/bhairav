@@ -99,3 +99,18 @@ Verified: no JS errors, overflow 0 at 320/390/1440, Lighthouse home **99/100/100
 | Tablet arrows | New prev/next round buttons on the section header (640–1023px only) for mouse users where the scrollbar is hidden |
 
 Verified: `touch-action` now `auto` on html/body, synthesized touch swipe scrolls the row (scrollLeft 0→198), arrows scroll ±1 card and return, desktop arrows hidden, 280/280 tests.
+
+## Hero reimagined: full-bleed ecommerce banner
+
+| Change | Detail |
+|---|---|
+| Layout | Diagonal split removed — the animal photo now fills the whole slide, copy sits on top of it (overlay, not partition) |
+| Scrim | Directional gradient (left→right on desktop, top→bottom on mobile) keeps text readable over any photo |
+| Copy | White headline/subtitle with soft shadow, frosted eyebrow chip, white counter, ghost secondary CTA (white pill) |
+| Extra content | Perk chips row under the CTAs (Cash on delivery / eSewa & Khalti / Valley delivery 1–2 days), sm+ only |
+| Spacing | Copy padding on md+ clears the side arrows (no arrow/text collision) |
+| Cleanup | Old diagonal clip-path and behind-copy blobs removed; floats are now soft white marks |
+
+Carousel mechanics unchanged (dots-progress, swipe, keyboard, autoplay pause-on-hover). Fallback (no image) keeps the brand crest on a muted panel.
+
+Verified: both slides, both themes, zero overflow at 320/390/1440, no JS errors, Lighthouse **98/100/100/100**, 280/280 tests.
