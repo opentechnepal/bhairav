@@ -289,28 +289,44 @@ RUN_MIGRATIONS=false
 
 ## Coolify mandatory environment (ecom.codenepal.xyz)
 
-**Live demo:** [https://ecom.codenepal.xyz](https://ecom.codenepal.xyz) — Coolify Compose rebuild on GitHub push (`game` branch).
+**Live site:** [https://ecom.codenepal.xyz](https://ecom.codenepal.xyz) — Coolify project **Ecom → production**, Docker Compose build pack, auto-redeploy on GitHub push to `feature/motion-signature` (webhook).
 
 Set these in **Coolify → Environment**, then **Redeploy** (env changes do not apply until the container restarts).
+
+### Live deployment record (2026-12-10)
+
+| Item | Value |
+|------|-------|
+| Coolify | `https://waterstyle.codenepal.xyz` · project `Ecom` · env `production` · resource `ecom` |
+| Repo / branch | `opentechnepal/pet_products_store` · `feature/motion-signature` |
+| Build pack | Docker Compose · `/docker-compose.yml` (exposes `app:80`) |
+| Domain | `https://ecom.codenepal.xyz` → service `app`, internal port `80`, HTTP→HTTPS redirect |
+| Bundled services | `mysql:8.4` (`bhairav` / `bhairav`) + `redis:7-alpine` |
+| Volumes | `app-storage` → `/var/www/html/storage/app`, `app-logs` → `/var/www/html/storage/logs`, `mysql-data` → `/var/lib/mysql` |
+| Admin panel | **`/admin`** (Filament — not `/parrot`) |
+| First boot | Migrations had to be run by hand once: the old `migrate:status | grep Pending` probe fails on an empty database, so the container booted against a schema-less DB. Fixed in `b727ff6` — `entrypoint.sh` now runs `migrate --force --isolated` unconditionally (no-op when nothing is pending). |
+| Seeded | `php artisan db:seed --force` (demo catalog, legal + content pages, Shield roles) |
 
 ### Verified copy-paste block (no secrets)
 
 Fill in `APP_KEY`, DB passwords, and optional mail/payment/Firebase keys yourself. Do not commit real secrets.
 
 ```env
-APP_NAME=Nepal Game Hub
+APP_NAME="Bhairav Pet Products"
 APP_ENV=production
 APP_KEY=base64:GENERATE_WITH_php_artisan_key:generate
 APP_DEBUG=false
 APP_URL=https://ecom.codenepal.xyz
+APP_TIMEZONE=Asia/Kathmandu
+LOG_CHANNEL=stack
 LOG_LEVEL=warning
 TRUSTED_PROXIES=*
 
 DB_CONNECTION=mysql
 DB_HOST=mysql
 DB_PORT=3306
-DB_DATABASE=nepalshopdb
-DB_USERNAME=nepalshopuser
+DB_DATABASE=bhairav
+DB_USERNAME=bhairav
 DB_PASSWORD=CHANGE_ME
 DB_ROOT_PASSWORD=CHANGE_ME
 WAIT_FOR_DB=true
@@ -328,6 +344,10 @@ WAIT_FOR_REDIS=true
 
 SANCTUM_STATEFUL_DOMAINS=ecom.codenepal.xyz
 SHOP_DEFAULT_SLUG=default
+SHOP_CURRENCY=NPR
+SHOP_CURRENCY_PREFIX="Rs. "
+MAIL_MAILER=log
+PAYMENTS_ALLOW_UNSIGNED_WEBHOOKS=false
 ```
 
 | Variable | Value | Why |
@@ -342,8 +362,11 @@ SHOP_DEFAULT_SLUG=default
 | `REDIS_HOST` / `DB_HOST` | `redis` / `mysql` | Compose service names |
 | `SESSION_SECURE_COOKIE` | `true` | HTTPS-only cookies behind Coolify TLS |
 | `SANCTUM_STATEFUL_DOMAINS` | `ecom.codenepal.xyz` | Hostname only (no `https://`) |
-| `SHOP_DEFAULT_SLUG` | `default` | Matches seeded shop row (Nepal Game Zone demo) |
-| `FIREBASE_PROJECT_ID` | `nepal-game-zone-app` | Only if FCM JSON is uploaded to the volume |
+| `SHOP_DEFAULT_SLUG` | `default` | Matches seeded shop row |
+| `MAIL_MAILER` | `log` | No real SMTP yet — set SMTP before taking real orders |
+| `FIREBASE_PROJECT_ID` | `nepalshop-first` | Only if FCM JSON is uploaded to the `app-storage` volume |
+
+> **Production email rule:** `App\Support\EmailValidation` switches to `email:rfc,dns` when `APP_ENV=production`. Seeded demo accounts on `@bhairav.test` therefore **cannot log in over the API in production** (`.test` has no DNS MX) — register real addresses. Filament's own login only uses `email`, so `admin@bhairav.test` still works at `/admin`.
 
 Post-deploy verify:
 
