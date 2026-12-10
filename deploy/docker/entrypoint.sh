@@ -32,12 +32,11 @@ if [ "${QUEUE_CONNECTION:-redis}" = "sync" ]; then
 fi
 
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
-  if php artisan migrate:status --no-ansi 2>/dev/null | grep -qE 'Pending'; then
-    echo "Running pending migrations..."
-    php artisan migrate --force --isolated
-  else
-    echo "No pending migrations; skipping migrate."
-  fi
+  # Always run: on a brand-new database the migrations table does not exist yet,
+  # so any "are there pending migrations?" probe fails and would silently skip
+  # the very first migration. `migrate` is a no-op when nothing is pending.
+  echo "Running migrations..."
+  php artisan migrate --force --isolated
 fi
 
 if [ "${APP_ENV:-local}" = "production" ]; then
