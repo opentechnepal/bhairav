@@ -46,13 +46,24 @@
             @else
                 <ul class="space-y-0">
                     @foreach($summary['items'] as $item)
+                        @php
+                            $drawerItemName = strtolower($item['product']['name'] ?? '');
+                            $drawerPet = match (true) {
+                                str_contains($drawerItemName, 'dog'), str_contains($drawerItemName, 'puppy') => 'dog',
+                                str_contains($drawerItemName, 'cat'), str_contains($drawerItemName, 'kitten') => 'cat',
+                                str_contains($drawerItemName, 'bird'), str_contains($drawerItemName, 'parrot') => 'bird',
+                                str_contains($drawerItemName, 'fish'), str_contains($drawerItemName, 'aquarium') => 'fish',
+                                default => 'paw',
+                            };
+                            $drawerTint = ((int) ($item['product']['id'] ?? $item['id']) % 4) + 1;
+                        @endphp
                         <li class="cart-drawer-item flex gap-3">
                             <a href="{{ route('products.show', $item['product']['slug']) }}" class="cart-drawer-thumb shrink-0 w-16 h-16 rounded-xl overflow-hidden">
                                 @if($item['image_url'])
                                     <img src="{{ $item['image_url'] }}" alt="" class="w-full h-full object-cover" loading="lazy">
                                 @else
-                                    <span class="flex h-full w-full items-center justify-center" style="background: var(--shop-surface-muted)">
-                                        <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="h-6 w-6 opacity-[0.08]">
+                                    <span class="flex h-full w-full items-center justify-center fun-tint-{{ $drawerTint }}" aria-hidden="true">
+                                        <span class="fun-pet fun-pet-{{ $drawerPet }}"></span>
                                     </span>
                                 @endif
                             </a>

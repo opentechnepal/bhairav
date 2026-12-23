@@ -28,7 +28,7 @@
         </a>
     @empty
         <x-empty-state icon="box" title="No orders yet" description="When you place an order, it will appear here.">
-            <a href="{{ route('shop.index') }}" class="btn-primary px-5 py-2.5 rounded-[10px] text-sm">Start shopping</a>
+            <a href="{{ route('products.index') }}" class="btn-primary px-5 py-2.5 rounded-[10px] text-sm">Start shopping</a>
         </x-empty-state>
     @endforelse
 </div>

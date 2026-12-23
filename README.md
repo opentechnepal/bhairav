@@ -1,6 +1,8 @@
 # Bhairav Pet Products
 
-Pet care website and online store for **Bhairav Pet Products**, Kathmandu, Nepal.
+Pet care website and online store for **Bhairav Pet Products**, Banepa, Kavre — delivering across the Kathmandu Valley and nationwide in Nepal.
+
+> **Repository note:** `opentechnepal/bhairav` hosts the warm **"Playful Companion" v2/v3 storefront edition** (color-blocked hero slider, pastel pet-department bento cards, elevated product cards, paw brand mark, and floating WhatsApp contact FAB) separated from the earlier `pet_products_store` branch so the client can review both visual directions safely.
 
 Public website for a Nepal-based pet care business: vet clinic, boarding, training,
 puppies (enquiry only) and a pet supplies shop with cart, checkout and online payments.
@@ -27,19 +29,24 @@ Server-rendered Blade. No SPA, no Inertia, no Vue/React.
 Runs on cPanel shared hosting: no Node process is required at runtime. Front-end assets
 are built once at deploy time (`npm run build`) into `public/build`.
 
-## Brand
+## Brand & Storefront Highlights
 
 | Token | Value | Use |
 |---|---|---|
-| Crimson | `#C8102E` | primary actions, links, brand fills |
-| Charcoal | `#1D1D1D` | header/footer bands, dark surfaces |
-| Brass | `#B8862F` | small accents, badges |
-| Ivory | `#FBF8F5` | page background (light theme) |
+| Crimson | `#D91E36` | primary actions, links, brand badge |
+| Berry-Terracotta / Forest Teal / Honey-Cocoa | Hero gradients | color-blocked hero carousel slides |
+| Marigold Gold | `#FFB830` | high-contrast hero primary CTAs |
+| Warm Cream | `#FFF8F0` | light page background (default theme) |
+| Warm Charcoal | `#1B1618` | dark mode background |
+
+- **Typography:** Fredoka (display) + Nunito (body/UI) across storefront and auth screens.
+- **Floating WhatsApp Contact FAB:** Bottom-right emerald contact button powered by **Admin (`/admin`) → Shops → Edit → Shipping & Contact → `WhatsApp contact number`** (`inquiry_whatsapp`, auto-prefixes `977` for 10-digit Nepal mobile numbers, falls back to `support_phone`, and hides automatically if both are blank).
+- **Nepal-ready commerce:** NPR (`Rs.`) pricing, Banepa / Kathmandu Valley delivery & nationwide courier, eSewa, Khalti, bank transfer, and cash on delivery.
 
 Assets in `public/images/`:
 
-- `bhairav-mark.svg` — crest only. Favicon, app icon, small spaces.
-- `bhairav-logo.svg` — stacked lockup. Email header, OG image, auth screens.
+- `bhairav-mark.svg` — rounded crimson paw squircle mark (favicon, header, auth badge).
+- `bhairav-logo.svg` — transparent horizontal paw + wordmark lockup (email header, OG image).
 
 The palette lives on the `Shop` record (`primary_color`, `secondary_color`,
 `accent_color`) and is exposed as CSS variables, so colours can be changed from the

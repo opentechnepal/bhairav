@@ -46,6 +46,7 @@
             <div>
                 <p class="store-footer-title font-semibold mb-3">Support</p>
                 <ul class="space-y-2 text-sm">
+                    <li><span>Banepa, Kavre · Kathmandu Valley &amp; Nepal-wide delivery</span></li>
                     @if($shop->support_email)
                         <li><a href="mailto:{{ $shop->support_email }}">{{ $shop->support_email }}</a></li>
                     @endif
@@ -55,16 +56,21 @@
                     @if($shop->isCatalogOnly() && $shop->whatsappInquiryUrl())
                         <li><a href="{{ $shop->whatsappInquiryUrl() }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
                     @endif
-                    {{-- TODO(client): confirm the real Banepa address, phone number, opening hours and social links. --}}
-                    <li>Sun–Fri, 10:00–18:00 NPT</li>
+                    <li><span>Sun–Fri, 10:00–18:00 NPT</span></li>
                 </ul>
             </div>
         </div>
-        <div class="store-footer-bottom mt-10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="store-footer-bottom mt-10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
             <p>&copy; {{ date('Y') }} {{ $shop->name }}. @if($shop->showsPrices())All prices in NPR.@endif</p>
-            <div class="flex flex-col sm:items-end gap-1">
+            <div class="flex flex-col sm:items-end gap-2">
                 @if($shop->checkoutEnabled())
-                    <p>Payments via eSewa &amp; Khalti</p>
+                    <div class="flex flex-wrap items-center gap-1.5" aria-label="Accepted payment methods">
+                        @foreach(['eSewa', 'Khalti', 'Cash on Delivery', 'Bank Transfer'] as $method)
+                            <span class="inline-flex items-center rounded-full border border-[var(--shop-border)] bg-[var(--shop-surface)] px-2.5 py-0.5 text-[11px] font-semibold store-text-secondary">
+                                {{ $method }}
+                            </span>
+                        @endforeach
+                    </div>
                 @endif
                 <p>
                     Developed by

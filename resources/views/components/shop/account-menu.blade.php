@@ -38,7 +38,7 @@
         <div class="border-t mt-1 pt-1" style="border-color: var(--shop-border-subtle);">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="account-menu-link w-full text-left text-red-600 hover:bg-red-50 hover:text-red-700" role="menuitem">
+                <button type="submit" class="account-menu-link w-full text-left text-red-600 dark:text-red-400 hover:bg-[color-mix(in_srgb,var(--shop-danger,#dc2626)_10%,transparent)] hover:text-red-700 dark:hover:text-red-300" role="menuitem">
                     Log out
                 </button>
             </form>

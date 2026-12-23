@@ -14,22 +14,22 @@
     <h1 class="font-display text-3xl store-text mb-2">Order placed!</h1>
     <p class="store-text-secondary mb-8">Thank you for your order. We will keep you updated on its progress.</p>
 
-    <div class="bg-[var(--shop-surface-muted)] rounded-xl p-5 mb-8 text-left space-y-3 text-sm">
+    <div class="bg-[var(--shop-surface-muted)] border border-[var(--shop-border)] rounded-xl p-5 mb-8 text-left space-y-3 text-sm">
         <div class="flex justify-between">
             <span class="store-text-muted">Order number</span>
-            <span class="font-mono font-semibold">{{ $order->order_number }}</span>
+            <span class="font-mono font-semibold store-text">{{ $order->order_number }}</span>
         </div>
         <div class="flex justify-between">
             <span class="store-text-muted">Status</span>
-            <span class="font-medium">{{ $order->status->customerLabel() }}</span>
+            <span class="font-medium store-text">{{ $order->status->customerLabel() }}</span>
         </div>
         <div class="flex justify-between">
             <span class="store-text-muted">Total</span>
-            <span class="font-semibold">@npr($order->total)</span>
+            <span class="font-semibold store-text">@npr($order->total)</span>
         </div>
         <div class="flex justify-between">
             <span class="store-text-muted">Payment</span>
-            <span>{{ ucfirst(str_replace('_', ' ', $order->payment_method ?? 'cod')) }}</span>
+            <span class="store-text">{{ ucfirst(str_replace('_', ' ', $order->payment_method ?? 'cod')) }}</span>
         </div>
         @if($order->items->isNotEmpty())
             <div class="pt-3 border-t border-[var(--shop-border)] space-y-1">
@@ -45,7 +45,7 @@
 
     <div class="flex flex-col sm:flex-row gap-3 justify-center">
         <a href="{{ route('account.orders.show', $order) }}" class="btn-primary px-6 py-3 rounded-[10px]">Track order</a>
-        <a href="{{ route('shop.index') }}" class="btn-secondary px-6 py-3 rounded-[10px]">Continue shopping</a>
+        <a href="{{ route('products.index') }}" class="btn-secondary px-6 py-3 rounded-[10px]">Continue shopping</a>
     </div>
 </div>
 @endsection

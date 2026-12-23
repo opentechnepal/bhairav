@@ -12,7 +12,7 @@
                target="_blank"
                rel="noopener noreferrer"
                aria-label="{{ $label }}"
-               class="inline-flex size-9 items-center justify-center rounded-full bg-stone-100 text-stone-600 transition hover:bg-[var(--color-primary)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2">
+               class="inline-flex size-9 items-center justify-center rounded-full border border-[var(--shop-border)] bg-[var(--shop-surface)] store-text-muted transition hover:border-[var(--shop-primary)] hover:bg-[var(--shop-primary)] hover:!text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--shop-primary)] focus-visible:ring-offset-2">
                 @include('components.shop.social-icons.'.$platform)
             </a>
         @endforeach

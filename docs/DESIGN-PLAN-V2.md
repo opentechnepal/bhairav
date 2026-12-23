@@ -114,3 +114,15 @@ Verified: `touch-action` now `auto` on html/body, synthesized touch swipe scroll
 Carousel mechanics unchanged (dots-progress, swipe, keyboard, autoplay pause-on-hover). Fallback (no image) keeps the brand crest on a muted panel.
 
 Verified: both slides, both themes, zero overflow at 320/390/1440, no JS errors, Lighthouse **98/100/100/100**, 280/280 tests.
+
+## Warm Nepal Pet-Store Visual Overhaul & Functional Polish (`opentechnepal/bhairav`)
+
+| Area | What changed |
+|---|---|
+| Color-blocked Hero Slider | Replaced dark-scrim / low-contrast cream banner with 3 vibrant per-slide color themes (**Berry-Terracotta**, **Himalayan Forest Teal**, **Spiced Honey-Cocoa**), pure white Fredoka headlines, marigold-gold `#FFB830` clay CTAs, warm cream perk pills, straightened white polaroid photo frame with `★ Trusted in Nepal` tucked inside, and overlaid bottom `<` • • • `>` controls |
+| Shop by Pet Bento Cards | Replaced empty grey circles with 4 pastel department bento cards (`Dogs`, `Cats`, `Birds & Small Pets`, `Fish & Aquarium`) with colored pet icon badges, 1-line subtitles, and `Explore →` links |
+| Elevated Product Cards & Scroll Reveal | Removed `opacity: 0` / heading `clip-path` scroll-reveal washout; upgraded cards to elevated `#FFFFFF` rounded `22px` cards with warm borders/shadows and baseline-aligned `Add to cart` buttons across every row |
+| De-gaming Polish | Replaced pitch-black announcement bar with warm apricot/sand ribbon; replaced black `HOT DEAL` / ticker badges with pastel pills; renamed `gaming-effects.css` → `storefront-effects.css`; removed red top laser progress bar; removed redundant 4-card assurance block under the hero |
+| Brand Mark & Puppy Mascot | Redesigned `bhairav-mark.svg` (crimson paw + golden heart squircle) and transparent `bhairav-logo.svg`; upgraded all 4 poses of the scroll-driven golden-honey puppy mascot |
+| Floating WhatsApp FAB | Added bottom-right `.whatsapp-fab` managed from Filament (`Shops → Shipping & Contact → WhatsApp contact number`), with Nepal `977` auto-prefixing and clean stacking under `#back-to-top` and above mobile bottom bars |
+| Storefront Bugs & Dark Mode | Wired `on_sale=1` filter + sidebar toggle + removable active chip; fixed HTMX pagination target; fixed multi-attribute variant picker + out-of-stock sync; fixed broken `route('shop.index')` links (`→ products.index`); deduplicated account flash banners; unified auth pages to Fredoka + Nunito; fixed dark-mode tokens across order timeline, cancel dialog, manual payments, social icons, and static pages |

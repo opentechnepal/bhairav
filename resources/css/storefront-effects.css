@@ -7,20 +7,56 @@
     }
 
     .ticker-badge {
-        @apply inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] mr-2;
-        background-color: var(--shop-secondary);
-        color: #fff;
+        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em];
+        border: 1px solid color-mix(in srgb, var(--fun-mango) 45%, transparent);
+        background-color: color-mix(in srgb, var(--fun-mango) 22%, #fff8f0);
+        color: #2C1E18;
     }
 
-    .ticker-badge--hot,
-    .ticker-badge--new,
+    .ticker-badge--new {
+        border-color: color-mix(in srgb, var(--fun-teal) 45%, transparent);
+        background-color: color-mix(in srgb, var(--fun-teal) 20%, #fff8f0);
+        color: #2C1E18;
+    }
+
+    .ticker-badge--hot {
+        border-color: color-mix(in srgb, var(--fun-mango) 55%, transparent);
+        background-color: color-mix(in srgb, var(--fun-mango) 26%, #fff8f0);
+        color: #2C1E18;
+    }
+
     .ticker-badge--sale {
-        background-color: var(--shop-secondary);
-        color: #fff;
+        border-color: color-mix(in srgb, var(--fun-pink) 55%, transparent);
+        background-color: color-mix(in srgb, var(--fun-pink) 24%, #fff8f0);
+        color: #2C1E18;
     }
 
-    html.dark .ticker-badge {
-        background-color: var(--shop-primary);
+    html.dark .ticker-badge,
+    [data-theme="dark"] .ticker-badge {
+        border-color: color-mix(in srgb, var(--fun-mango) 45%, transparent);
+        background-color: color-mix(in srgb, var(--fun-mango) 22%, #241d1f);
+        color: #fff6ef;
+    }
+
+    html.dark .ticker-badge--new,
+    [data-theme="dark"] .ticker-badge--new {
+        border-color: color-mix(in srgb, var(--fun-teal) 45%, transparent);
+        background-color: color-mix(in srgb, var(--fun-teal) 22%, #241d1f);
+        color: #e9fbf8;
+    }
+
+    html.dark .ticker-badge--hot,
+    [data-theme="dark"] .ticker-badge--hot {
+        border-color: color-mix(in srgb, var(--fun-mango) 48%, transparent);
+        background-color: color-mix(in srgb, var(--fun-mango) 24%, #241d1f);
+        color: #fff6ef;
+    }
+
+    html.dark .ticker-badge--sale,
+    [data-theme="dark"] .ticker-badge--sale {
+        border-color: color-mix(in srgb, var(--fun-pink) 48%, transparent);
+        background-color: color-mix(in srgb, var(--fun-pink) 22%, #241d1f);
+        color: #fff2f6;
     }
 
     .product-stock-bar {
@@ -89,27 +125,26 @@
     }
 
     .sale-spotlight {
-        @apply relative mb-8 overflow-hidden rounded-2xl border px-6 py-5;
-        border-color: var(--shop-border);
-        background-color: var(--shop-surface);
-        box-shadow: 0 1px 2px rgba(27, 22, 20, 0.05);
+        @apply relative mb-8 overflow-hidden border px-6 py-5 sm:px-7 sm:py-6;
+        border-radius: var(--r-card, 24px);
+        border-color: color-mix(in srgb, var(--fun-mango) 38%, var(--shop-border));
+        background-color: color-mix(in srgb, var(--fun-mango) 14%, var(--shop-surface));
+        box-shadow: 0 8px 24px rgba(74, 50, 38, 0.06);
     }
 
-    html.dark .sale-spotlight {
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    html.dark .sale-spotlight,
+    [data-theme="dark"] .sale-spotlight {
+        border-color: color-mix(in srgb, var(--fun-mango) 28%, var(--shop-border));
+        background-color: color-mix(in srgb, var(--fun-mango) 10%, var(--shop-surface));
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .sale-spotlight::before {
-        content: '';
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 2px;
-        background: var(--shop-primary);
-        pointer-events: none;
+        content: none;
     }
 
     .sale-spotlight-inner {
-        @apply relative flex flex-col gap-3 pl-2 sm:flex-row sm:items-center sm:justify-between;
+        @apply relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between;
     }
 
     .sale-spotlight-title {
@@ -141,21 +176,26 @@
     }
 
     .popup-ad-frame {
-        @apply relative overflow-hidden rounded-2xl;
-        border: 1px solid var(--shop-border);
-        background: var(--shop-surface-elevated);
-        box-shadow: 0 6px 20px rgba(27, 22, 20, 0.08);
+        @apply relative overflow-hidden;
+        border-radius: 28px;
+        border: 1px solid #F0DFCD;
+        background: linear-gradient(180deg, #FFFBF6 0%, #FFF4E8 100%);
+        box-shadow: 0 24px 48px -12px rgba(43, 30, 25, 0.22), 0 8px 18px -6px rgba(43, 30, 25, 0.12);
     }
 
-    html.dark .popup-ad-frame {
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    html.dark .popup-ad-frame,
+    [data-theme="dark"] .popup-ad-frame {
+        border-color: var(--shop-border);
+        background: linear-gradient(180deg, #251D1F 0%, #1D1618 100%);
+        box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.68), 0 8px 18px -6px rgba(0, 0, 0, 0.45);
     }
 
     .popup-ad-close {
-        @apply absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border transition duration-200;
-        border-color: var(--shop-border);
+        @apply absolute right-3.5 top-3.5 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full transition duration-200;
+        border: 1px solid var(--shop-border);
         background: var(--shop-surface);
         color: var(--shop-text-muted);
+        box-shadow: 0 2px 6px rgba(43, 30, 25, 0.06);
     }
 
     .popup-ad-close:hover {
@@ -165,45 +205,53 @@
     }
 
     .popup-ad-header {
-        @apply relative px-5 pb-3 pt-5 text-center;
+        @apply relative px-6 pb-3.5 pt-6 text-center;
     }
 
     .popup-ad-badge {
-        @apply inline-flex items-center rounded-md px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.08em];
-        background: var(--shop-secondary);
-        color: #fff;
+        @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em];
+        background: #FDE6E0;
+        color: #B8142C;
+        border: 1px solid #F8C9BE;
         box-shadow: none;
     }
 
-    html.dark .popup-ad-badge {
-        background: var(--shop-primary);
+    html.dark .popup-ad-badge,
+    [data-theme="dark"] .popup-ad-badge {
+        background: rgba(217, 30, 54, 0.2);
+        color: #FF9AA8;
+        border-color: rgba(217, 30, 54, 0.38);
     }
 
     .popup-ad-title {
-        @apply mt-3 text-xl font-semibold tracking-tight sm:text-2xl;
+        @apply mt-3 text-xl font-bold tracking-tight sm:text-2xl;
         color: var(--shop-text);
         font-family: var(--shop-font-display);
+        line-height: 1.2;
         text-shadow: none;
     }
 
     .popup-ad-sub {
-        @apply mt-1.5 text-sm;
+        @apply mt-1.5 text-sm leading-relaxed;
         color: var(--shop-text-muted);
     }
 
     .popup-ad-image-link {
-        @apply mx-4 block;
+        @apply mx-5 block;
     }
 
     .popup-ad-image-wrap {
-        @apply relative overflow-hidden rounded-xl border;
-        border-color: var(--shop-border);
-        background: var(--shop-surface-muted);
+        @apply relative overflow-hidden;
+        border-radius: 22px;
+        padding: 6px;
+        background: var(--shop-surface);
+        border: 1px solid var(--shop-border);
         aspect-ratio: 4 / 3;
     }
 
     .popup-ad-image {
         @apply h-full w-full object-cover transition duration-200;
+        border-radius: 17px;
     }
 
     .popup-ad-image-link:hover .popup-ad-image {
@@ -215,7 +263,7 @@
     }
 
     .popup-ad-footer {
-        @apply flex flex-col items-center gap-3 px-5 py-5;
+        @apply flex flex-col items-center gap-3 px-6 pb-6 pt-5;
     }
 
     .popup-ad-cta {
@@ -232,7 +280,7 @@
     }
 
     .popup-ad-dismiss {
-        @apply text-sm font-medium transition duration-200;
+        @apply rounded-full px-3 py-1 text-sm font-semibold transition duration-200;
         color: var(--shop-text-muted);
     }
 

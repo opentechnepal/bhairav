@@ -1,12 +1,21 @@
 @php
     $placeholder = empty($item['image_url']);
+    $cartItemName = strtolower($item['product']['name'] ?? '');
+    $cartPet = match (true) {
+        str_contains($cartItemName, 'dog'), str_contains($cartItemName, 'puppy') => 'dog',
+        str_contains($cartItemName, 'cat'), str_contains($cartItemName, 'kitten') => 'cat',
+        str_contains($cartItemName, 'bird'), str_contains($cartItemName, 'parrot') => 'bird',
+        str_contains($cartItemName, 'fish'), str_contains($cartItemName, 'aquarium') => 'fish',
+        default => 'paw',
+    };
+    $cartTint = ((int) ($item['product']['id'] ?? $item['id']) % 4) + 1;
 @endphp
 <div id="cart-line-{{ $item['id'] }}" class="card cart-line p-4 sm:p-5">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
         <a href="{{ route('products.show', $item['product']['slug']) }}" class="shrink-0 self-start sm:self-center">
             @if($placeholder)
-                <span class="flex h-20 w-20 items-center justify-center rounded-xl" style="background-color: var(--shop-surface-muted);">
-                    <img src="{{ asset('images/bhairav-mark.svg') }}" alt="" aria-hidden="true" class="h-8 w-8 opacity-[0.08]">
+                <span class="flex h-20 w-20 items-center justify-center rounded-xl fun-tint-{{ $cartTint }}" aria-hidden="true">
+                    <span class="fun-pet fun-pet-{{ $cartPet }}"></span>
                 </span>
             @else
                 <img

@@ -65,21 +65,23 @@
             @endforeach
 
             <div class="relative aspect-square overflow-hidden mb-3 product-gallery-main" data-fly-source>
-                @foreach($images as $index => $image)
-                    <label for="gallery-{{ $index }}" class="gallery-slide absolute inset-0 cursor-zoom-in @if($index > 0) opacity-0 @endif">
-                        <img
-                            src="{{ asset('storage/'.$image->path) }}"
-                            alt="{{ $image->alt_text ?? $product->name }}"
-                            class="w-full h-full object-cover"
-                        >
-                    </label>
-                @endforeach
+                <div class="relative w-full h-full overflow-hidden rounded-[20px]">
+                    @foreach($images as $index => $image)
+                        <label for="gallery-{{ $index }}" class="gallery-slide absolute inset-0 cursor-zoom-in">
+                            <img
+                                src="{{ asset('storage/'.$image->path) }}"
+                                alt="{{ $image->alt_text ?? $product->name }}"
+                                class="w-full h-full object-cover"
+                            >
+                        </label>
+                    @endforeach
+                </div>
             </div>
 
             @if($images->count() > 1)
-                <div class="flex gap-2 overflow-x-auto">
+                <div class="flex gap-2 overflow-x-auto gallery-thumbs pb-1">
                     @foreach($images as $index => $image)
-                        <label for="gallery-{{ $index }}" class="shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 border-transparent cursor-pointer gallery-thumb store-border-subtle">
+                        <label for="gallery-{{ $index }}" class="shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 border-transparent cursor-pointer gallery-thumb">
                             <img
                                 src="{{ asset('storage/'.$image->path) }}"
                                 alt=""
@@ -113,18 +115,22 @@
             <p class="mt-2 store-text-muted">{{ $product->short_description }}</p>
         @endif
 
-        <div class="mt-6" id="variant-info">
+        <div class="mt-6" id="variant-info" data-in-stock="{{ $product->inStock() ? '1' : '0' }}">
             <div class="product-price-panel">
-            <div class="product-card-price product-detail-price">
+            @if($shop->showsPrices())
+                <div class="product-card-price product-detail-price">
+                    @if($detailSavings > 0)
+                        <span class="product-card-price-sale">@npr($product->price)</span>
+                        <span class="product-card-price-compare">@npr($product->compare_price)</span>
+                    @else
+                        <span class="product-card-price-regular">@npr($product->price)</span>
+                    @endif
+                </div>
                 @if($detailSavings > 0)
-                    <span class="product-card-price-sale">@npr($product->price)</span>
-                    <span class="product-card-price-compare">@npr($product->compare_price)</span>
-                @else
-                    <span class="product-card-price-regular">@npr($product->price)</span>
+                    <p class="product-card-save">{{ __('Save') }} {{ MoneyHelper::formatCompact($detailSavings) }}</p>
                 @endif
-            </div>
-            @if($detailSavings > 0)
-                <p class="product-card-save">{{ __('Save') }} {{ MoneyHelper::formatCompact($detailSavings) }}</p>
+            @else
+                <p class="product-card-save">{{ __('Price on request') }}</p>
             @endif
             <p @class(['product-card-stock mt-3', 'product-card-stock--out' => ! $product->inStock()])>
                 <span class="product-card-stock-dot" aria-hidden="true"></span>
@@ -144,18 +150,26 @@
         </div>
 
         @if($product->variants->isNotEmpty())
-            @php $defaultVariant = $product->defaultPurchasableVariant(); @endphp
+            @php
+                $defaultVariant = $product->defaultPurchasableVariant();
+                $defaultAttrValueIds = $defaultVariant
+                    ? $defaultVariant->attributeValues->pluck('id')->all()
+                    : [];
+            @endphp
             <form class="mt-6 space-y-4" id="variant-picker">
                 @if($attributeGroups->isNotEmpty())
                     @foreach($attributeGroups as $group)
-                        <div>
+                        <div data-attr-group="{{ $loop->index }}">
                             <p class="text-sm font-semibold store-text mb-2">{{ $group['name'] }}</p>
                             <div class="flex flex-wrap gap-2">
                                 @foreach($group['values'] as $value)
+                                    @php $isSelectedAttr = in_array($value->id, $defaultAttrValueIds, true); @endphp
                                     <button
                                         type="button"
-                                        class="px-4 py-2 rounded-lg border store-border-subtle store-text-secondary text-sm font-medium hover:border-shop-primary transition variant-attr-btn"
+                                        class="px-4 py-2 rounded-lg border store-border-subtle store-text-secondary text-sm font-medium hover:border-shop-primary transition variant-attr-btn {{ $isSelectedAttr ? 'border-shop-primary bg-shop-primary text-white' : '' }}"
                                         data-value-id="{{ $value->id }}"
+                                        data-attr-group="{{ $loop->parent->index }}"
+                                        aria-pressed="{{ $isSelectedAttr ? 'true' : 'false' }}"
                                     >
                                         {{ $value->value }}
                                     </button>
@@ -199,8 +213,8 @@
                 @csrf
                 <input type="hidden" name="product_id" value="{{ $product->id }}">
                 <input type="hidden" name="variant_id" id="cart-variant-id" value="{{ ($product->variants->isNotEmpty() ? $product->defaultPurchasableVariant()?->id : null) ?? '' }}">
-                <div class="flex items-center gap-3">
-                    <div class="qty-inline" data-detail-qty>
+                <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                    <div class="qty-inline self-start sm:self-auto shrink-0" data-detail-qty>
                         <button type="button" data-qty-minus aria-label="Decrease quantity">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
                         </button>
@@ -209,28 +223,31 @@
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
                         </button>
                     </div>
-                </div>
-                <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                    <button
-                        type="submit"
-                        class="btn-primary px-8 py-3 rounded-[10px] font-semibold"
-                        @disabled(!$product->inStock())
-                    >
-                        {{ $product->inStock() ? __('Add to cart') : __('Out of stock') }}
-                    </button>
-                    <button
-                        type="button"
-                        class="btn-secondary px-8 py-3 rounded-[10px] font-semibold"
-                        data-buy-now-trigger
-                        @disabled(! $product->inStock())
-                    >
-                        {{ __('Buy now') }}
-                    </button>
+                    <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-1 sm:flex-row">
+                        <button
+                            type="submit"
+                            id="add-to-cart-btn"
+                            class="btn-primary px-7 py-3 rounded-[10px] font-semibold whitespace-nowrap sm:flex-1"
+                            @disabled(!$product->inStock())
+                        >
+                            {{ $product->inStock() ? __('Add to cart') : __('Out of stock') }}
+                        </button>
+                        <button
+                            type="button"
+                            class="btn-secondary px-7 py-3 rounded-[10px] font-semibold whitespace-nowrap sm:flex-1"
+                            data-buy-now-trigger
+                            @disabled(! $product->inStock())
+                        >
+                            {{ __('Buy now') }}
+                        </button>
+                    </div>
                 </div>
                 @if($product->hasActiveVariants())
                     <p id="variant-required-hint" class="mt-2 text-sm stock-out hidden">Please select an option before adding to cart.</p>
                 @endif
             </form>
+        @else
+            <x-shop.product-inquiry :product="$product" class="mt-8" />
         @endif
 
         <div class="mt-10 divide-y" style="border-color: var(--shop-border-subtle)">
@@ -246,18 +263,37 @@
                 </details>
             @endif
 
+            @php
+                $categorySignals = strtolower(implode(' ', array_filter([
+                    $product->category?->slug,
+                    $product->category?->name,
+                    $product->category?->parent?->slug,
+                    $product->category?->parent?->name,
+                ])));
+                $isFoodCategory = str_contains($categorySignals, 'food')
+                    || str_contains($categorySignals, 'treat')
+                    || str_contains($categorySignals, 'feed')
+                    || str_contains($categorySignals, 'diet')
+                    || str_contains($categorySignals, 'nutrition');
+            @endphp
+
             <details class="group py-4">
                 <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
-                    <span class="text-base font-semibold" style="font-family: var(--shop-font-display); color: var(--shop-text)">Feeding guide</span>
+                    <span class="text-base font-semibold" style="font-family: var(--shop-font-display); color: var(--shop-text)">{{ $isFoodCategory ? 'Feeding guide' : 'Care & usage guide' }}</span>
                     <svg class="h-4 w-4 shrink-0 transition group-open:rotate-180 store-text-muted" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
                     </svg>
                 </summary>
                 <div class="mt-3 text-sm leading-relaxed store-text-muted">
-                    {{-- TODO(client): replace with per-product feeding amounts. --}}
-                    Feed according to your pet's weight, age and activity level. Introduce any new food gradually over
-                    7 days, mixing it with the current diet. Keep fresh water available at all times. Ask our vet team
-                    in Banepa if you are unsure about portions.
+                    @if($isFoodCategory)
+                        Feed according to your pet's weight, age and activity level. Introduce any new food gradually over
+                        7 days, mixing it with the current diet. Keep fresh water available at all times. Ask our team
+                        in Banepa if you are unsure about portions.
+                    @else
+                        Check sizing, seams, and attachments regularly and replace worn items promptly. Clean with
+                        pet-safe mild soap and dry thoroughly—especially during Nepal's monsoon humidity. Store away
+                        from direct sun or moisture, or reach out to our Banepa team for sizing and care tips.
+                    @endif
                 </div>
             </details>
 
@@ -324,16 +360,11 @@
 
 @push('head')
 <style>
-    .gallery-radio:checked + .gallery-radio ~ .gallery-slide,
-    .gallery-radio:first-of-type:checked ~ .gallery-slide:first-of-type,
-    .gallery-radio:nth-of-type(2):checked ~ .gallery-slide:nth-of-type(2),
-    .gallery-radio:nth-of-type(3):checked ~ .gallery-slide:nth-of-type(3),
-    .gallery-radio:nth-of-type(4):checked ~ .gallery-slide:nth-of-type(4),
-    .gallery-radio:nth-of-type(5):checked ~ .gallery-slide:nth-of-type(5) { opacity: 1; z-index: 1; }
-    .gallery-slide { transition: opacity .2s; z-index: 0; }
-    .gallery-radio:nth-of-type(1):checked ~ div .gallery-thumb:nth-of-type(1),
-    .gallery-radio:nth-of-type(2):checked ~ div .gallery-thumb:nth-of-type(2),
-    .gallery-radio:nth-of-type(3):checked ~ div .gallery-thumb:nth-of-type(3) { border-color: var(--shop-primary); }
+    .gallery-slide { opacity: 0; transition: opacity .2s; z-index: 0; pointer-events: none; }
+    @for($i = 1; $i <= $images->count(); $i++)
+        .gallery-radio:nth-of-type({{ $i }}):checked ~ .product-gallery-main .gallery-slide:nth-of-type({{ $i }}) { opacity: 1; z-index: 1; pointer-events: auto; }
+        .gallery-radio:nth-of-type({{ $i }}):checked ~ .gallery-thumbs .gallery-thumb:nth-of-type({{ $i }}) { border-color: var(--shop-primary); }
+    @endfor
 </style>
 @endpush
 
@@ -351,12 +382,35 @@
     const variants = @json($variantsJson);
     const cartVariantInput = document.getElementById('cart-variant-id');
     const addForm = document.getElementById('product-add-to-cart-form');
+    const addToCartBtn = document.getElementById('add-to-cart-btn');
     const variantHint = document.getElementById('variant-required-hint');
+    const stickyAdd = document.querySelector('[data-sticky-add]');
+    const buyNowTriggers = [...document.querySelectorAll('[data-buy-now-trigger]')];
     const hasVariants = variants.length > 0;
+    const addToCartLabel = @json(__('Add to cart'));
+    const outOfStockLabel = @json(__('Out of stock'));
 
     function setCartVariant(id) {
         if (cartVariantInput) cartVariantInput.value = id ? String(id) : '';
         variantHint?.classList.add('hidden');
+    }
+
+    function syncPurchaseControls(inStock, labelWhenDisabled = outOfStockLabel) {
+        const available = Boolean(inStock);
+
+        if (addToCartBtn) {
+            addToCartBtn.disabled = !available;
+            addToCartBtn.textContent = available ? addToCartLabel : labelWhenDisabled;
+        }
+
+        if (stickyAdd) {
+            stickyAdd.disabled = !available;
+            stickyAdd.textContent = available ? addToCartLabel : labelWhenDisabled;
+        }
+
+        buyNowTriggers.forEach((btn) => {
+            btn.disabled = !available;
+        });
     }
 
     document.querySelectorAll('.variant-option-btn').forEach(btn => {
@@ -369,25 +423,44 @@
         });
     });
 
-    const selected = new Set();
+    const attrGroupCount = document.querySelectorAll('#variant-picker [data-attr-group]').length;
+    const selectedByGroup = new Map();
+
     document.querySelectorAll('.variant-attr-btn').forEach(btn => {
+        const groupKey = btn.dataset.attrGroup || btn.closest('[data-attr-group]')?.dataset.attrGroup || '';
+        if (btn.getAttribute('aria-pressed') === 'true' || btn.classList.contains('bg-shop-primary')) {
+            selectedByGroup.set(groupKey, Number.parseInt(btn.dataset.valueId, 10));
+        }
+
         btn.addEventListener('click', () => {
-            const group = btn.closest('div').previousElementSibling.textContent.trim();
-            document.querySelectorAll('.variant-attr-btn').forEach(b => {
-                if (b.closest('div').previousElementSibling.textContent.trim() === group) {
-                    b.classList.remove('border-shop-primary', 'bg-shop-primary', 'text-white');
-                }
+            document.querySelectorAll(`.variant-attr-btn[data-attr-group="${groupKey}"]`).forEach(b => {
+                b.classList.remove('border-shop-primary', 'bg-shop-primary', 'text-white');
+                b.setAttribute('aria-pressed', 'false');
             });
             btn.classList.add('border-shop-primary', 'bg-shop-primary', 'text-white');
-            selected.add(parseInt(btn.dataset.valueId));
+            btn.setAttribute('aria-pressed', 'true');
+            selectedByGroup.set(groupKey, Number.parseInt(btn.dataset.valueId, 10));
 
-            const match = variants.find(v =>
-                v.attribute_value_ids.length === selected.size &&
-                v.attribute_value_ids.every(id => selected.has(id))
-            );
+            const selectedIds = Array.from(selectedByGroup.values());
+            const match = selectedByGroup.size === attrGroupCount
+                ? variants.find(v =>
+                    v.attribute_value_ids.length === selectedIds.length &&
+                    v.attribute_value_ids.every(id => selectedIds.includes(id))
+                )
+                : null;
+
             if (match) {
                 setCartVariant(match.id);
-                htmx.ajax('GET', '{{ route('products.variant', $product->slug) }}?variant_id=' + match.id, '#variant-info');
+                syncPurchaseControls(match.in_stock);
+                if (window.htmx) {
+                    htmx.ajax('GET', '{{ route('products.variant', $product->slug) }}?variant_id=' + match.id, {
+                        target: '#variant-info',
+                        swap: 'outerHTML',
+                    });
+                }
+            } else {
+                setCartVariant('');
+                syncPurchaseControls(false);
             }
         });
     });
@@ -399,8 +472,6 @@
         }
     });
 
-    const stickyAdd = document.querySelector('[data-sticky-add]');
-    const buyNowTriggers = [...document.querySelectorAll('[data-buy-now-trigger]')];
     const checkoutUrl = @json(route('checkout.show'));
 
     const submitAddForm = (buyNow = false) => {
@@ -438,6 +509,15 @@
         if (detailQtyInput) {
             detailQtyInput.value = String(Math.min(99, (Number.parseInt(detailQtyInput.value, 10) || 1) + 1));
         }
+    });
+
+    document.body.addEventListener('htmx:afterSwap', (event) => {
+        if (event.detail.target?.id !== 'variant-info') {
+            return;
+        }
+
+        const inStock = event.detail.target.dataset.inStock !== '0';
+        syncPurchaseControls(inStock);
     });
 
     document.body.addEventListener('htmx:afterRequest', (event) => {

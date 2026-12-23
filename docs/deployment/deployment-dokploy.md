@@ -11,7 +11,7 @@ The **Flutter Android app** is not hosted on the server — it is built separate
 | Component | How |
 |-----------|-----|
 | Web storefront | Laravel (`/`) |
-| Admin panel | Filament (`/parrot`) |
+| Admin panel | Filament (`/admin`) |
 | Mobile API | Laravel (`/api/v1`) |
 | Database | MySQL 8 (bundled in `docker-compose.yml`) |
 | Cache / sessions / queues | Redis 7 (bundled in `docker-compose.yml`) |

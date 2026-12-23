@@ -10,7 +10,7 @@
 
 @if($hasCarousel)
 <section
-    class="card overflow-hidden mb-12 relative"
+    class="hero-carousel-card overflow-hidden mb-12 relative"
     data-hero-carousel
     data-hero-autoplay="{{ $slides->count() > 1 ? '6000' : '0' }}"
     role="region"
@@ -47,31 +47,19 @@
     </div>
 
     @if($slides->count() > 1)
-        <div class="absolute inset-y-0 left-0 right-0 z-10 hidden items-center justify-between pointer-events-none px-2 md:flex md:px-4">
+        <div class="hero-controls pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-3 px-6 pb-4 pt-2 sm:px-8 lg:px-12 lg:pb-5">
             <button
                 type="button"
-                class="hero-carousel-btn"
+                class="hero-carousel-btn shrink-0"
                 aria-label="Previous slide"
                 data-hero-prev
             >
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                 </svg>
             </button>
-            <button
-                type="button"
-                class="hero-carousel-btn"
-                aria-label="Next slide"
-                data-hero-next
-            >
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                </svg>
-            </button>
-        </div>
 
-        <div class="relative z-10 px-4" role="tablist" aria-label="Choose slide">
-            <div class="flex items-center justify-center gap-1 pb-3">
+            <div class="flex flex-wrap items-center justify-center gap-1" role="tablist" aria-label="Choose slide">
                 @foreach($slides as $i => $slide)
                     <button
                         type="button"
@@ -87,11 +75,22 @@
                     </button>
                 @endforeach
             </div>
+
+            <button
+                type="button"
+                class="hero-carousel-btn shrink-0"
+                aria-label="Next slide"
+                data-hero-next
+            >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+            </button>
         </div>
     @endif
 </section>
 @elseif($hasBrandingFallback)
-<section class="card overflow-hidden mb-12" data-hero-carousel data-hero-fallback="branding">
+<section class="hero-carousel-card overflow-hidden mb-12 relative" data-hero-carousel data-hero-fallback="branding">
     @include('components.shop.hero-slide-panel', [
         'eyebrow' => 'Banepa · Kavre · Nepal',
         'headline' => $shop->name,
@@ -99,13 +98,13 @@
         'imageUrl' => $shop->heroImageUrl(),
         'ctaLabel' => 'Shop pet supplies',
         'ctaHref' => route('products.index'),
-        'secondaryCtaLabel' => 'Pet care',
-        'secondaryCtaHref' => '#care',
+        'secondaryCtaLabel' => 'Browse by pet',
+        'secondaryCtaHref' => '#categories',
         'shop' => $shop,
     ])
 </section>
 @else
-<section class="card overflow-hidden mb-12" data-hero-carousel data-hero-fallback="static">
+<section class="hero-carousel-card overflow-hidden mb-12 relative" data-hero-carousel data-hero-fallback="static">
     @include('components.shop.hero-slide-panel', [
         'eyebrow' => 'Banepa · Kavre · Nepal',
         'headline' => $shop->name,
@@ -113,8 +112,8 @@
         'imageUrl' => null,
         'ctaLabel' => 'Shop pet supplies',
         'ctaHref' => route('products.index'),
-        'secondaryCtaLabel' => 'Pet care',
-        'secondaryCtaHref' => '#care',
+        'secondaryCtaLabel' => 'Browse by pet',
+        'secondaryCtaHref' => '#categories',
         'shop' => $shop,
     ])
 </section>

@@ -52,7 +52,7 @@
                 hx-trigger="change from:#shop-sort"
                 class="catalog-sort-form flex-1 sm:flex-none"
             >
-                @foreach(request()->only('q', 'category', 'tag', 'min_price', 'max_price', 'in_stock') as $key => $value)
+                @foreach(request()->only('q', 'category', 'tag', 'min_price', 'max_price', 'in_stock', 'on_sale') as $key => $value)
                     @if($value)
                         <input type="hidden" name="{{ $key }}" value="{{ $value }}">
                     @endif
@@ -193,7 +193,7 @@
             return;
         }
 
-        if (event.target.closest('[data-filter-category], [data-filter-tag], [data-filter-stock-toggle]')) {
+        if (event.target.closest('[data-filter-category], [data-filter-tag], [data-filter-stock-toggle], [data-filter-sale-toggle]')) {
             setShopFiltersOpen(false);
         }
     });
@@ -245,6 +245,16 @@
         return new URL(window.location.href).searchParams.get('in_stock') === '1';
     }
 
+    function getSaleFilterState(catalogEl) {
+        const catalog = catalogEl || document.getElementById('shop-catalog');
+
+        if (catalog?.dataset.onSale !== undefined) {
+            return catalog.dataset.onSale === '1';
+        }
+
+        return new URL(window.location.href).searchParams.get('on_sale') === '1';
+    }
+
     function catalogTitleFromParams(params) {
         const search = params.get('q');
 
@@ -262,7 +272,8 @@
         const searchParams = params || new URL(window.location.href).searchParams;
         const category = searchParams.get('category') || '';
         const tag = searchParams.get('tag') || '';
-        const inStock = getStockFilterState(catalogEl);
+        const inStock = params ? searchParams.get('in_stock') === '1' : getStockFilterState(catalogEl);
+        const onSale = params ? searchParams.get('on_sale') === '1' : getSaleFilterState(catalogEl);
 
         document.querySelectorAll('[data-filter-category]').forEach((link) => {
             link.classList.toggle('filter-link-active', link.dataset.filterCategory === category);
@@ -274,6 +285,7 @@
         });
 
         setStockToggleState(inStock);
+        setSaleToggleState(onSale);
     }
 
     function syncCatalogChromeFromParams(params, { updateTitle = true } = {}) {
@@ -326,7 +338,7 @@
         syncStockFilterForms(active);
     }
 
-    function syncStockFilterForms(inStock) {
+    function syncFilterFormParam(paramName, active) {
         ['shop-filters-desktop', 'shop-filters-mobile'].forEach((formId) => {
             const form = document.getElementById(formId);
 
@@ -334,15 +346,15 @@
                 return;
             }
 
-            const existing = form.querySelector('input[name="in_stock"]');
+            const existing = form.querySelector(`input[name="${paramName}"]`);
 
-            if (inStock) {
+            if (active) {
                 if (existing) {
                     existing.value = '1';
                 } else {
                     const input = document.createElement('input');
                     input.type = 'hidden';
-                    input.name = 'in_stock';
+                    input.name = paramName;
                     input.value = '1';
                     form.appendChild(input);
                 }
@@ -352,8 +364,35 @@
         });
     }
 
+    function syncStockFilterForms(inStock) {
+        syncFilterFormParam('in_stock', inStock);
+    }
+
+    function setSaleToggleState(active) {
+        document.querySelectorAll('[data-filter-sale-toggle]').forEach((toggle) => {
+            toggle.classList.toggle('filter-stock-toggle-active', active);
+            toggle.setAttribute('aria-checked', active ? 'true' : 'false');
+
+            const box = toggle.querySelector('.filter-stock-toggle-box');
+
+            if (box) {
+                box.innerHTML = active ? stockToggleCheckIcon : '';
+            }
+        });
+
+        syncSaleFilterForms(active);
+    }
+
+    function syncSaleFilterForms(onSale) {
+        syncFilterFormParam('on_sale', onSale);
+    }
+
     function isStockFilterActive() {
         return getStockFilterState();
+    }
+
+    function isSaleFilterActive() {
+        return getSaleFilterState();
     }
 
     function syncShopCatalogMeta(catalog) {
@@ -430,6 +469,40 @@
             indicator: '#catalog-loading',
         }).finally(() => {
             document.querySelectorAll('[data-filter-stock-toggle]').forEach((btn) => {
+                btn.removeAttribute('aria-busy');
+            });
+        });
+    });
+
+    document.body.addEventListener('click', (event) => {
+        const toggle = event.target.closest('[data-filter-sale-toggle]');
+
+        if (! toggle) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const turningOn = ! isSaleFilterActive();
+        const url = buildProductsFilterUrl({ on_sale: turningOn ? '1' : null });
+
+        document.querySelectorAll('[data-filter-sale-toggle]').forEach((btn) => {
+            btn.setAttribute('aria-busy', 'true');
+        });
+
+        if (! window.htmx) {
+            window.location.href = url;
+
+            return;
+        }
+
+        window.htmx.ajax('GET', url, {
+            target: '#shop-catalog',
+            swap: 'outerHTML swap:200ms settle:200ms',
+            push: true,
+            indicator: '#catalog-loading',
+        }).finally(() => {
+            document.querySelectorAll('[data-filter-sale-toggle]').forEach((btn) => {
                 btn.removeAttribute('aria-busy');
             });
         });

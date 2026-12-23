@@ -23,12 +23,14 @@ class ProductController extends Controller
     public function index(Request $request, ShopContext $shopContext)
     {
         $shop = $shopContext->get();
+        $onSale = $request->boolean('on_sale');
         $filters = [
             'category_slug' => $request->get('category'),
             'min_price' => $request->get('min_price'),
             'max_price' => $request->get('max_price'),
             'tag' => $request->get('tag'),
             'in_stock' => $request->boolean('in_stock'),
+            'on_sale' => $onSale,
             'sort' => $request->get('sort', 'newest'),
         ];
 
@@ -38,6 +40,7 @@ class ProductController extends Controller
             $result = $this->searchService->search($shopContext->id(), [
                 'q' => $request->get('q'),
                 'category' => $request->get('category'),
+                'on_sale' => $onSale,
                 'sort' => $request->get('sort', 'newest'),
             ]);
             $products = $result->query->paginate(15);
@@ -65,11 +68,13 @@ class ProductController extends Controller
             $request->filled('tag') ? 1 : 0,
             $request->filled('min_price') || $request->filled('max_price') ? 1 : 0,
             $request->boolean('in_stock') ? 1 : 0,
+            $onSale ? 1 : 0,
             $sort !== 'newest' ? 1 : 0,
         ])->sum();
 
         $queryParams = fn (array $overrides = []) => array_filter(array_merge(
             $request->only('q', 'category', 'sort', 'tag', 'min_price', 'max_price', 'in_stock'),
+            $onSale ? ['on_sale' => 1] : [],
             $overrides,
         ), fn ($value) => $value !== null && $value !== '' && $value !== false);
 
@@ -83,6 +88,7 @@ class ProductController extends Controller
                 $sort,
                 $sortLabels,
                 $activeFilterCount,
+                $onSale,
                 $queryParams,
             ));
         }
@@ -136,6 +142,7 @@ class ProductController extends Controller
             'sort',
             'sortLabels',
             'activeFilterCount',
+            'onSale',
             'queryParams',
         ));
     }
@@ -184,6 +191,7 @@ class ProductController extends Controller
         string $sort,
         array $sortLabels,
         int $activeFilterCount,
+        bool $onSale,
         callable $queryParams,
     ): array {
         $activeCategory = $request->filled('category')
@@ -218,6 +226,7 @@ class ProductController extends Controller
             'sort',
             'sortLabels',
             'activeFilterCount',
+            'onSale',
             'queryParams',
         );
     }

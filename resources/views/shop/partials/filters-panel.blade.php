@@ -17,7 +17,7 @@
     $linkClass = $isDrawer ? 'filter-link filter-link-touch' : 'filter-link';
 
     $queryParams = fn (array $overrides = []) => array_filter(array_merge(
-        request()->only('q', 'category', 'sort', 'tag', 'min_price', 'max_price', 'in_stock'),
+        request()->only('q', 'category', 'sort', 'tag', 'min_price', 'max_price', 'in_stock', 'on_sale'),
         $overrides,
     ), fn ($value) => $value !== null && $value !== '' && $value !== false);
 @endphp
@@ -33,7 +33,7 @@
     hx-indicator="#catalog-loading"
     class="space-y-0"
 >
-    @foreach(request()->only('q', 'category', 'sort', 'tag', 'in_stock') as $key => $value)
+    @foreach(request()->only('q', 'category', 'sort', 'tag', 'in_stock', 'on_sale') as $key => $value)
         @if($value !== null && $value !== '' && $value !== false)
             <input type="hidden" name="{{ $key }}" value="{{ $value }}">
         @endif
@@ -199,9 +199,10 @@
     </div>
 </form>
 
-<div class="filter-section filter-section-last">
+<div class="filter-section filter-section-last space-y-2.5">
     @php
         $inStockActive = request()->boolean('in_stock');
+        $onSaleActive = request()->boolean('on_sale');
     @endphp
     <button
         type="button"
@@ -216,5 +217,20 @@
             @endif
         </span>
         <span>In stock only</span>
+    </button>
+
+    <button
+        type="button"
+        class="filter-stock-toggle {{ $onSaleActive ? 'filter-stock-toggle-active' : '' }}"
+        data-filter-sale-toggle
+        aria-checked="{{ $onSaleActive ? 'true' : 'false' }}"
+        role="checkbox"
+    >
+        <span class="filter-stock-toggle-box" aria-hidden="true">
+            @if($onSaleActive)
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            @endif
+        </span>
+        <span>On sale</span>
     </button>
 </div>

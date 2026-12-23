@@ -292,10 +292,11 @@ class ShopForm
                 ->tel()
                 ->maxLength(255),
             TextInput::make('inquiry_whatsapp')
-                ->label('WhatsApp for inquiries')
+                ->label('WhatsApp contact number')
                 ->tel()
                 ->maxLength(20)
-                ->helperText('Used on catalog-only stores for “Chat on WhatsApp”. Falls back to support phone if empty.'),
+                ->placeholder('9779801122334')
+                ->helperText('Powers the floating WhatsApp contact button and product inquiries. Include country code (e.g. 9779801122334) — 10-digit Nepal mobile numbers auto-prefix 977. Falls back to support phone if empty.'),
             Section::make('Social media')
                 ->description('Optional profile URLs. Leave blank to hide that icon in the storefront footer.')
                 ->schema(self::socialLinksSchema())

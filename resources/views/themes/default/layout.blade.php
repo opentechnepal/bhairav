@@ -12,7 +12,7 @@
         <x-seo :data="$seo" />
     @endisset
     @stack('head')
-    <link rel="icon" href="{{ $shop->faviconUrl() ?? asset('images/bhairav-mark.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ $shop->faviconUrl() ?? asset('images/bhairav-mark.svg?v=2') }}" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=fredoka:400,500,600,700|nunito:400,600,700,800&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -25,17 +25,16 @@
 </head>
 <body class="antialiased">
 
-    <div class="text-[11px] tracking-[0.18em] uppercase text-white/80"
-         style="background: var(--shop-secondary, #1D1D1D)">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-nowrap items-center justify-center gap-x-4 sm:gap-x-6 whitespace-nowrap"
+    <div class="bg-[#F6E8DA] text-[#3D2B24] border-b border-[#EAD7C5] dark:bg-[#261E20] dark:text-[#F5EAE2] dark:border-[#3A2E31] text-xs font-medium">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-nowrap items-center justify-center gap-x-3 sm:gap-x-4 whitespace-nowrap"
              style="font-family: var(--shop-font-display)">
-            <span>Banepa · Kavre</span>
-            <img src="{{ asset('images/playful/paw.svg') }}" alt="" aria-hidden="true" class="hidden h-2.5 w-2.5 opacity-40 sm:block">
+            <span>Banepa, Kavre</span>
+            <img src="{{ asset('images/playful/paw.svg') }}" alt="" aria-hidden="true" class="hidden h-2.5 w-2.5 opacity-35 dark:invert dark:opacity-45 sm:block">
             <span class="hidden sm:inline">Sun–Fri 10:00–18:00 NPT</span>
-            <img src="{{ asset('images/playful/paw.svg') }}" alt="" aria-hidden="true" class="hidden h-2.5 w-2.5 opacity-40 md:block">
-            <span class="hidden md:inline">Kathmandu Valley delivery</span>
-            <img src="{{ asset('images/playful/paw.svg') }}" alt="" aria-hidden="true" class="hidden h-2.5 w-2.5 opacity-40 min-[380px]:block">
-            <span class="hidden min-[380px]:inline">Cash on delivery</span>
+            <img src="{{ asset('images/playful/paw.svg') }}" alt="" aria-hidden="true" class="hidden h-2.5 w-2.5 opacity-35 dark:invert dark:opacity-45 lg:block">
+            <span class="hidden lg:inline">Kathmandu Valley 1–2 day delivery</span>
+            <img src="{{ asset('images/playful/paw.svg') }}" alt="" aria-hidden="true" class="hidden h-2.5 w-2.5 opacity-35 dark:invert dark:opacity-45 min-[400px]:block">
+            <span class="hidden min-[400px]:inline">eSewa, Khalti &amp; Cash on Delivery</span>
         </div>
     </div>
 
@@ -64,6 +63,7 @@
     <div id="toast-area" aria-live="polite" aria-atomic="true"></div>
 
     <x-shop.scroll-ui />
+    <x-shop.whatsapp-fab :shop="$shop" />
     <x-shop.scroll-mascot />
 
     @stack('overlays')

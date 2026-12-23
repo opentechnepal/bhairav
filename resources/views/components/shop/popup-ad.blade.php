@@ -31,9 +31,14 @@
             </button>
 
             <div class="popup-ad-header">
-                <span class="popup-ad-badge">Hot deal</span>
+                <span class="popup-ad-badge">
+                    <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 13.5c-2.6 0-5.2 2.1-5.8 4.6-.4 1.6.8 2.9 2.4 2.9 1.1 0 2.1-.5 3.4-.5s2.3.5 3.4.5c1.6 0 2.8-1.3 2.4-2.9-.6-2.5-3.2-4.6-5.8-4.6zM6.5 11.5c1.2 0 2.1-1.3 2.1-2.8S7.7 5.9 6.5 5.9 4.4 7.2 4.4 8.7s.9 2.8 2.1 2.8zm3.7-2.7c1.2 0 2.1-1.4 2.1-3s-.9-3-2.1-3-2.1 1.4-2.1 3 .9 3 2.1 3zm3.6 0c1.2 0 2.1-1.4 2.1-3s-.9-3-2.1-3-2.1 1.4-2.1 3 .9 3 2.1 3zm3.7 2.7c1.2 0 2.1-1.3 2.1-2.8s-.9-2.8-2.1-2.8-2.1 1.3-2.1 2.8.9 2.8 2.1 2.8z"/>
+                    </svg>
+                    <span>Special offer</span>
+                </span>
                 <h2 class="popup-ad-title">{{ $popupAd->title }}</h2>
-                <p class="popup-ad-sub">Exclusive offer from Bhairav Pet Products</p>
+                <p class="popup-ad-sub">Exclusive offer from {{ $shop?->name ?? config('app.name', 'Bhairav Pet Products') }}</p>
             </div>
 
             <a href="{{ $popupAd->ctaHref() }}" class="popup-ad-image-link block" data-popup-dismiss>

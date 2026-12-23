@@ -173,8 +173,8 @@ body.storefront-idle .scroll-mascot .mascot-bob {
 
 .back-to-top {
     position: fixed;
-    right: 16px;
-    bottom: 100px;
+    right: 24px;
+    bottom: 84px;
     z-index: 41;
     display: inline-flex;
     align-items: center;
@@ -202,28 +202,118 @@ html.dark .back-to-top {
     pointer-events: auto;
 }
 
-/* Reveals */
-.scroll-reveal {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0);
+.whatsapp-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 41;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 9999px;
+    background-color: #25D366;
+    color: #ffffff;
+    box-shadow: 0 10px 24px -6px rgba(37, 211, 102, 0.45);
+    text-decoration: none;
     transition:
-        opacity var(--dur-slow) var(--ease-out),
-        transform var(--dur-slow) var(--ease-out);
-    transition-delay: calc(var(--reveal-index, 0) * var(--stagger-step, 70ms));
+        background-color var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out),
+        box-shadow var(--dur-fast) var(--ease-out);
 }
 
-.scroll-reveal.is-visible {
-    opacity: 1;
+.whatsapp-fab:hover {
+    background-color: #1EBE5B;
+    color: #ffffff;
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 14px 28px -6px rgba(37, 211, 102, 0.52);
+}
+
+.whatsapp-fab:active {
     transform: translate3d(0, 0, 0);
 }
 
-.scroll-reveal .section-title {
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path var(--dur-slow) var(--ease-out);
+.whatsapp-fab:focus-visible {
+    outline: 2px solid var(--shop-primary);
+    outline-offset: 3px;
 }
 
+.whatsapp-fab-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.whatsapp-fab-label {
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translate3d(4px, -50%, 0);
+    padding: 6px 12px;
+    border: 1px solid var(--shop-border);
+    border-radius: 9999px;
+    background-color: var(--shop-surface);
+    color: var(--shop-text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px -6px rgba(27, 22, 20, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+html.dark .whatsapp-fab-label {
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+}
+
+.whatsapp-fab:hover .whatsapp-fab-label,
+.whatsapp-fab:focus-visible .whatsapp-fab-label {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+}
+
+@media (max-width: 1023px) {
+    .whatsapp-fab {
+        right: 16px;
+        bottom: calc(var(--mobile-tabbar-h, 64px) + 14px + env(safe-area-inset-bottom, 0px));
+        width: 48px;
+        height: 48px;
+    }
+
+    .whatsapp-fab-label {
+        display: none;
+    }
+
+    .back-to-top {
+        right: 18px;
+        bottom: calc(var(--mobile-tabbar-h, 64px) + 72px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (max-width: 767px) {
+    body:has(.product-sticky-cart) .whatsapp-fab {
+        bottom: calc(74px + 14px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body:has(.product-sticky-cart) .back-to-top {
+        bottom: calc(74px + 72px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* Reveals — headings, category cards, and product cards stay immediately crisp and visible */
+.scroll-reveal,
+.scroll-reveal.is-visible,
+[data-reveal] {
+    opacity: 1;
+    transform: none;
+}
+
+.scroll-reveal .section-title,
 .scroll-reveal.is-visible .section-title {
-    clip-path: inset(0 0 0 0);
+    clip-path: none;
 }
 
 /* Hero headline: transform-only mask. Text stays painted for LCP. */
@@ -294,7 +384,8 @@ html.dark .back-to-top {
 @media print {
     .scroll-mascot,
     .scroll-progress,
-    .back-to-top {
+    .back-to-top,
+    .whatsapp-fab {
         display: none !important;
     }
 }
@@ -344,9 +435,15 @@ html.dark .back-to-top {
     .checkmark-circle-bg,
     .checkmark-check,
     .is-shaking,
-    .back-to-top {
+    .back-to-top,
+    .whatsapp-fab,
+    .whatsapp-fab-label {
         animation: none !important;
         transition: none !important;
+    }
+
+    .whatsapp-fab:hover {
+        transform: none;
     }
 
     .scroll-reveal {

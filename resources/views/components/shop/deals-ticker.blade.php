@@ -3,11 +3,11 @@
 @php
     $shipping = \App\Helpers\MoneyHelper::format($shop->shipping_flat_rate);
     $items = [
-        ['text' => __('New arrivals every week'), 'badge' => 'NEW', 'tone' => 'new'],
-        ['text' => __('Flat shipping :amount nationwide', ['amount' => $shipping]), 'badge' => null, 'tone' => null],
-        ['text' => __('Pay with eSewa or Khalti'), 'badge' => 'HOT', 'tone' => 'hot'],
-        ['text' => __('Food, litter & everyday care'), 'badge' => null, 'tone' => null],
-        ['text' => __('Vet, boarding & training in Banepa'), 'badge' => 'CARE', 'tone' => 'sale'],
+        ['text' => __('Fresh stock every week'), 'badge' => 'FRESH', 'tone' => 'new'],
+        ['text' => __('Flat shipping :amount across Nepal', ['amount' => $shipping]), 'badge' => null, 'tone' => null],
+        ['text' => __('Pay with eSewa, Khalti or COD'), 'badge' => 'NEPAL', 'tone' => 'hot'],
+        ['text' => __('Food, treats, litter & everyday care'), 'badge' => null, 'tone' => null],
+        ['text' => __('Trusted pet store in Banepa, Kavre'), 'badge' => 'CARE', 'tone' => 'sale'],
     ];
 
     $line = collect($items)->map(function ($item) {

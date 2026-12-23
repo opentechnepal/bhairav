@@ -7,7 +7,7 @@
 
 <button
     type="button"
-    class="inline-flex items-center justify-center rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50"
+    class="inline-flex items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--shop-danger,#dc2626)_40%,var(--shop-border))] bg-[var(--shop-surface)] px-4 py-2.5 text-sm font-medium text-red-600 dark:text-red-400 transition hover:bg-[color-mix(in_srgb,var(--shop-danger,#dc2626)_10%,transparent)]"
     onclick="document.getElementById(@js($dialogId)).showModal()"
 >
     Cancel order
@@ -19,12 +19,12 @@
 
         <div class="cancel-order-dialog-header">
             <div>
-                <h2 id="{{ $dialogId }}-title" class="text-lg font-semibold text-gray-900">Cancel this order?</h2>
-                <p class="mt-1 text-sm text-gray-500">This cannot be undone. Tell us why you are cancelling (optional).</p>
+                <h2 id="{{ $dialogId }}-title" class="text-lg font-semibold text-[var(--shop-text)]">Cancel this order?</h2>
+                <p class="mt-1 text-sm text-[var(--shop-text-muted)]">This cannot be undone. Tell us why you are cancelling (optional).</p>
             </div>
             <button
                 type="button"
-                class="rounded-lg p-2 text-gray-400 transition hover:bg-stone-100 hover:text-gray-600"
+                class="rounded-lg p-2 text-[var(--shop-text-muted)] transition hover:bg-[var(--shop-hover)] hover:text-[var(--shop-text)]"
                 aria-label="Close"
                 onclick="this.closest('dialog').close()"
             >
@@ -47,7 +47,7 @@
         </fieldset>
 
         <div>
-            <label for="{{ $dialogId }}-note" class="block text-sm font-medium text-gray-700">Additional notes (optional)</label>
+            <label for="{{ $dialogId }}-note" class="block text-sm font-medium text-[var(--shop-text-secondary)]">Additional notes (optional)</label>
             <textarea
                 id="{{ $dialogId }}-note"
                 name="reason_note"

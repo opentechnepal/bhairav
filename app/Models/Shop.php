@@ -193,6 +193,10 @@ class Shop extends Model
             return null;
         }
 
+        if (strlen($digits) === 10 && str_starts_with($digits, '9')) {
+            $digits = '977'.$digits;
+        }
+
         $url = 'https://wa.me/'.$digits;
 
         if (filled($message)) {

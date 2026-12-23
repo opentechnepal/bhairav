@@ -26,14 +26,6 @@
     @endif
 </div>
 
-@if(session('success'))
-    <x-alert type="success" class="mt-6">{{ session('success') }}</x-alert>
-@endif
-
-@if(session('error'))
-    <x-alert type="error" class="mt-6">{{ session('error') }}</x-alert>
-@endif
-
 @if($order->hasFailedPayment())
     <x-alert type="warning" class="mt-6">
         Your payment did not go through. You can try paying again below, or cancel the order if you no longer want it.
@@ -56,10 +48,10 @@
         <dl class="text-sm space-y-2">
             <div class="flex justify-between"><dt class="store-text-muted">Subtotal</dt><dd>@npr($order->subtotal)</dd></div>
             @if($order->discount_amount > 0)
-                <div class="flex justify-between text-green-700"><dt>Discount</dt><dd>−@npr($order->discount_amount)</dd></div>
+                <div class="flex justify-between text-[#15803d] dark:text-[#86efac]"><dt>Discount</dt><dd>−@npr($order->discount_amount)</dd></div>
             @endif
             <div class="flex justify-between"><dt class="store-text-muted">Shipping</dt><dd>@npr($order->shipping_amount)</dd></div>
-            <div class="flex justify-between font-semibold text-base pt-2 border-t"><dt>Total</dt><dd>@npr($order->total)</dd></div>
+            <div class="flex justify-between font-semibold text-base pt-2 border-t border-[var(--shop-border)] store-text"><dt>Total</dt><dd>@npr($order->total)</dd></div>
             <div class="flex justify-between pt-2"><dt class="store-text-muted">Payment</dt><dd>{{ ucfirst(str_replace('_', ' ', $order->payment_method ?? 'cod')) }}</dd></div>
             @if($order->payment_status)
                 <div class="flex justify-between"><dt class="store-text-muted">Payment status</dt><dd>{{ $order->payment_status->getLabel() }}</dd></div>
@@ -70,7 +62,7 @@
 
 <div class="card p-6 mt-8">
     <h2 class="font-semibold mb-4">Items</h2>
-    <ul class="divide-y divide-gray-100">
+    <ul class="divide-y divide-[var(--shop-border-subtle)]">
         @foreach($order->items as $item)
             <li class="flex items-center gap-4 py-4">
                 @if($item->product?->displayImageUrl())

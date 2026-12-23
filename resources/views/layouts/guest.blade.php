@@ -2,13 +2,13 @@
     $authShop = $shop ?? app(\App\Support\ShopResolver::class)->resolveDefault();
 
     $shopName = $authShop?->name ?? config('app.name', 'Bhairav Pet Products');
-    $shopTagline = $authShop?->tagline ?? 'Pet care, supplies, and boarding in Kathmandu';
+    $shopTagline = $authShop?->tagline ?? 'Pet supplies & care from Banepa, Kavre — delivered across Kathmandu Valley & Nepal';
 
     $cssVars = $authShop?->cssVariables() ?? [
-        '--shop-primary' => '#0f766e',
-        '--shop-secondary' => '#115e59',
-        '--shop-accent' => '#f59e0b',
-        '--shop-font' => 'Figtree, ui-sans-serif, system-ui, sans-serif',
+        '--shop-primary' => '#D91E36',
+        '--shop-secondary' => '#1B1618',
+        '--shop-accent' => '#FFB020',
+        '--shop-font' => 'Nunito, ui-sans-serif, system-ui, sans-serif',
     ];
 @endphp
 <!DOCTYPE html>
@@ -23,8 +23,9 @@
 
         <title>{{ $shopName }} — {{ __('Account') }}</title>
 
+        <link rel="icon" href="{{ $authShop?->faviconUrl() ?? asset('images/bhairav-mark.svg?v=2') }}" type="image/svg+xml">
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700|oswald:400,500,600,700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=fredoka:400,500,600,700|nunito:400,600,700,800&display=swap" rel="stylesheet" />
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
@@ -55,8 +56,8 @@
                         <img
                             src="{{ $authShop?->logoUrl() ?? asset('images/bhairav-mark.svg') }}"
                             alt="{{ $shopName }}"
-                            class="h-28 w-28 object-contain rounded-full p-3"
-                            width="280"
+                            class="h-28 w-28 object-contain rounded-full p-3 bg-[#FFF8F0]/95 shadow-sm"
+                            width="112"
                             height="112"
                         />
                     </a>

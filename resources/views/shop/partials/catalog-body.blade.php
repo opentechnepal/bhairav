@@ -8,7 +8,8 @@
      data-total="{{ $products->total() }}"
      data-title="{{ $catalogTitle }}"
      data-active-filters="{{ $activeFilterCount }}"
-     data-in-stock="{{ request()->boolean('in_stock') ? '1' : '0' }}">
+     data-in-stock="{{ request()->boolean('in_stock') ? '1' : '0' }}"
+     data-on-sale="{{ request()->boolean('on_sale') ? '1' : '0' }}">
     @if($activeFilterCount > 0)
         <div id="active-filters" class="mb-6 flex flex-wrap items-center gap-2">
             <span class="text-sm store-text-muted">Active:</span>
@@ -44,6 +45,22 @@
             @if(request()->boolean('in_stock'))
                 <a href="{{ route('products.index', $queryParams(['in_stock' => null])) }}" class="filter-chip">
                     In stock
+                    <span aria-hidden="true">×</span>
+                </a>
+            @endif
+
+            @if(request()->boolean('on_sale'))
+                @php $clearSaleUrl = route('products.index', $queryParams(['on_sale' => null])); @endphp
+                <a
+                    href="{{ $clearSaleUrl }}"
+                    class="filter-chip"
+                    hx-get="{{ $clearSaleUrl }}"
+                    hx-target="#shop-catalog"
+                    hx-swap="outerHTML swap:200ms settle:200ms"
+                    hx-push-url="true"
+                    hx-indicator="#catalog-loading"
+                >
+                    On sale
                     <span aria-hidden="true">×</span>
                 </a>
             @endif

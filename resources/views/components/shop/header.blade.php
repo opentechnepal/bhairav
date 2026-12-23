@@ -4,18 +4,18 @@
             <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 shrink-0 group">
                 @php($brandWords = preg_split('/\s+/', trim((string) $shop->name), 2) ?: [$shop->name])
                 <img
-                    src="{{ $shop->logoUrl() ?? asset('images/bhairav-mark.svg') }}"
+                    src="{{ $shop->logoUrl() ?? asset('images/bhairav-mark.svg?v=2') }}"
                     alt="" aria-hidden="true"
                     class="h-9 w-9 sm:h-11 sm:w-11 object-contain"
                     width="44"
                     height="44"
                 >
                 <div class="leading-none">
-                    <span class="block text-lg sm:text-xl font-semibold uppercase tracking-[0.02em] store-text group-hover:text-shop-primary transition" style="font-family: var(--shop-font-display)">{{ $brandWords[0] }}</span>
+                    <span class="block text-lg sm:text-xl font-bold tracking-tight store-text group-hover:text-shop-primary transition" style="font-family: var(--shop-font-display)">{{ $brandWords[0] }}</span>
                     @if(! empty($brandWords[1]))
-                        <span class="hidden min-[380px]:block mt-1 text-[10px] uppercase tracking-[0.3em] store-text-muted">{{ $brandWords[1] }}</span>
+                        <span class="hidden min-[380px]:block mt-0.5 text-[11px] font-semibold tracking-[0.06em] store-text-muted">{{ $brandWords[1] }}</span>
                     @elseif($shop->tagline)
-                        <span class="hidden sm:block mt-1 text-[10px] uppercase tracking-[0.2em] store-text-muted max-w-[200px] truncate">{{ $shop->tagline }}</span>
+                        <span class="hidden sm:block mt-0.5 text-[11px] font-semibold tracking-[0.06em] store-text-muted max-w-[200px] truncate">{{ $shop->tagline }}</span>
                     @endif
                 </div>
             </a>

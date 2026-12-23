@@ -5,14 +5,14 @@ Search `TODO(client)` for the exact lines.
 
 ## Brand assets
 
-- [ ] Replace `public/images/bhairav-mark.svg` (crest / favicon) with the client's final SVG.
-- [ ] Replace `public/images/bhairav-logo.svg` (stacked lockup for email/auth/OG) with the client's final SVG.
-- [ ] Upload the real logo and favicon in Filament → Shop settings (overrides the fallbacks).
+- [x] Interim warm Nepal pet-store paw badge (`public/images/bhairav-mark.svg`) and transparent lockup (`public/images/bhairav-logo.svg`) shipped — swap 1:1 if the client supplies a different final logo.
+- [ ] Upload the client's final logo and favicon in Filament → Shop settings (overrides the SVG fallbacks).
+- [ ] Confirm whether the client prefers this warmer/playful pastel aesthetic (`opentechnepal/bhairav`) or a darker/bolder corporate palette.
 
 ## Contact and location
 
 - [ ] Confirm the Banepa shop address (used in footer, contact and legal copy).
-- [ ] Confirm the public phone number and WhatsApp number.
+- [ ] Confirm the public phone number and WhatsApp number (editable live in **Admin `/admin` → Shops → Shipping & Contact → `WhatsApp contact number`**, powers the bottom-right floating WhatsApp button).
 - [ ] Confirm opening hours (currently `Sun–Fri 10:00–18:00 NPT`).
 - [ ] Confirm official Facebook and Instagram URLs.
 - [ ] Confirm support email (currently `care@bhairavpet.com.np`).

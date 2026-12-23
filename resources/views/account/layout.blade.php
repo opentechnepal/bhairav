@@ -13,16 +13,13 @@
                 <a href="{{ route('account.profile.edit') }}" class="account-nav-link {{ request()->routeIs('account.profile.*') ? 'account-nav-link--active' : '' }}">Profile</a>
                 <form method="POST" action="{{ route('logout') }}" class="pt-2 mt-2 border-t border-[var(--shop-border)]">
                     @csrf
-                    <button type="submit" class="account-nav-link w-full text-left text-red-600 hover:bg-red-50 hover:text-red-700">
+                    <button type="submit" class="account-nav-link w-full text-left text-red-600 dark:text-red-400 hover:bg-[color-mix(in_srgb,var(--shop-danger,#dc2626)_10%,transparent)] hover:text-red-700 dark:hover:text-red-300">
                         Log out
                     </button>
                 </form>
             </nav>
         </aside>
         <div class="flex-1 min-w-0">
-            @if(session('success'))
-                <x-alert type="success" class="mb-4">{{ session('success') }}</x-alert>
-            @endif
             @yield('account')
         </div>
     </div>

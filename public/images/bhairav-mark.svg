@@ -1,16 +1,31 @@
-<!-- TODO(client): placeholder crest — replace with the client's final SVG artwork. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 128" role="img" aria-label="Bhairav Pet Products">
-  <g fill="#C8102E">
-    <!-- left wing -->
-    <path d="M116 62 L92 50 L64 34 L40 14 L30 26 L50 42 L26 38 L48 54 L22 54 L46 66 L24 74 L50 76 L36 96 L64 84 L60 108 L84 88 L104 72 Z"/>
-    <!-- right wing -->
-    <path d="M124 62 L148 50 L176 34 L200 14 L210 26 L190 42 L214 38 L192 54 L218 54 L194 66 L216 74 L190 76 L204 96 L176 84 L180 108 L156 88 L136 72 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bhairav Pet Products">
+  <defs>
+    <linearGradient id="bhairav-mark-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E52840"/>
+      <stop offset="55%" stop-color="#D91E36"/>
+      <stop offset="100%" stop-color="#BC152B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Bhairav crimson rounded squircle badge -->
+  <rect x="0" y="0" width="64" height="64" rx="18" fill="url(#bhairav-mark-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16.2" fill="none" stroke="#FFF8F0" stroke-opacity="0.18" stroke-width="1.25"/>
+
+  <!-- Warm cream paw print -->
+  <g fill="#FFF8F0">
+    <!-- Outer left toe -->
+    <ellipse cx="15.5" cy="26.5" rx="4.3" ry="5.7" transform="rotate(-24 15.5 26.5)"/>
+    <!-- Inner left toe -->
+    <ellipse cx="25" cy="17.5" rx="4.5" ry="6" transform="rotate(-9 25 17.5)"/>
+    <!-- Inner right toe -->
+    <ellipse cx="39" cy="17.5" rx="4.5" ry="6" transform="rotate(9 39 17.5)"/>
+    <!-- Outer right toe -->
+    <ellipse cx="48.5" cy="26.5" rx="4.3" ry="5.7" transform="rotate(24 48.5 26.5)"/>
+
+    <!-- Central paw pad -->
+    <path d="M32 27.5 C39 27.5 46.5 34.5 46.5 41.5 C46.5 46.8 42.2 50.5 37.5 50.5 C34.8 50.5 33.2 49.0 32 49.0 C30.8 49.0 29.2 50.5 26.5 50.5 C21.8 50.5 17.5 46.8 17.5 41.5 C17.5 34.5 25 27.5 32 27.5 Z"/>
   </g>
-  <g fill="#C8102E">
-    <!-- head crest -->
-    <path d="M120 34 L126 48 L134 38 L132 54 L142 46 L136 58 L146 66 L134 66 L138 80 L128 70 L126 86 L120 72 L114 86 L112 70 L102 80 L106 66 L94 66 L104 58 L98 46 L108 54 L106 38 L114 48 Z"/>
-    <!-- fangs -->
-    <path d="M108 74 L116 96 L120 80 Z"/>
-    <path d="M132 74 L124 96 L120 80 Z"/>
-  </g>
+
+  <!-- Warm golden-amber heart nestled inside central pad -->
+  <path d="M32 45.4 C31.6 45.1 25.8 41.1 25.8 37.5 C25.8 35.4 27.4 33.9 29.4 33.9 C30.6 33.9 31.5 34.5 32 35.4 C32.5 34.5 33.4 33.9 34.6 33.9 C36.6 33.9 38.2 35.4 38.2 37.5 C38.2 41.1 32.4 45.1 32 45.4 Z" fill="#FFB020"/>
 </svg>
